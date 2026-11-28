@@ -49,10 +49,14 @@ dj['inds']['sat_pmnd']={'label':'PM2.5 excluding dust and sea salt (estimated), 
 dj['inds']['sat_dust']={'label':'Dust and sea salt, share of PM2.5 (estimated), 2022','src':'Satellite PM2.5 2022, modelled split','theme':'Climate','hb':True,'unit':'%','rural':False,'noN':True,'orig':dj['inds']['sat_pmnd']['orig']}
 ps=pd.Series(dj['prov']['sat_pm']); 
 # province: population-weighted would need pop; use district-mean share by province
-shp=pd.Series(sh).groupby(pd.Series(P)).mean()
+# province and national: weight each district's share by population x PM2.5 (Census 2023), so the share applies to the population-weighted total
+pop=pd.Series({int(f):v['c_pop'][0] for f,v in dj['vals'].items() if 'c_pop' in v})
+w=pd.DataFrame({'s':sh,'pm':pm,'pop':pop,'p':pd.Series(P)}).dropna()
+sw=lambda g:(g.s*g.pm*g['pop']).sum()/(g.pm*g['pop']).sum()
+shp=w.groupby('p').apply(sw); shp['Pakistan']=sw(w)
 dj['prov']['sat_dust']={p:round(shp[p]*100,1) for p in ps.index if p in shp}
 dj['prov']['sat_pmnd']={p:round(ps[p]*(1-shp[p]),1) for p in ps.index if p in shp}
-natsh=float(pd.Series(sh).mean()); dj['prov']['sat_dust']['Pakistan']=round(natsh*100,1); dj['prov']['sat_pmnd']['Pakistan']=round(ps['Pakistan']*(1-natsh),1)
+natsh=float(shp['Pakistan'])
 json.dump(dj,open('shumaar/districts.json','w'),separators=(',',':'),ensure_ascii=False)
 # panel data
 sea=d[d.season!='year'].copy(); sea['p']=sea.p

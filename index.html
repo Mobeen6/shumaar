@@ -1461,7 +1461,7 @@ form.ask{position:relative}
       <p class="maptitle" style="font-size:14px;margin-top:14px">Districts facing all three, by population</p>
       <div class="hbars" id="hzTrip"></div>
       <div class="chips" style="margin-top:12px"><button class="chip" data-mapgo="hz_n">Hazards faced, on the map</button></div>
-      <p class="note" style="margin-top:10px">Cut-offs: 10 or more nights a year above 30 °C (2011-2025), 150 or more days a year of PM2.5 above 55.5 µg/m³ (2021-2025), and 2% or more of land flooded three or more times (2000-2018). People counted at Census 2023 district population; Azad Kashmir and Gilgit-Baltistan are not included. Sources: ECMWF ERA5-Land; Copernicus CAMS and ACAG; Global Flood Database; PBS Census 2023.</p></div>
+      <p class="note" style="margin-top:10px">Cut-offs: 10 or more nights a year above 30 °C (2011-2025), 150 or more days a year of PM2.5 above 55.5 µg/m³ (2021-2025), and 2% or more of land flooded three or more times (2000-2018). Moving the cut-offs (5-15 hot nights, 120-180 bad-air days, 1-3% of land) puts the number facing all three between 26 and 61 million; the bad-air cut-off matters most. People counted at Census 2023 district population; Azad Kashmir and Gilgit-Baltistan are not included. Sources: ECMWF ERA5-Land; Copernicus CAMS and ACAG; Global Flood Database; PBS Census 2023.</p></div>
     <div class="panel"><p class="maptitle">Do climate hazards line up with poverty and child health?</p>
       <p class="note" style="margin:2px 0 10px">Rank correlation across districts (Spearman ρ). Positive means districts with more of the hazard also have more of the outcome. Bold where the link is unlikely to be chance (p &lt; 0.05).</p>
       <div class="nltab-wrap"><table class="nltab" id="hzCorr"></table></div>
@@ -1476,7 +1476,7 @@ form.ask{position:relative}
       <p class="note" style="margin-top:10px">Source: UNOSAT satellite flood maps (Aug-Nov 2022); PBS, PSLM 2019-20.</p></div>
     <div class="panel"><p class="maptitle">How the index is built</p>
       <dl class="kv kvtext" id="crHow"></dl>
-      <p class="note" style="margin-top:10px">Each indicator is scaled 0-10 between the 2nd and 98th percentile of districts. The index covers 128 districts with PSLM data; Azad Kashmir, Gilgit-Baltistan and the former tribal districts lack them.</p>
+      <p class="note" style="margin-top:10px">Each indicator is scaled 0-10 between the 2nd and 98th percentile of districts. Vulnerability combines the asset index, food insecurity and households with no toilet; lack of coping combines immunisation, skilled birth attendance and household internet. The index is the geometric mean of hazard, vulnerability and lack of coping, as in the EU's INFORM risk index, with each part floored at 0.1; a simple average keeps 13 of the top 15 districts. The index covers 128 districts with PSLM data; Azad Kashmir, Gilgit-Baltistan and the former tribal districts lack them.</p>
       <p class="note">Source: UNOSAT satellite flood maps (Aug-Nov 2022); PBS, PSLM 2019-20.</p></div>
   </div>
   <div class="panel"><p class="maptitle">Open on the district map</p>
@@ -1507,7 +1507,7 @@ form.ask{position:relative}
       <p class="maptitle" style="margin-top:16px;font-size:14px">Dust in the air by season, µg/m³ (2021-2025)</p>
       <p class="note" style="margin:2px 0 8px">Median district. Dust peaks before the monsoon; the winter smog season is mostly smoke.</p>
       <div class="nltab-wrap"><table class="nltab" id="dsSea"></table></div>
-      <p class="note" style="margin-top:10px">Total PM2.5 from ACAG/WashU satellite data. The dust and sea-salt split is modelled: NASA MERRA-2 aerosol reanalysis, rescaled to match the Air Quality Life Index's dust-free figures for the 25 districts it publishes (typical error about 8 points). MERRA-2 leaves out nitrate, so its seasonal dust figures read high; read them as a pattern.</p></div>
+      <p class="note" style="margin-top:10px">Total PM2.5 from ACAG/WashU satellite data. The dust and sea-salt split is modelled: NASA MERRA-2 aerosol reanalysis, rescaled to match the Air Quality Life Index's dust-free figures for the 25 districts it publishes (leave-one-out error about 8 points). Province and national shares are weighted by population and PM2.5. Re-fitting on resampled districts puts Pakistan's PM2.5 without dust at 38-42 µg/m³ (90% range). MERRA-2 leaves out nitrate, so its seasonal dust figures read high; read them as a pattern.</p></div>
     <div class="panel" id="s-kiln"><p class="maptitle">Brick kilns: about 11,300 on the Indus plain (2023)</p>
       <p class="note" style="margin:2px 0 10px" id="klNote"></p>
       <div class="hbars" id="klTop"></div>
@@ -5863,7 +5863,7 @@ function peerInds(){
       src:"World Development Indicators (World Bank), latest year per country",def:i.desc+". Expected value from a line fitted across "+i.n+" countries on log income per person.",lvl:"Country",
       mean:`Pakistan's ${i.label.toLowerCase()} is ${fmt(i.pak)} against about ${fmt(i.exp)} for a typical country at its income.${i.conv&&i.conv.value>0?` That gap equals ${fmtBig(i.conv.value,i.conv.kind)} ${i.conv.kind==="usd"?"less "+i.conv.text:i.conv.text}.`:""}`,
       why:`Pakistan ranks ${i.rank_in_peers} of ${i.n_peers+1} countries with similar income. The gap is the part income alone does not explain, pointing to policy and institutions.`,
-      cav:`Latest year differs by country (Pakistan: ${i.pakyr}). A fitted line is a benchmark, not a target; small states and oil exporters add noise.`});});
+      cav:`Latest year differs by country (Pakistan: ${i.pakyr}). The fitted line is a least-squares fit of the measure on log GDP per person (PPP, constant 2021 $) across every country with data. It is a benchmark, not a target; small states and oil exporters add noise.`});});
   const cf=PEER.cf;
   IND.push({id:"peer_cf",theme:"Peers",name:"Income per person if Pakistan had grown like its peers",unit:"PPP $",g:["Actual 2025","At similar-income median","At Bangladesh's pace","At India's pace"],v:[cf.actual.at(-1),cf.peer.at(-1),cf.bgd.at(-1),cf.ind.at(-1)],hb:false,
     kw:["growth","gdp per capita","income per person","converg","diverg","counterfactual","grown"],src:"World Development Indicators, GDP per capita PPP (constant 2021 int. $)",def:"Pakistan's 1995 GDP per person grown at each comparator's average annual rate to 2025.",lvl:"Country",
