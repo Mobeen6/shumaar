@@ -19,8 +19,8 @@ function makeBundle(src){ try{ applyKWX(); }catch(e){}
     values:g.map((n,k)=>[n,r2(i.v[k])]).filter(x=>x[1]!=null),
     prev:i.prev?{when:i.prev.w,values:g.map((n,k)=>[n,r2(i.prev.v[k])]).filter(x=>x[1]!=null)}:null,
     hb:i.hb==null?null:!!i.hb,src:strip(i.src),def:strip(i.def),lvl:strip(i.lvl),cav:strip(i.cav),map:i.map||null,kw:(i.kw||[]).slice(0,14)}; });
-  const layers={}; for(const [c,i] of Object.entries(D.inds)) layers[c]={label:i.label,theme:i.theme||"",unit:i.unit||"",src:strip(i.orig||i.src),hb:i.hb==null?null:!!i.hb,rural:!!i.rural,noN:!!i.noN};
-  const dist=GEO.features.map(f=>{ const v=D.vals[f.id]||{}; const o={}; for(const c in v){ const x=v[c]; if(x&&x[0]!=null) o[c]=[r2(x[0]),x[1]]; } return {n:f.properties.n,p:PROVKEY[f.properties.p]||f.properties.p,dv:f.properties.dv||"",v:o}; });
+  const layers={}; for(const [c,i] of Object.entries(D.inds)) layers[c]={label:i.label,theme:i.theme||"",unit:i.unit||"",src:strip(i.orig||i.src),hb:i.hb==null?null:!!i.hb,rural:!!i.rural,noN:!!i.noN,tier:i.tier||null,check:i.check?strip(i.check):null};
+  const dist=GEO.features.map(f=>{ const v=D.vals[f.id]||{}; const o={}; for(const c in v){ const x=v[c]; if(x&&x[0]!=null) o[c]=x[3]!=null?[r2(x[0]),x[1],null,Math.round(x[3]*10)/10,x[4]]:[r2(x[0]),x[1]]; } return {n:f.properties.n,p:PROVKEY[f.properties.p]||f.properties.p,dv:f.properties.dv||"",v:o}; });
   const prov={}; for(const c in D.prov){ prov[c]={}; for(const k in D.prov[c]) prov[c][PROVKEY[k]||k]=r2(D.prov[c][k]); }
   const tables={};
   for(const k of Object.keys(REG)){ let rows; try{ rows=REG[k](); }catch(e){ continue; } if(!rows||!rows.length) continue;
@@ -62,7 +62,7 @@ function findDistrict(B,name){ const q=norm(name).replace(/\b(district|city|tehs
 function rankIn(B,code,d){ const L=B.layers[code]; const peers=B.dist.filter(x=>x.p===d.p&&x.v[code]&&(L.noN||x.v[code][1]>=25));
   const s=[...peers].sort((a,b)=>L.hb?a.v[code][0]-b.v[code][0]:b.v[code][0]-a.v[code][0]); const r=s.indexOf(d)+1; return r?`${r} of ${s.length} in ${d.p}${L.hb==null?" (ordered high to low)":L.hb?" (1 = lowest = best)":" (1 = highest = best)"}`:undefined; }
 function districtRow(B,code,d){ const L=B.layers[code], x=d.v[code]; if(!x) return null;
-  return {layer:code,label:L.label,value:x[0],unit:L.unit,sample:L.noN?undefined:(x[4]??x[1]),margin_of_error:x[3]!=null?x[3]:undefined,reliability:L.noN?undefined:x[1]<25?"too uncertain":x[1]<100?"indicative":"ok",
+  return {layer:code,label:L.label,value:x[0],unit:L.unit,sample:L.noN?undefined:(x[4]??x[1]),margin_of_error:x[3]!=null?Math.round(x[3]*10)/10:undefined,reliability:L.noN?undefined:x[1]<25?"too uncertain":x[1]<100?"indicative":"ok",
     province_value:(B.prov[code]||{})[d.p],pakistan_value:(B.prov[code]||{}).Pakistan,rank:rankIn(B,code,d),source:L.src}; }
 
 /* ---- tools ---- */

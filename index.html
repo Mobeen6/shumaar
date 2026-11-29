@@ -2983,7 +2983,7 @@ const TIER={official:["Official figure","Published by the agency; Shumaar only d
  model:["Model or satellite estimate","Not an official statistic."]};
 const DEFF=2.5, MOE_IND=7.5, MOE_MAX=15;
 function prepRel(){ for(const [c,ind] of Object.entries(D.inds)){ const pct=/^%/.test(ind.unit||"");
-  for(const V of Object.values(D.vals)){ const v=V[c]; if(!v||ind.noN||v[1]>=9999||v[1]<=0) continue; v[4]=v[1];
+  for(const V of Object.values(D.vals)){ const v=V[c]; if(!v||ind.noN||v[1]===9999||v[1]===99999||v[1]<=0) continue; v[4]=v[1];
     if(pct){ const n=v[1], p=(v[0]/100*n+2)/(n+4); v[3]=196*Math.sqrt((ind.deff||DEFF)*p*(1-p)/n);
       if(v[3]>MOE_MAX) v[1]=Math.min(n,24); else if(v[3]>MOE_IND) v[1]=Math.min(n,99); } } } }
 const realN=v=>v[4]??v[1];
@@ -3195,7 +3195,7 @@ function makeBundle(src){ try{ applyKWX(); }catch(e){}
     values:g.map((n,k)=>[n,r2(i.v[k])]).filter(x=>x[1]!=null),
     prev:i.prev?{when:i.prev.w,values:g.map((n,k)=>[n,r2(i.prev.v[k])]).filter(x=>x[1]!=null)}:null,
     hb:i.hb==null?null:!!i.hb,src:strip(i.src),def:strip(i.def),lvl:strip(i.lvl),cav:strip(i.cav),map:i.map||null,kw:(i.kw||[]).slice(0,14)}; });
-  const layers={}; for(const [c,i] of Object.entries(D.inds)) layers[c]={label:i.label,theme:i.theme||"",unit:i.unit||"",src:strip(i.orig||i.src),hb:i.hb==null?null:!!i.hb,rural:!!i.rural,noN:!!i.noN};
+  const layers={}; for(const [c,i] of Object.entries(D.inds)) layers[c]={label:i.label,theme:i.theme||"",unit:i.unit||"",src:strip(i.orig||i.src),hb:i.hb==null?null:!!i.hb,rural:!!i.rural,noN:!!i.noN,tier:i.tier||null,check:i.check?strip(i.check):null};
   const dist=GEO.features.map(f=>{ const v=D.vals[f.id]||{}; const o={}; for(const c in v){ const x=v[c]; if(x&&x[0]!=null) o[c]=x[3]!=null?[r2(x[0]),x[1],null,Math.round(x[3]*10)/10,x[4]]:[r2(x[0]),x[1]]; } return {n:f.properties.n,p:PROVKEY[f.properties.p]||f.properties.p,dv:f.properties.dv||"",v:o}; });
   const prov={}; for(const c in D.prov){ prov[c]={}; for(const k in D.prov[c]) prov[c][PROVKEY[k]||k]=r2(D.prov[c][k]); }
   const tables={};
