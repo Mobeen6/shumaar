@@ -1190,8 +1190,8 @@ form.ask{position:relative}
   <div class="two">
     <div class="panel">
       <p class="maptitle">Big plants that barely ran in FY2024-25</p>
-      <p class="note" style="margin:2px 0 10px">% of capacity actually used (capacity factor), plants of 100 MW or more under 7%. Many still earn capacity payments.</p>
-      <div class="hbars" id="enIdle"></div>
+      <p class="note" style="margin:2px 0 6px">% of capacity actually used (capacity factor), fossil, nuclear and hydro plants of 100 MW or more. Many still earn capacity payments.</p> <label class="note" for="enIdleCut" style="display:inline-flex;gap:6px;align-items:center;margin:0 0 8px">Show plants under <select id="enIdleCut"><option value="5">5%</option><option value="7" selected>7%</option><option value="10">10%</option><option value="15">15%</option></select></label>
+      <div class="hbars" id="enIdle"></div> <p class="note" id="enIdleNote" style="margin-top:6px"></p>
     </div>
     <div class="panel">
       <p class="maptitle">Capacity payments, Rs billion</p>
@@ -1677,7 +1677,7 @@ form.ask{position:relative}
   </div>
   <div class="two">
     <div class="panel"><p class="maptitle">More births than schooling predicts (2017-21)</p>
-      <p class="note" style="margin:2px 0 8px">Districts furthest above the fitted line in the fertility-schooling chart. Click a name to open it on the map.</p>
+      <p class="note" style="margin:2px 0 8px">Districts furthest above the fitted line in the fertility-schooling chart. Click a name to open it on the map. The list is robust to how the line is drawn: with a curved fit, or controlling for household wealth and child marriage, 9 or 10 of the top 10 stay the same.</p>
       <div class="scroll"><table class="mini" id="fwHi"></table></div></div>
     <div class="panel"><p class="maptitle">Educated but not working (2017-21)</p>
       <p class="note" style="margin:2px 0 8px">Districts where at least the median share of women have matric, ranked by how few of those women are in the labour force.</p>
@@ -2113,7 +2113,7 @@ form.ask{position:relative}
       <p class="maptitle">Most people cut off from health care (thousands more than an hour away, even by vehicle)</p>
       <p class="note" style="margin:2px 0 12px">About 137 million people, 57% of Pakistan, live more than an hour's walk from the nearest clinic or hospital, among them about 33 million women aged 15-49. Some 17 million are more than an hour away even by vehicle; these are the districts where most of them live. AJK and GB are left out because Census 2023 does not cover them.</p>
       <div class="hbars" id="acHlth"></div>
-      <p class="note" style="margin-top:8px">Source: Malaria Atlas Project (Weiss et al. 2020); WorldPop; PBS Census 2023.</p>
+      <p class="note" style="margin-top:8px">One hour is the benchmark Weiss et al. (2020) use for their global figures. The map also has the other cut-offs: 16% of people are more than 30 minutes away by vehicle, and 34% are more than two hours' walk. Source: Malaria Atlas Project (Weiss et al. 2020); WorldPop; PBS Census 2023.</p>
     </div>
   </div>
   <div class="panel">
@@ -2202,7 +2202,7 @@ form.ask{position:relative}
       <div class="hbars" id="nlDimD"></div>
     </div>
   </div>
-  <p class="note" id="nlDimN" style="margin:-4px 0 14px">Monthly median of cloud-free nights, after removing background glow measured over the darkest districts. Summer haze and monsoon cloud also dim the image, so part of the dip is atmosphere; Islamabad, which has little load-shedding, is shown as a check.</p>
+  <p class="note" id="nlDimN" style="margin:-4px 0 14px">Monthly median of cloud-free nights, after removing background glow measured over the darkest districts. Summer haze and monsoon cloud also dim the image, so part of the dip is atmosphere; Islamabad, which has little load-shedding, is shown as a check. The months and background are our choices; the pattern holds if they change: with June-August against December-February, or background from the 10 or 30 darkest districts instead of 20, the national dip is 34-40% in 2013 and between -10% and +2% in 2023-2026.</p>
   <div class="panel">
     <p class="maptitle">On the map</p>
     <div class="chips"><button class="chip" data-mapgo="nl_dens">Light per km², 2026</button><button class="chip" data-mapgo="nl_grow">Growth in light, 2012-26</button><button class="chip" data-mapgo="nl_pc">Light per person</button><button class="chip" data-mapgo="nl_newlit">Newly lit since 2012</button><button class="chip" data-mapgo="rwi">Relative wealth index (Meta)</button></div>
@@ -2224,7 +2224,7 @@ form.ask{position:relative}
       <p class="note" style="margin:2px 0 8px">GHSL (European Commission JRC), area covered by buildings. It quadrupled between 1975 and 2020; the fastest growth since 2000 has been in KP's hill and tribal districts, from a low base.</p>
       <svg id="stBuilt" class="chart" role="img" aria-label="Built-up land 1975-2020"></svg></div>
     <div class="panel"><p class="maptitle">Farmland built over, 2017-2025, km²</p>
-      <p class="note" style="margin:2px 0 8px">Land mapped as cropland in 2017 that the 2025 map shows as built-up (Esri-Impact Observatory, 10 m). About 10,100.0 km² across the country — roughly 5.3% of 2017 cropland — with the biggest losses around Muzaffargarh, Rahim Yar Khan, Bahawalpur and Rawalpindi. Part of this is villages reclassified at their edges rather than new houses on fields, so treat each figure as an upper bound.</p>
+      <p class="note" style="margin:2px 0 8px">Land mapped as cropland in 2017 that the 2025 map shows as built-up (Esri-Impact Observatory, 10 m). About 10,100.0 km² across the country — roughly 5.3% of 2017 cropland — with the biggest losses around Muzaffargarh, Rahim Yar Khan, Bahawalpur and Rawalpindi. Part of this is villages reclassified at their edges rather than new houses on fields, so treat each figure as an upper bound. The district map shows the % only where a district had at least 300 km² of cropland in 2017; this hides noisy small districts and changes none of the figures above.</p>
       <div class="hbars"><span>Muzaffargarh</span><div class="t"><div class="f" style="width:100%"></div></div><span class="n">433</span><span>Rahim Yar Khan</span><div class="t"><div class="f" style="width:82%"></div></div><span class="n">355</span><span>Bahawalpur</span><div class="t"><div class="f" style="width:73%"></div></div><span class="n">318</span><span>Rawalpindi</span><div class="t"><div class="f" style="width:66%"></div></div><span class="n">284</span><span>Multan</span><div class="t"><div class="f" style="width:51%"></div></div><span class="n">223</span><span>Attock</span><div class="t"><div class="f" style="width:49%"></div></div><span class="n">214</span><span>Leiah</span><div class="t"><div class="f" style="width:47%"></div></div><span class="n">206</span><span>Faisalabad</span><div class="t"><div class="f" style="width:47%"></div></div><span class="n">205</span><span>Vehari</span><div class="t"><div class="f" style="width:47%"></div></div><span class="n">204</span><span>Sargodha</span><div class="t"><div class="f" style="width:47%"></div></div><span class="n">204</span><span>Gujrat</span><div class="t"><div class="f" style="width:46%"></div></div><span class="n">201</span><span>Jhang</span><div class="t"><div class="f" style="width:46%"></div></div><span class="n">199</span><span>Chakwal</span><div class="t"><div class="f" style="width:45%"></div></div><span class="n">194</span><span>Dera Ghazi Khan</span><div class="t"><div class="f" style="width:45%"></div></div><span class="n">194</span><span>Mardan</span><div class="t"><div class="f" style="width:43%"></div></div><span class="n">185</span></div>
       <div class="chips" style="margin-top:10px"><button class="chip" data-mapgo="sat_croploss">District map: % of farmland built over</button><button class="chip" data-mapgo="sat_builtpc">Built-up land per person</button></div>
     </div>
@@ -4162,7 +4162,7 @@ function renderEnergy(){
     F.forEach((f,j)=>{ const y=pd.t+j*rh, a=f.mw.at(-1)/tm*100, b=f.gwh.at(-1)/tg*100; sv.append("text").attr("x",pd.l-6).attr("y",y+rh/2+3).attr("text-anchor","end").style("fill",css("--ink")).text(f.g);
       sv.append("rect").attr("x",pd.l).attr("y",y+3).attr("width",x(a)).attr("height",8).attr("fill",css("--hatch")); sv.append("rect").attr("x",pd.l).attr("y",y+11).attr("width",x(b)).attr("height",8).attr("fill",css("--t4"));
       sv.append("text").attr("x",pd.l+Math.max(x(a),x(b))+4).attr("y",y+rh/2+3).style("font-size","10px").text(`${Math.round(a)} · ${Math.round(b)}`); }); }
-  hbars("#enIdle",EN.idle.map(r=>[`${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px"> ${esc(r[1])} · ${r[2].toLocaleString()} MW · ${fmt(r[4])} GWh</small>`,r[5]]));
+  const idleDraw=()=>{ const t=+(($("#enIdleCut")||{}).value||7), rows=EN.idle.filter(r=>r[5]<t); hbars("#enIdle",rows.map(r=>[`${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px"> ${esc(r[1])} · ${r[2].toLocaleString()} MW · ${fmt(r[4])} GWh</small>`,r[5]])); const n=k=>EN.idle.filter(r=>r[5]<k).length; $("#enIdleNote").textContent=`${rows.length} plants, ${rows.reduce((a,r)=>a+r[2],0).toLocaleString()} MW. The cut-off is our choice: under 5% gives ${n(5)} plants, under 10% ${n(10)}, under 15% ${n(15)}. Solar and wind are left out because they run only 15-35% of the time by nature.`; }; idleDraw(); const ic=$("#enIdleCut"); if(ic&&!ic.dataset.w){ ic.dataset.w=1; ic.addEventListener("change",idleDraw); }
   vstack("#enCap",EN.cap.map(r=>r[0]),[["Capacity payments",EN.cap.map(r=>r[1]),"--bad"]],{w:440,h:230,top:(j,t)=>t.toLocaleString()});
   vstack("#enCd",EN.cd.map(r=>r[0]),[["Circular debt stock",EN.cd.map(r=>r[1]),"--ochre"]],{w:440,h:240,top:(j,t)=>t.toLocaleString()});
   hbars("#enCdFlow",EN.cdflow26);
@@ -4212,9 +4212,9 @@ function renderGasSolar(){
     renderLedger(); }
 }
 fetch("energy.json").then(r=>r.json()).then(d=>{EN=d; renderEnergy(); enInds(); const go=()=>{ if(D) renderGasSolar(); else setTimeout(go,300); }; go(); }).catch(err=>console.error(err));
-function enInds(){ if(EN.idle&&!IND.some(i=>i.id==="en_idle")) IND.push({id:"en_idle",theme:"Energy",lvl:"Plant",name:"Big power plants that barely ran, FY2024-25 (capacity factor, %)",unit:"%",g:EN.idle.map(r=>`${r[0]} (${r[1]}, ${r[2].toLocaleString()} MW)`),v:EN.idle.map(r=>r[5]),hb:false,
+function enInds(){ if(EN.idle&&!IND.some(i=>i.id==="en_idle")) IND.push({id:"en_idle",theme:"Energy",lvl:"Plant",name:"Big power plants that barely ran, FY2024-25 (capacity factor, %)",unit:"%",g:EN.idle.filter(r=>r[5]<7).map(r=>`${r[0]} (${r[1]}, ${r[2].toLocaleString()} MW)`),v:EN.idle.filter(r=>r[5]<7).map(r=>r[5]),hb:false,
     kw:["plants that barely ran","barely ran","capacity factor","plant utilisation","plant utilization","underused plants","power plants not running","which power plants"],src:"NEPRA State of the Industry Report 2025, Tables 5 and 8",
-    def:"Plants of 100 MW or more with a capacity factor under 7% in FY2024-25 (net generation ÷ capacity × hours).",mean:`${EN.idle.length} large plants ran at under 7% of their capacity in FY2024-25, while capacity payments kept flowing.`,why:"Idle plants still receive capacity payments, which feed into tariffs and circular debt.",cav:"Plants retired during the year can show an overstated factor."});
+    def:"Plants of 100 MW or more with a capacity factor under 7% in FY2024-25 (net generation ÷ capacity × hours).",mean:`${EN.idle.filter(r=>r[5]<7).length} large plants ran at under 7% of their capacity in FY2024-25, while capacity payments kept flowing.`,why:"Idle plants still receive capacity payments, which feed into tariffs and circular debt.",cav:"Plants retired during the year can show an overstated factor. The 7% cut-off is Shumaar's choice: 11 plants are under 5%, the same 15 under 10%, and 18 under 15%."});
  const N=EN.nepra25;
   IND.push({id:"en_cd",theme:"Economy",lvl:"National",name:"Power-sector circular debt",unit:"Rs bn",g:EN.cd.map(r=>r[0]).reverse(),v:EN.cd.map(r=>r[1]).reverse(),hb:true,
     kw:["circular debt","power sector debt","energy debt","power debt","ipp payables","gas circular debt"],src:"Power Division via NA replies; NEPRA",def:"Unpaid obligations along the power supply chain, end-June.",
