@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python tools/wdi_fetch.py
-      - run: git add wdi.json && bash tools/commit.sh "World Bank series: monthly update"
+      - run: 'git add wdi.json && bash tools/commit.sh "World Bank series - monthly update"'
