@@ -2437,6 +2437,37 @@ form.ask{position:relative}
       <div class="chips" style="margin-top:10px"><button class="chip" data-mapgo="a_hmot">District map: far from a health facility</button></div>
     </div>
   </div>
+  <h3 class="subh" id="s-childmort">Children who die before five</h3>
+  <div class="tiles" id="cmTiles"></div>
+  <div class="two">
+    <div class="panel">
+      <p class="maptitle">Deaths per 1,000 live births, Pakistan, 1990-<span id="cmLast"></span></p>
+      <p class="note" style="margin:2px 0 8px">UN estimates, which combine every survey and census. Pakistan has no complete death registration.</p>
+      <svg id="cmTrend" class="chart" role="img" aria-label="Under-5, infant and neonatal mortality over time"></svg>
+      <p class="note" style="margin-top:6px">Source: UN Inter-agency Group for Child Mortality Estimation, via World Bank WDI.</p>
+    </div>
+    <div class="panel">
+      <p class="maptitle">Under-5 mortality, per 1,000 live births, <span id="cmPeerYr"></span></p>
+      <p class="note" style="margin:2px 0 8px">Pakistan against its neighbours (UN estimates).</p>
+      <div class="hbars" id="cmPeers"></div>
+      <p class="note" style="margin-top:6px">Source: UN Inter-agency Group for Child Mortality Estimation, via World Bank WDI.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <p class="maptitle">By province, per 1,000 live births</p>
+      <div class="nltab-wrap"><table class="nltab" id="cmProv"></table></div>
+      <p class="note" style="margin-top:8px" id="cmProvNote"></p>
+      <p class="note">Source: MICS 6 birth histories (Shumaar calculation); Pakistan DHS 2012-13 and 2017-18 key findings.</p>
+    </div>
+    <div class="panel">
+      <p class="maptitle">Under-5 mortality by division, MICS 6, per 1,000</p>
+      <p class="note" style="margin:2px 0 8px">Five years before each survey, with the 95% margin of error. Balochistan's survey has no division breakdown. Districts are not shown: their margins are too wide (about ±16 per 1,000).</p>
+      <div class="hbars" id="cmDiv"></div>
+      <p class="note" style="margin-top:6px">Source: MICS 6 birth histories (Shumaar calculation).</p>
+    </div>
+  </div>
+  <p class="note">Sources: UN Inter-agency Group for Child Mortality Estimation via World Bank WDI (trend, neighbours, deaths); MICS 6 birth histories, computed by Shumaar with the standard synthetic-cohort method (reproduces the published Punjab and Sindh rates); Pakistan DHS 2012-13 and 2017-18 key findings.</p>
   <h3 class="subh">Mental health</h3>
   <div class="two" id="s-mental">
     <div class="panel">
@@ -4655,6 +4686,43 @@ function renderCityAcc(){ if(!HT||!HT.ca) return; const C=HT.ca, P=C.prov, pn=p=
     mean:`About ${fmt(P.Pakistan[3])} million people (${fmt(P.Pakistan[1])}%) live more than an hour from a town of 50,000; ${Math.round(P.Balochistan[1])}% in Balochistan and ${fmt(P.Punjab[1])}% in Punjab. ${C.top[0][0]} has the most people that far out.`,
     why:"Remoteness raises the cost of selling crops, reaching services and finding work; across districts it tracks poverty closely.",cav:"Modelled travel times on the 2015 road network; newer roads are not reflected."}); }
 fetch("heat.json").then(r=>r.json()).then(d=>{HT=d; const go=()=>{ if(typeof GEO!=="undefined"&&GEO){ try{renderHeat();}catch(e){console.error(e);} try{renderHazards();}catch(e){console.error(e);} try{renderCityAcc();}catch(e){console.error(e);} } else setTimeout(go,300); }; go(); }).catch(e=>console.error(e));
+let CM=null, WD=null;
+function renderChildMort(){ if(!CM||!WD||typeof lineChart!=="function") return;
+  const S=(c,k)=>(WD.ind[c]&&WD.ind[c].data[k])||[], last=a=>a.length?a[a.length-1]:[null,null], at=(a,y)=>{const r=a.find(x=>x[0]===y); return r?r[1]:null;};
+  const u5=S("SH.DYN.MORT","PAK"), im=S("SP.DYN.IMRT.IN","PAK"), nm=S("SH.DYN.NMRT","PAK"), dth=S("SH.DTH.MORT","PAK"), ndth=S("SH.DTH.NMRT","PAK");
+  if(!u5.length) return; const [ly,lu]=last(u5), ln=at(nm,ly), li=at(im,ly), sas=last(S("SH.DYN.MORT","SAS"))[1], wld=last(S("SH.DYN.MORT","WLD"))[1];
+  const PEER=[["PAK","Pakistan"],["AFG","Afghanistan"],["IND","India"],["BGD","Bangladesh"],["NPL","Nepal"],["IRN","Iran"],["LKA","Sri Lanka"],["SAS","South Asia"],["WLD","World"]];
+  const pr=PEER.map(([k,n])=>[n,last(S("SH.DYN.MORT",k))[1]]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);
+  const ctry=pr.filter(r=>!["South Asia","World"].includes(r[0])), rank=ctry.findIndex(r=>r[0]==="Pakistan")+1;
+  const dN=last(dth)[1];
+  tiles("#cmTiles",[["Under-5 mortality, "+ly,`${fmt(lu)}`,`per 1,000 births; ${fmt(at(u5,1990))} in 1990, South Asia ${fmt(sas)}`,"bad"],
+    ["Deaths in the first month",`${Math.round(ln/lu*100)}%`,`of under-5 deaths: neonatal ${fmt(ln)} per 1,000`,"bad"],
+    ["Children who die before five",dN?`${Math.round(dN/1000)}k`:"",`a year (${last(dth)[0]}); ${Math.round(last(ndth)[1]/1000)}k in their first month`,"bad"],
+    ["Among neighbours",rank===1?"Highest":`${rank===2?"2nd":rank+"th"} highest`,`of ${ctry.length} countries in the region`,"bad"]]);
+  $("#cmLast").textContent=ly; $("#cmPeerYr").textContent=ly;
+  const yrs=u5.map(r=>r[0]); lineChart("#cmTrend",yrs,[{n:"Under 5",v:yrs.map(y=>at(u5,y)),c:"--bad",w:2.5},{n:"Under 1",v:yrs.map(y=>at(im,y)),c:"--accent",w:2},{n:"First month",v:yrs.map(y=>at(nm,y)),c:"--ochre",w:2}],{w:440,h:250,r:118});
+  hbars("#cmPeers",pr.map(([n,v])=>[n==="Pakistan"?"<b>Pakistan</b>":n,v]),false,0);
+  const M=CM.mics, D17=CM.dhs.prov10["2017-18"], D12=CM.dhs.prov10["2012-13"], mo=x=>"±"+fmt(+(1.96*x).toFixed(0));
+  $("#cmProv").innerHTML=`<tr><th>Province</th><th>First month</th><th>Under 1</th><th>Under 5</th><th>DHS 2012-13</th><th>DHS 2017-18</th></tr>`+
+    M.map(r=>`<tr><td>${r.p} <small>MICS ${r.yr}</small></td><td>${Math.round(r.nmr)}</td><td>${Math.round(r.imr)}</td><td>${Math.round(r.u5mr)} <small>${mo(r.u5mr_se)}</small></td><td>${D12[r.p]?D12[r.p][1]:""}</td><td>${D17[r.p]?D17[r.p][1]:""}</td></tr>`).join("");
+  $("#cmProvNote").textContent=`MICS 6 columns: five years before each survey, computed from the birth histories. DHS columns: under-5 mortality for the ten years before each survey (as the DHS reports give for provinces). The two surveys differ: MICS rates are lower, partly because the DHS window reaches further back, so compare within one survey. Nationally the DHS puts under-5 mortality at ${CM.dhs.nat.u5mr.join(", ")} in ${CM.dhs.nat.yrs.join(", ")}.`;
+  const dv=[...CM.div].sort((a,b)=>b.u5mr-a.u5mr); hbars("#cmDiv",dv.map(r=>[`${r.d} <small>${r.p} · ${mo(r.u5mr_se)}</small>`,r.u5mr]),false,0);
+  if(!IND.some(i=>i.id==="cm_u5")){
+    const pk=c=>PEER.filter(([k])=>!["SAS","WLD"].includes(k)).map(([k,n])=>[n,last(S(c,k))[1],at(S(c,k),1990)]).filter(r=>r[1]!=null);
+    const add1=(id,c,nm,kw,def)=>{ const r=pk(c); IND.push({id,theme:"Health",lvl:"National",name:nm+", Pakistan and neighbours, "+ly,unit:"per 1,000 live births",g:r.map(x=>x[0]),v:r.map(x=>x[1]),prev:{w:"1990",v:r.map(x=>x[2])},hb:true,src:"UN IGME via World Bank WDI",def,kw,
+      mean:`Pakistan: ${fmt(last(S(c,"PAK"))[1])} per 1,000 live births in ${ly}, down from ${fmt(at(S(c,"PAK"),1990))} in 1990.`,cav:"Modelled estimates that combine surveys and censuses; Pakistan has no complete death registration."}); };
+    add1("cm_u5","SH.DYN.MORT","Under-5 mortality",["under-5 mortality","under five mortality","child mortality","children die before five","u5mr","child deaths"],"Probability of dying before age 5, per 1,000 live births.");
+    add1("cm_imr","SP.DYN.IMRT.IN","Infant mortality (UN estimate)",["infant mortality un","imr world bank"],"Probability of dying before age 1, per 1,000 live births.");
+    add1("cm_nmr","SH.DYN.NMRT","Neonatal mortality",["neonatal mortality","newborn deaths","first month","nmr"],"Probability of dying in the first 28 days, per 1,000 live births.");
+    IND.push({id:"cm_mics",theme:"Health",lvl:"Province",name:"Under-5 mortality by province (MICS 6)",unit:"per 1,000 live births",g:M.map(r=>r.p),v:M.map(r=>Math.round(r.u5mr)),hb:true,src:"MICS 6 birth histories (Shumaar calculation)",
+      def:"Probability of dying before age 5 in the five years before each survey (Punjab 2017-18, Sindh 2018-19, KP 2019, Balochistan 2019-20).",kw:["under-5 mortality province","child mortality punjab","child mortality sindh","mics mortality"],
+      mean:`Punjab ${Math.round(M[0].u5mr)}, Sindh ${Math.round(M[1].u5mr)}, KP ${Math.round(M[2].u5mr)}, Balochistan ${Math.round(M[3].u5mr)} per 1,000; most of these deaths happen in the first month.`,cav:"Surveys in different years; reproduces the published Punjab and Sindh rates. Division figures are on the Health & learning tab."});
+    IND.push({id:"cm_dhs",theme:"Health",lvl:"Province",name:"Under-5 mortality by province (DHS 2017-18)",unit:"per 1,000 live births",g:["Punjab","Sindh","KP","Balochistan","ICT","GB"],v:["Punjab","Sindh","KP","Balochistan","ICT","GB"].map(p=>D17[p][1]),prev:{w:"2012-13",v:["Punjab","Sindh","KP","Balochistan","ICT","GB"].map(p=>D12[p][1])},hb:true,src:"Pakistan DHS 2012-13 and 2017-18 key findings",
+      def:"Probability of dying before age 5, ten years before each survey.",kw:["under-5 mortality dhs","child mortality dhs"],cav:"Ten-year rates; not comparable with the five-year MICS rates."});
+  }
+}
+fetch("childmort.json").then(r=>r.json()).then(d=>{CM=d; try{renderChildMort();}catch(e){console.error(e);} }).catch(e=>console.error(e));
+fetch("wdi.json").then(r=>r.json()).then(d=>{WD=d; try{renderChildMort();}catch(e){console.error(e);} }).catch(e=>console.error(e));
 fetch("pmdays.json").then(r=>r.json()).then(d=>{PD=d; try{renderPmDays();}catch(e){console.error(e);} }).catch(e=>console.error(e));
 fetch("temp.json").then(r=>r.json()).then(d=>{TW=d; try{renderWarming();}catch(e){console.error(e);} }).catch(e=>console.error(e));
 fetch("agri.json").then(r=>r.json()).then(d=>{AG=d; renderAgri(); renderAccess(); try{renderKiln();}catch(e){console.error(e);} const N=AG.nat;
