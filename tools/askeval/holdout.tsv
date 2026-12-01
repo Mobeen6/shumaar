@@ -1,0 +1,81 @@
+# held-out questions: written before any fixes, never used to tune
+what share of people can read and write	^ind:(lit|gn_lit)$
+literacy among girls in balochistan	^ind:(gn_lit|ed_flit|lit)$
+schooling of girls	^ind:(ed_goosc|gn_lit)$
+how many children are not in school in punjab	^ind:oosc$
+how many babies die before their first birthday	^ind:(imr|cm_imr|pds_imr)$
+deaths of children under five	^ind:(cm_u5|cm_mics)$
+child deaths in balochistan	^ind:(cm_mics|cm_dhs)$
+underweight children	^ind:(stunt|nut_sex)$|^map:n_under$
+are kids in pakistan malnourished	^ind:(stunt|nut_sex)$
+vaccination rates in punjab	^ind:(imm|hh_immd)$
+are children vaccinated in quetta	^dist:Quetta\|(imm|h_imm|p15_imm)$
+births attended by doctors	^ind:sba$
+family size in pakistan	^ind:(tfr|pds_ceb|fe_tfr)$
+how many kids per family	^ind:(tfr|pds_ceb|fe_tfr)$
+jobless rate	^ind:unemp$
+jobs for young people	^ind:(jb|lb_neet|unemp)$|^map:(l_youth|lf_youth)$
+what do workers earn in pakistan	^ind:(jb|lb_wage)$
+women's wages	^ind:(lb_gpg|lb_wage)$
+cost of living	^ind:(eco_inf|inf_spi|if_q)$
+price of rice	^ind:(spi_2|spi_3)$
+diesel price	^ind:spi_48$
+onion prices	^ind:spi_22$
+cooking oil price	^ind:(spi_13|spi_12|spi_14|spi_15)$
+the rupee	^ind:(trk_usd|er_reer|trk_reer)$
+how much foreign exchange does sbp have	^ind:(eco_res|trk_res)$
+how big is the economy	^ind:(eco_gr|\w+)$
+government debt	^ind:(eco_debt|bud_debt)$
+interest on debt	^ind:bud_int$
+how much tax does pakistan collect	^ind:tax_fbr$
+how much money do overseas pakistanis send	^ind:(tr_rem|trk_rem|bx_rem|mg_rem)$
+exports to the us	^ind:tp_USA$
+what does pakistan export	^ind:(tr_exp|tr_tex|peer_exp|trk_x)$
+factory output	^ind:(in_lsm|trk_lsm)$
+power sector debt	^ind:en_cd$
+electricity from solar	^ind:(mix|en_solar|cl_solar)$
+electricity losses by disco	^ind:en_loss$
+how many homes have electricity	^ind:hh_elec$
+gas connections	^ind:hh_gas$
+safe drinking water	^ind:(hh_tap|mc_ecoli)$|^map:water$
+sanitation	^ind:hh_toilet$|^map:toilet$
+air quality in lahore	^dist:Lahore\|(sat_pm|aq_pm|sat_pmnd|pm_d55)$|^ind:(air_iq|aq_punjab)$
+smog	^ind:(aq_src|air_iq|aq_trend|aq_punjab)$
+air quality in punjab	^ind:(aq_punjab|sat_pmp|air_iq)$
+how hot is jacobabad	^dist:Jacobabad\|(ht_d45|ht_n30|tw_d|tw_n)$
+extreme heat	^ind:cl_heat$|^map:(ht_d45|ht_n30)$
+flooding in sindh	^ind:(cl_flood|cl_risk|floods_yr|cl_fldfreq)$
+flood damage	^ind:cl_flood$
+water shortage	^ind:(cl_water|tr_water)$
+carbon emissions	^ind:(cl_co2|tr_co2)$
+rooftop solar	^ind:(en_solar|cl_solar)$
+how many people live in pakistan	^ind:pop$
+population of lahore	^dist:Lahore\|c_pop$
+how fast is the population growing	^ind:(growth|pp_pop)$
+people moving abroad for work	^ind:mb_emig$
+crime in lahore	^dist:Lahore\|(cr_mur)$|^(ind|indprov):hh_crime$
+how corrupt is pakistan	^ind:gl_gov$
+are pakistanis happy	^ind:(gl_whr|gl_life)$
+mobile money accounts	^ind:(acct|fi_acc|dpay)$
+internet use in pakistan	^ind:(net|dg)$
+who owns cars	^ind:du_d30$
+tell me about quetta	^profile:Quetta$
+peshawar	^profile:Peshawar$
+gwadar district	^profile:Gwadar$
+compare lahore and faisalabad	^loc:cmp$
+multan vs bahawalpur poverty	^loc:cmp$
+karachi vs lahore air pollution	^loc:cmp$
+sindh vs punjab literacy	^loc:prov$|^ind:(lit|gn_lit)$
+which districts have the worst stunting	^loc:rank$
+least literate districts in kp	^loc:rank$
+highest unemployment district	^loc:rank$
+why is inflation so high	AI
+why is the rupee falling	AI
+what causes poverty in pakistan	AI
+effect of remittances on households	AI
+literacy in sialkot	^dist:Sialkot\|(lit|h_lit|p_lit)$
+stunting in thar	^dist:Tharparkar\|n_stunt$
+poverty in kohistan	^dist:Kohistan( \w+)?\|(mpi_h|mpi|wealth|h_pcc)$
+unemployment in mardan	^dist:Mardan\|(l_unemp|lf_unemp)$
+women working in karachi	^dist:(\w+ )?Karachi\|(l_flfp|lf_flfp|lfw_l|lf21_flfp)$
+infant mortality in multan	^dist:Multan\|p_imr$

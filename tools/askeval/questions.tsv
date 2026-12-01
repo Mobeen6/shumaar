@@ -1,0 +1,277 @@
+# question	expected regex on route string (ind:<id> | dist:<name>|<code> | map:<code> | profile:<name> | indprov:<id> | loc:<t> | none) ; AI = Munshi should run by itself
+what is the literacy rate	^ind:(lit|gn_lit)$
+literacy rate in pakistan	^ind:(lit|gn_lit)$
+female literacy	^ind:(gn_lit|ed_flit)$
+how many women can read	^ind:(gn_lit|ed_flit)$
+literacy in lahore	^dist:Lahore\|(lit|h_lit|p_lit)$
+literacy rate of quetta	^dist:Quetta\|(lit|h_lit|p_lit)$
+how many children are out of school	^ind:oosc$
+out of school children in balochistan	^ind:oosc$
+out of school kids in tharparkar	^dist:Tharparkar\|(oosc|h_oosc)$
+girls out of school	^ind:ed_goosc$
+school enrolment	^ind:hh_ner$
+how many kids go to private school	^ind:ed_priv$
+private schools share in punjab	^ind:ed_priv$
+can class 5 children read	^ind:(aser_read|hu_learn)$
+learning levels in schools	^ind:(hu_learn|aser_read)$
+can children do maths	^ind:(aser_math|mc_num)$
+english reading levels	^ind:aser_eng$
+returns to education	^ind:hc_ret$
+how much does a year of school raise wages	^ind:hc_ret$
+poverty rate	^ind:poverty$
+how many people are poor in pakistan	^ind:poverty$
+extreme poverty	^ind:pv_intl$
+people living on less than 3 dollars a day	^ind:pv_intl$
+multidimensional poverty	^(ind:\w+|map:(mpi_h|mpi))$
+poverty in dera bugti	^dist:Dera Bugti\|(mpi_h|mpi|wealth|h_pcc)$
+richest districts	^loc:rank$|^map:(wealth|rwi|h_pcc)$
+poorest district in punjab	^loc:rank$
+inequality	^ind:(gini|pv_share)$
+gini coefficient	^ind:gini$
+food insecurity	^ind:food$
+hunger in pakistan	^ind:food$
+bisp	^ind:pv_bisp$
+benazir income support	^ind:pv_bisp$
+stunting	^ind:stunt$
+how many children are stunted	^ind:stunt$
+stunting in rajanpur	^dist:Rajanpur\|n_stunt$
+wasting in children	^(ind:(stunt|nut_sex)|map:n_waste)$
+malnutrition	^ind:(stunt|nut_sex|nu_micro)$
+anaemia in women	^ind:(nu_micro|nut_sex)$
+breastfeeding	^ind:nu_feed$
+obesity in women	^ind:nu_women$
+infant mortality	^ind:(imr|cm_imr|pds_imr)$
+child mortality	^ind:(cm_u5|cm_mics|peer_u5)$
+under 5 mortality in sindh	^ind:(cm_mics|cm_dhs|cm_u5)$
+newborn deaths	^ind:cm_nmr$
+neonatal mortality pakistan vs india	^ind:cm_nmr$
+maternal mortality	^ind:(gn_mmr|tr_mmr)$
+how many mothers die in childbirth	^ind:(gn_mmr|tr_mmr)$
+immunisation rate	^ind:(imm|hh_immd)$
+vaccination coverage in kp	^ind:(imm|hh_immd)$
+polio vaccination	^ind:(imm|hh_immd)$
+immunization in jacobabad	^dist:Jacobabad\|(imm|h_imm)$
+births in hospital	^ind:hh_inst$
+skilled birth attendance	^ind:sba$
+contraception use	^ind:(hh_cpr|ms_cp)$
+family planning	^ind:(hh_cpr|ms_cp)$
+fertility rate	^ind:(tfr|fe_tfr)$
+how many children does a woman have	^ind:(tfr|fe_tfr|pds_ceb)$
+fertility rate in balochistan	^ind:(tfr|fe_tfr)$
+life expectancy	^ind:lifeexp$
+diarrhoea in children	^ind:hl_diar$
+ors use	^ind:hl_ors$
+birth spacing	^ind:hl_bi$
+doctors per person	^ind:hu_doc$
+how many doctors in pakistan	^ind:hu_doc$
+hospital beds	^ind:hu_beds$
+health spending	^ind:hu_health$
+government spending on health	^ind:(hu_health|bud_100)$
+depression	^ind:hu_dep$
+mental health	^ind:(hu_dep|hu_anx)$
+anxiety	^ind:hu_anx$
+suicide rate	^ind:hu_suic$
+distance to hospital	^ind:hacc$|^map:(a_hmot|a_hwalk|a_hm60)$
+how far is the nearest health facility in awaran	^dist:Awaran\|(a_hmot|a_hwalk|a_hm60)$
+lady health workers	^map:lhw$|^ind:\w+$
+child marriage	^ind:(gn_marr|mc_cmar)$
+girls married before 18 in sindh	^ind:(gn_marr|mc_cmar)$
+domestic violence	^ind:gn_dv$
+wife beating justified	^ind:gn_beat$
+women decision making	^ind:gn_dec$
+gender gap index	^ind:gn_wef$
+women in parliament	^ind:(gn_parl|tr_parl)$
+birth registration	^ind:mc_breg$
+violent discipline of children	^ind:mc_disc$
+child labour	^ind:lb_child$
+children with disabilities	^ind:mc_fdif$
+are women happy	^ind:mc_happy$
+unemployment rate	^ind:unemp$
+youth unemployment	^ind:(unemp|lb_neet|jb)$|^map:(l_youth)$
+female labour force participation	^ind:(hh_flfp|lfpr|peer_flfp|lfw_l)$
+why do so few women work	AI
+how many women work	^ind:(hh_flfp|lfpr|lfw_l)$
+average salary	^ind:(lb_wage|jb)$
+how much do people earn	^ind:(jb|lb_wage)$
+gender pay gap	^ind:lb_gpg$
+informal sector	^ind:lb_inf$
+jobs in agriculture	^ind:lb_agri$
+neet youth	^ind:lb_neet$
+inflation	^ind:eco_inf$
+inflation rate now	^ind:eco_inf$
+food inflation	^ind:inf_food$
+core inflation	^ind:inf_core$
+spi	^ind:inf_spi$
+price of flour in lahore	^ind:spi_1$
+atta price	^ind:spi_1$
+price of petrol	^ind:spi_47$
+petrol price in karachi	^ind:spi_47$
+sugar price	^ind:spi_24$
+price of chicken	^ind:spi_7$
+tomato price	^ind:spi_23$
+milk price in islamabad	^ind:spi_8$
+lpg cylinder price	^ind:spi_49$
+egg prices	^ind:spi_11$
+interest rate	^ind:eco_rate$
+policy rate	^ind:eco_rate$
+kibor	^ind:trk_kibor$
+gdp growth	^ind:eco_gr$
+economic growth rate	^ind:eco_gr$
+public debt	^ind:(eco_debt|bud_debt)$
+how much debt does pakistan have	^ind:(eco_debt|bud_debt)$
+external debt	^ind:(debt_len|debt_sched)$
+who does pakistan owe money to	^ind:debt_len$
+imf repayments	^ind:debt_imf$
+eurobonds	^ind:debt_bonds$
+fiscal deficit	^ind:fis_def$
+budget deficit	^ind:fis_def$
+interest payments	^ind:bud_int$
+where does the budget go	^ind:bud_100$
+tax collection	^ind:tax_fbr$
+fbr revenue	^ind:tax_fbr$
+current account	^ind:(bx_ca|trk_ca)$
+foreign reserves	^ind:(eco_res|trk_res)$
+sbp reserves	^ind:(eco_res|trk_res)$
+dollar rate	^ind:trk_usd$
+exchange rate	^ind:(trk_usd|er_reer|trk_reer)$
+rupee to dollar	^ind:trk_usd$
+remittances	^ind:(tr_rem|trk_rem|bx_rem|mg_rem)$
+remittances from saudi arabia	^ind:mg_rem$
+exports	^ind:(tr_exp|trk_x)$
+textile exports	^ind:tr_tex$
+imports	^ind:trk_m$
+trade deficit	^ind:tr_def$
+trade with china	^ind:tp_CHN$
+biggest trading partners	^ind:tp_all$
+fdi	^ind:(bx_fdi|tr_fdi)$
+foreign investment	^ind:(bx_fdi|tr_fdi)$
+large scale manufacturing	^ind:(in_lsm|trk_lsm)$
+car sales	^ind:trk_cars$
+motorcycle sales	^ind:trk_bikes$
+petroleum sales	^ind:trk_pol$
+money supply	^ind:mo_m2$
+cash in circulation	^ind:mo_cash$
+savings rate	^ind:(eco_sav|tr_sav)$
+productivity growth	^ind:pr_tfp$
+economic complexity	^ind:eci$
+circular debt	^ind:en_cd$
+gas circular debt	^ind:en_gcd$
+capacity payments	^ind:en_cap$
+why is electricity so expensive	^ind:en_cap$
+electricity bill	^ind:en_cap$
+line losses	^ind:en_loss$
+load shedding	^ind:(firm_out|nl_dim)$|^ind:en_\w+$
+electricity generation by source	^ind:mix$
+how much electricity comes from coal	^ind:mix$
+idle power plants	^ind:en_idle$
+gas production	^ind:en_gas$
+lng imports	^ind:en_gas$
+net metering	^ind:en_solar$
+solar panels imported	^ind:cl_solar$
+solar boom	^ind:(cl_solar|en_solar)$
+households with electricity	^ind:hh_elec$
+access to electricity in balochistan	^ind:hh_elec$
+households with gas	^ind:hh_gas$
+tap water	^ind:hh_tap$
+clean drinking water	^ind:(hh_tap|mc_ecoli)$|^map:water$
+e coli in drinking water	^ind:mc_ecoli$
+toilets	^ind:hh_toilet$
+open defecation	^ind:hh_toilet$
+handwashing	^ind:mc_hw$
+internet access	^ind:(net|dg)$
+how many people use the internet	^ind:(net|dg)$|^map:h_web$
+digital payments	^ind:dpay$
+bank account ownership	^ind:(acct|fi_acc|gn_acct)$
+women with bank accounts	^ind:gn_acct$
+freelancing	^ind:dg$
+how many households own a car	^ind:du_d30$
+motorcycle ownership	^ind:du_d28$
+air conditioners	^ind:du_d8$
+fridge ownership	^ind:du_d4$
+home ownership	^ind:du_l6$
+air pollution	^ind:(air_iq|aq_trend|air_life|cl_pm)$
+smog in lahore	^ind:(aq_src|air_iq|aq_punjab)$|^dist:Lahore\|(pm_d55|sat_pm|aq_pm|sat_pmnd)$
+why is there smog in lahore	^ind:aq_src$
+pm2.5 in peshawar	^dist:Peshawar\|(sat_pm|aq_pm|sat_pmnd|pm_d55)$
+most polluted districts	^ind:aq_dist$|^loc:rank$
+how does air pollution affect health	^ind:(air_cost|air_life)$
+years of life lost to pollution	^ind:air_life$
+crop burning	^ind:sat_fires$
+brick kilns	^ind:kl_prov$
+unhealthy air days	^ind:aq_days$
+cooking with wood	^ind:(aq_cook|hh_solid)$
+clean cooking fuel	^ind:aq_clean$
+heatwave	^ind:cl_heat$
+hot nights in jacobabad	^dist:Jacobabad\|(ht_n30|ht_n30ch)$
+days above 45 degrees	^map:ht_d45$|^ind:cl_heat$
+warming in pakistan	^ind:cl_warm$
+climate change	^ind:(cl_co2|cl_risk|cl_hz|cl_warm)$
+co2 emissions	^ind:(cl_co2|tr_co2)$
+floods	^ind:(cl_flood|floods_yr|cl_risk)$
+2022 floods damage	^ind:cl_flood$
+flood deaths	^ind:floods_yr$
+flood risk in dadu	^dist:Dadu\|(cr_risk|fl_pop|fl_rep)$
+flood prone districts	^ind:cl_fldfreq$|^loc:rank$|^map:(fl_rep|cr_risk|fl_ever)$
+water scarcity	^ind:(cl_water|tr_water)$
+groundwater	^ind:env_gw$|^map:(m_depth|m_brack)$
+drought	^ind:env_gw$|^map:m_drought$
+deforestation	^ind:tr_forest$
+rainfall in tharparkar	^dist:Tharparkar\|sat_rain$
+wheat production	^ind:(wheat_bal|ag_crops)$
+crop output	^ind:ag_crops$
+wheat yield in sargodha	^dist:Sargodha\|ag_wheat$
+cotton yield	^map:ag_cotton$|^ind:ag_crops$
+population	^ind:pop$
+population of karachi	^dist:(\w+ )?Karachi\|(c_pop)$
+population growth	^ind:(growth|pp_pop)$
+sex ratio	^ind:pds_sex$
+age at marriage	^ind:pds_afm$
+urbanisation	^map:c_urb$|^ind:(sat_built|cb_belt)$
+biggest cities	^ind:(cb_belt|nl_city)$|^loc:rank$
+night lights	^ind:(nl|nl_city)$
+migration abroad	^ind:mb_emig$
+workers going to saudi arabia	^ind:mb_emig$
+why do people migrate	^ind:mb_int$
+social mobility	^ind:(mb_smi|tr_smi)$
+crime rate	^ind:hh_crime$
+murders in karachi	^dist:(\w+ )?Karachi\|cr_mur$
+court cases pending	^map:(ct24|ct_jdg|ct_clr)$
+happiness	^ind:(gl_whr|gl_life)$
+corruption	^ind:gl_gov$
+feel safe at night	^ind:gl_safe$
+human capital index	^ind:peer_hci$
+pakistan vs bangladesh exports	^ind:(peer_exp|tr_exp)$
+pakistan compared to india literacy	^ind:peer_lit$
+tariffs	^ind:tr_tariff$
+provincial finances	^ind:pf_nfc$
+nfc award	^ind:pf_nfc$
+pia losses	^ind:soe_loss$
+state owned enterprises	^ind:soe_loss$
+lahore	^profile:Lahore$
+tell me about multan	^profile:Multan$
+dera ghazi khan profile	^profile:Dera Ghazi Khan$
+lahore vs karachi literacy	^loc:cmp$
+compare punjab and sindh	^loc:prov$
+which district has the highest literacy	^loc:rank$
+lowest immunisation districts in sindh	^loc:rank$
+top 10 districts for stunting	^loc:rank$
+has poverty fallen	^(loc:trend|ind:poverty)$
+literacy trend since 2007	^(loc:trend|ind:lit)$
+does education reduce poverty	AI
+relationship between literacy and poverty	AI
+impact of floods on poverty	AI
+why is balochistan poor	AI
+what explains low female labour force participation	AI
+dengue cases	AI
+tuberculosis in pakistan	AI
+gdp per capita	AI|^ind:\w+$
+literacy in kpk	^ind:(lit|gn_lit)$
+litracy rate	^ind:(lit|gn_lit)$
+immunisaton in sindh	^ind:(imm|hh_immd)$
+unemployement	^ind:unemp$
+poverty in sindh province	^ind:poverty$
+out of school children karachi	^dist:(\w+ )?Karachi\|(oosc|h_oosc)$
+women working in faisalabad	^dist:Faisalabad\|(l_flfp|lf_flfp|lfw_l|lf21_flfp)$
+internet in gilgit	^(dist|indprov):\S*
+solar in bahawalpur	^dist:Bahawalpur\|(solar|h_solar|c_solar)$
+remittances in chakwal	^dist:Chakwal\|remit$
