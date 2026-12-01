@@ -88,6 +88,8 @@ button,select{font:inherit;cursor:pointer}
 .mc.why .mc-h{color:color-mix(in srgb,var(--ochre) 80%,var(--ink))}
 .mc-h svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mc p{margin:0;font-size:15px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.mc p.mc-ref{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:2px}
+.mc p.mc-ref a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .mc p.note{font-size:12.5px;color:var(--muted)}
 .mc p b.n{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 .delta{display:inline-block;font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border-radius:4px;background:var(--paper)}
@@ -2719,7 +2721,8 @@ const IND=[
   src:HIES,def:"Children aged 5-16 not attending school, including never enrolled (20%) and dropouts (8%).",lvl:"Province, urban/rural, sex",
   kw:["out of school","oosc","not in school","dropout","school"],
   mean:"About 28% of children aged 5-16, roughly 20 million, are out of school. Punjab has not improved since 2018-19; Balochistan fell from 59% to 45%.",
-  why:"Article 25-A guarantees free schooling to every child aged 5-16; this is the direct measure of that gap.",cav:"Census 2023 says 35.6% and ASER says about 14% for rural 6-16. See 'Which number to use' on the Data tab."},
+  why:"Article 25-A guarantees free schooling to every child aged 5-16; this is the direct measure of that gap. Each missed year costs earning power: in Pakistan a year of school raises wages by about 7% for men and 15% for women, against a 9% world average. The World Bank's Human Capital Index puts a child born in Pakistan at 41% of the productivity they could reach with full schooling and health, with only 5.1 years of real learning.",
+  ref:[["Aslam 2007, returns to education by gender in Pakistan","https://ceid.educ.cam.ac.uk/researchprogrammes/recoup/publications/workingpapers/WP1-MAs.pdf"],["Psacharopoulos & Patrinos 2018, returns to education worldwide","https://documents1.worldbank.org/curated/zh/442521523465644318/pdf/WPS8402.pdf"],["World Bank Human Capital Index 2020, Pakistan","https://databankfiles.worldbank.org/public/ddpext_download/hci/HCI_2pager_PAK.pdf"]],cav:"Census 2023 says 35.6% and ASER says about 14% for rural 6-16. See 'Which number to use' on the Data tab."},
  {id:"aser_read",theme:"Learning",name:"Class 5 can read a class 2 story",unit:"%",v:[50,65.1,38.5,44.2,45.7],prev:{w:"2021",v:[54.9,68.4,40.3,49.8,46.3]},hb:false,
   src:"ASER Pakistan 2023 (rural), Idara-e-Taleem-o-Aagahi",def:"Share of class 5 children in rural households who can read a class 2 level story in Urdu, Sindhi or Pashto, tested at home.",lvl:"District (rural)",
   kw:["read","reading","story","urdu","learning","learn","aser","class 5"],
@@ -2982,7 +2985,7 @@ function answer(ind,prov){ CUR={t:"ind",ind}; tlStop(); TL.ind=ind;
     <h2>${esc(ind.name)}${isP?" in "+where:(pi>0?", "+esc(g[pi].toLowerCase()):"")}: <b>${withU(isP?val:ind.v[pi],ind.unit)}</b>${rank}</h2></div>
     ${delta?`<div>${delta}</div>`:""}
     <div class="ans-bars">${bars(g,ind.v,pi)}</div>${tlHTML(ind,isP)}
-    <div class="meaning"><section class="mc"><p class="mc-h">${MC_ICO.mean}What it means</p><p>${mcEm(ind.mean)}</p></section><section class="mc why"><p class="mc-h">${MC_ICO.why}Why it matters</p><p>${mcEm(ind.why)}</p></section></div>
+    <div class="meaning"><section class="mc"><p class="mc-h">${MC_ICO.mean}What it means</p><p>${mcEm(ind.mean)}</p></section><section class="mc why"><p class="mc-h">${MC_ICO.why}Why it matters</p><p>${mcEm(ind.why)}</p>${ind.ref&&ind.ref.length?`<p class="mc-ref">Research: ${ind.ref.map(r=>`<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(" · ")}</p>`:""}</section></div>
     ${prov>0&&isP&&!has?`<p class="note">No ${P[prov]} figure is published for this indicator in the loaded sources, so the national value is shown.</p>`:""}
     ${prov>0&&!isP?`<p class="note">This source has no provincial breakdown; national figures shown.</p>`:""}
     ${mapBtn}
