@@ -1,3 +1,106 @@
+fmd https://www.sbp.org.pk/assets/document/Auction-Bond.pdf
+fmd https://www.sbp.org.pk/assets/document/pib-auction-fixed-rate-bid-reports-04-november-26.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Investment.pdf
+fmd https://www.sbp.org.pk/assets/document/Pakinvestbonds.xlsx
+fmd https://www.sbp.org.pk/assets/document/PIB-FRB.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-QRB_21-Aug-24.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-FRB--.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-QCA.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-Float-Arch-SA.xlsx
+fmd https://www.sbp.org.pk/assets/document/PIB-Float-Arch-Q.xlsx
+fmd https://www.sbp.org.pk/assets/document/auction-treasurybills.pdf
+fmd https://www.sbp.org.pk/assets/document/market-treasury-bills-auction-bid-report-04-dec-26.pdf
+fmd https://www.sbp.org.pk/assets/document/auction-tbills.pdf
+fmd https://www.sbp.org.pk/assets/document/tb.xlsx
+fmd https://www.sbp.org.pk/assets/document/BAT.pdf
+fmd https://www.sbp.org.pk/assets/document/BABR.pdf
+fmd https://www.sbp.org.pk/assets/document/ARBA.pdf
+fmd https://www.sbp.org.pk/assets/document/BuyBack-Auction-Summary.xlsx
+fmd https://www.sbp.org.pk/assets/document/gop-ijara-summary.xlsx
+fmd https://www.sbp.org.pk/assets/document/Auction-Fixed.pdf
+fmd https://www.sbp.org.pk/assets/document/Sukuk-Bid-Report-FRR.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Ijara-FRR.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Sukuk.pdf
+fmd https://www.sbp.org.pk/assets/document/Sukuk-Bid-Report.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Ijara-VRR.pdf
+fmd https://www.sbp.org.pk/assets/document/AucRpt-GISGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/GISGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/BaiMuajjal-Purchase-GISGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/GOP-Bai-Muajjal-Arc.xlsx
+fmd https://www.sbp.org.pk/assets/document/Auction-CNY.pdf
+fmd https://www.sbp.org.pk/assets/document/CNY_1.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Bond.pdf
+fmd https://www.sbp.org.pk/assets/document/pib-auction-fixed-rate-bid-reports-04-november-26.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Investment.pdf
+fmd https://www.sbp.org.pk/assets/document/Pakinvestbonds.xlsx
+fmd https://www.sbp.org.pk/assets/document/PIB-FRB.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-FRB--.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-QCA.pdf
+fmd https://www.sbp.org.pk/assets/document/PIB-Float-Arch-SA.xlsx
+fmd https://www.sbp.org.pk/assets/document/PIB-Float-Arch-Q.xlsx
+fmd https://www.sbp.org.pk/assets/document/auction-treasurybills.pdf
+fmd https://www.sbp.org.pk/assets/document/market-treasury-bills-auction-bid-report-04-dec-26.pdf
+fmd https://www.sbp.org.pk/assets/document/auction-tbills.pdf
+fmd https://www.sbp.org.pk/assets/document/tb.xlsx
+fmd https://www.sbp.org.pk/assets/document/gop-ijara-summary.xlsx
+fmd https://www.sbp.org.pk/assets/document/Auction-Fixed.pdf
+fmd https://www.sbp.org.pk/assets/document/Sukuk-Bid-Report-FRR.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Ijara-FRR.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Sukuk.pdf
+fmd https://www.sbp.org.pk/assets/document/Sukuk-Bid-Report.pdf
+fmd https://www.sbp.org.pk/assets/document/Auction-Ijara-VRR.pdf
+fmd https://www.sbp.org.pk/assets/document/AucRpt-GISGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/GISGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/BaiMuajjal-Purchase-GISGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/GOP-Bai-Muajjal-Arc.xlsx
+fmd https://www.sbp.org.pk/assets/document/Auction-CNY.pdf
+fmd https://www.sbp.org.pk/assets/document/CNY_1.pdf
+fmd https://www.sbp.org.pk/assets/document/Result-OMO.pdf
+fmd https://www.sbp.org.pk/assets/document/OMO-Inject-Hist.xlsx
+fmd https://www.sbp.org.pk/assets/document/OMO-MopUp-Hist.xlsx
+fmd https://www.sbp.org.pk/assets/document/Access-Facilities.pdf
+fmd https://www.sbp.org.pk/assets/document/ECR.pdf
+fmd https://www.sbp.org.pk/assets/document/IR-Corridor-Hist.xls
+fmd https://www.sbp.org.pk/assets/document/OVR-Repo-History.pdf
+fmd https://www.sbp.org.pk/assets/document/Access_Mud_Fin_Hist.xls
+fmd https://www.sbp.org.pk/assets/document/Shariah-Compliant-OMO-Injection.pdf
+fmd https://www.sbp.org.pk/assets/document/Shariah-OMO-Summary-Hist.xlsx
+fmd https://www.sbp.org.pk/assets/document/Bai-Mujjal.pdf
+fmd https://www.sbp.org.pk/assets/document/OMO-O-IjaraSukuk.pdf
+fmd https://www.sbp.org.pk/assets/document/OMO-OB-MujjalBasis.pdf
+fmd https://www.sbp.org.pk/assets/document/Result-OMO.pdf
+fmd https://www.sbp.org.pk/assets/document/OMO-Inject-Hist.xlsx
+fmd https://www.sbp.org.pk/assets/document/OMO-MopUp-Hist.xlsx
+fmd https://www.sbp.org.pk/assets/document/Access-Facilities.pdf
+fmd https://www.sbp.org.pk/assets/document/ECR.pdf
+fmd https://www.sbp.org.pk/assets/document/Access_Mud_Fin_Hist.xls
+fmd https://www.sbp.org.pk/assets/document/Shariah-Compliant-OMO-Injection.pdf
+fmd https://www.sbp.org.pk/assets/document/Shariah-OMO-Summary-Hist.xlsx
+fmd https://www.sbp.org.pk/assets/document/Bai-Mujjal.pdf
+fmd https://www.sbp.org.pk/assets/document/OMO-O-IjaraSukuk.pdf
+fmd https://www.sbp.org.pk/assets/document/OMO-OB-MujjalBasis.pdf
+fmd https://www.sbp.org.pk/assets/document/kibor-rates-04-december-2026.pdf
+fmd https://www.sbp.org.pk/economic-data/kibor-rates
+fmd https://www.sbp.org.pk/assets/document/repo-secondary-market-trading-volume-04-december-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/outright-secondary-market-trading-volume-04-december-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/call-market-trading-volume-04-december-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/islamic-transactions-trading-volume-04-december-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/cumulative-tvgs-Oct_2026.pdf
+fmd https://www.sbp.org.pk/assets/document/maturitywise_nb.pdf
+fmd https://www.sbp.org.pk/assets/document/DailyVolume-Arc-Nov-2020.pdf
+fmd https://www.sbp.org.pk/assets/document/Secondary-Markets-Transactions-in-Government-Securities-among-Banks-PDs-with-Non-Banks-03-December-2020.pdf
+fmd https://www.sbp.org.pk/assets/document/Secondary-Markets-Transactions-in-Government-Securities-among-Banks-PDs-03-December-2020.pdf
+fmd https://www.sbp.org.pk/assets/document/CMPI.pdf
+fmd https://www.sbp.org.pk/assets/document/overnightsreporates2.pdf
+fmd https://www.sbp.org.pk/assets/document/OvernightsRepoRates_Arch2.pdf
+fmd https://www.sbp.org.pk/assets/document/Cumulative-TVGS.pdf
+fmd https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/mark-to-market-revaluation-exchange-rate-04-december-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/conversion-rates-04-december-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-4-December-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/FXIM.pdf
+fmd https://www.sbp.org.pk/assets/document/BankNon-BankHoldingGoP.pdf
+fmd https://www.sbp.org.pk/assets/document/BankNon-BankHoldingGoP.pdf
 ecodata https://www.sbp.org.pk/assets/document/CNY_1.pdf
 ecodata https://www.sbp.org.pk/assets/document/Auction-CNY.pdf
 ecodata https://www.sbp.org.pk/assets/document/Auction-Fixed.pdf
@@ -6,8 +109,8 @@ ecodata https://www.sbp.org.pk/assets/document/Auction-Ijara-VRR.pdf
 ecodata https://www.sbp.org.pk/assets/document/Bank-IRC-Activity.pdf
 ecodata https://www.sbp.org.pk/assets/document/IR-Corridor-Hist.xls
 ecodata https://www.sbp.org.pk/assets/document/IR-Corridor-Hist.xls
-ecodata https://www.sbp.org.pk/assets/document/call-market-trading-volume-02-december-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/market-treasury-bills-auction-bid-report-25-nov-26.pdf
+ecodata https://www.sbp.org.pk/assets/document/call-market-trading-volume-04-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/market-treasury-bills-auction-bid-report-04-dec-26.pdf
 ecodata https://www.sbp.org.pk/assets/document/auction-treasurybills.pdf
 ecodata https://www.sbp.org.pk/assets/document/auction-tbills.pdf
 ecodata https://www.sbp.org.pk/assets/document/tb.xlsx
@@ -36,7 +139,7 @@ ecodata https://www.sbp.org.pk/assets/document/ECR.pdf
 ecodata https://www.sbp.org.pk/assets/document/QC-_Sep-26.pdf
 ecodata https://www.sbp.org.pk/assets/document/QC-_Sep-26.xlsx
 ecodata https://www.sbp.org.pk/assets/document/investments.pdf
-ecodata https://www.sbp.org.pk/assets/document/aceps-performance-overview-for-july-sep-2026-fy27.pdf
+ecodata https://www.sbp.org.pk/assets/document/aceps-performance-overview-for-july-oct-2026-fy27.pdf
 ecodata https://www.sbp.org.pk/assets/document/LTS.pdf
 ecodata https://www.sbp.org.pk/assets/document/LTS.xlsx
 ecodata https://www.sbp.org.pk/assets/document/By-type-of-finance.pdf
@@ -47,10 +150,11 @@ ecodata https://www.sbp.org.pk/assets/document/PS-Statistics.xlsx
 ecodata https://www.sbp.org.pk/assets/document/Access-Facilities.pdf
 ecodata https://www.sbp.org.pk/assets/document/OVR-Repo-History.pdf
 ecodata https://www.sbp.org.pk/economic-data/kibor-rates
-ecodata https://www.sbp.org.pk/assets/document/kibor-rates-02-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/kibor-rates-04-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/Lendingdepositrates.pdf
 ecodata https://www.sbp.org.pk/assets/document/Lendingdepositrates_Arch.xls
 ecodata https://www.sbp.org.pk/assets/document/sir.pdf
+ecodata https://www.sbp.org.pk/assets/document/BroadMoney_M2.pdf
 ecodata https://www.sbp.org.pk/assets/document/BroadMoney_M2_Arch.xls
 ecodata https://www.sbp.org.pk/assets/document/CMPI.pdf
 ecodata https://www.sbp.org.pk/assets/document/M3.pdf
@@ -68,9 +172,9 @@ ecodata https://www.sbp.org.pk/assets/document/FCS.pdf
 ecodata https://www.sbp.org.pk/assets/document/FCS_Arch.xlsx
 ecodata https://www.sbp.org.pk/assets/document/OFC.pdf
 ecodata https://www.sbp.org.pk/assets/document/OFC_Arch.xls
-ecodata https://www.sbp.org.pk/assets/document/repo-secondary-market-trading-volume-02-december-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/outright-secondary-market-trading-volume-02-december-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/islamic-transactions-trading-volume-02-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/repo-secondary-market-trading-volume-04-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/outright-secondary-market-trading-volume-04-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/islamic-transactions-trading-volume-04-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/maturitywise_banks.pdf
 ecodata https://www.sbp.org.pk/assets/document/maturitywise_nb.pdf
 ecodata https://www.sbp.org.pk/assets/document/maturitywise_nb.pdf
@@ -122,14 +226,14 @@ ecodata https://www.sbp.org.pk/assets/document/ORA_Arch.xlsx
 ecodata https://www.sbp.org.pk/assets/document/Homeremit_Arch.xlsx
 ecodata https://www.sbp.org.pk/assets/document/BPM6_Ach_M.xlsx
 ecodata https://www.sbp.org.pk/assets/document/Balancepayment_BPM6-Arch.xls
-ecodata https://www.sbp.org.pk/assets/document/mark-to-market-revaluation-exchange-rate-02-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/mark-to-market-revaluation-exchange-rate-04-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/BFER_Daily.pdf
 ecodata https://www.sbp.org.pk/assets/document/BFER_Daily_Arch.xlsx
 ecodata https://www.sbp.org.pk/assets/document/IBF_Rates.pdf
 ecodata https://www.sbp.org.pk/assets/document/IBF_Arch.xls
-ecodata https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-02-Decemeber-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-2-December-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/conversion-rates-02-december-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-4-December-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/conversion-rates-04-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/CDIS-Sdds-Invest-Position.pdf
 ecodata https://www.sbp.org.pk/assets/document/CDIS-Sdds-Invest-Position.xls
 ecodata https://www.sbp.org.pk/assets/document/RepatriationprofitDividendCountry.pdf
@@ -162,6 +266,7 @@ ecodata https://www.sbp.org.pk/assets/document/cengovdebt.pdf
 ecodata https://www.sbp.org.pk/assets/document/CenGovDebt-Archive.xls
 ecodata https://www.sbp.org.pk/assets/document/Profile.pdf
 ecodata https://www.sbp.org.pk/assets/document/Profile.xls
+ecodata https://www.sbp.org.pk/assets/document/Summary.pdf
 ecodata https://www.sbp.org.pk/assets/document/Summary.xls
 ecodata https://www.sbp.org.pk/assets/document/D-Debt-Liabilities.pdf
 ecodata https://www.sbp.org.pk/assets/document/D-Debt-Liabilities.xls
@@ -221,9 +326,9 @@ ecodata https://www.sbp.org.pk/assets/document/Productselect.pdf
 ecodata https://www.sbp.org.pk/assets/document/Productselect.xlsx
 ecodata https://www.sbp.org.pk/assets/document/ARC.xls
 ecodata https://www.sbp.org.pk/assets/document/Badla_FinancingContinuous_Funding_System_-_CFS.pdf
-guess KIBOR_Arch.xlsx 221041 b'\n\n\n\n\n\t\n<'
-guess Kibor_Arch.xlsx 221041 b'\n\n\n\n\n\t\n<'
-guess KIBOR-Arch.xlsx 221041 b'\n\n\n\n\n\t\n<'
-guess kibor_arch.xls 221039 b'\n\n\n\n\n\t\n<'
-guess KIBOR_Arch.xls 221039 b'\n\n\n\n\n\t\n<'
-guess Kibor-Rates-Arch.xlsx 221053 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xlsx 221713 b'\n\n\n\n\n\t\n<'
+guess Kibor_Arch.xlsx 221713 b'\n\n\n\n\n\t\n<'
+guess KIBOR-Arch.xlsx 221713 b'\n\n\n\n\n\t\n<'
+guess kibor_arch.xls 221711 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xls 221711 b'\n\n\n\n\n\t\n<'
+guess Kibor-Rates-Arch.xlsx 221725 b'\n\n\n\n\n\t\n<'
