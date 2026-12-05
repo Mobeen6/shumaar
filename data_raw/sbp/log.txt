@@ -4,7 +4,7 @@ ok M3-Arch.xlsx 3131793
 ok BroadMoney_M2_Arch.xls 1070080
 ok Forex_Arch.xlsx 84199
 ok ORA_Arch.xlsx 13749
-ok BFER_Daily_Arch.xlsx 775238
+ok BFER_Daily_Arch.xlsx 780016
 ok Lendingdepositrates_Arch.xls 506368
 ok IR-Corridor-Hist.xls 221696
 ok ExportsImports-Goods-Arch.xlsx 173386
