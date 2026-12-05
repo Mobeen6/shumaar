@@ -1002,6 +1002,25 @@ form.ask{position:relative}
       <dl class="kv" id="fdKV"></dl>
     </div>
   </div>
+  <h3 class="subh">Pensions</h3>
+  <div class="tiles" id="pnTiles"></div>
+  <div class="two">
+    <div class="panel">
+      <p class="maptitle">The federal pension bill has grown more than five-fold since FY14</p>
+      <p class="note" style="margin:2px 0 8px">Federal pension spending, Rs billion, fiscal years. Civil and military. Lighter bar: FY27 budget.</p>
+      <svg id="pnChart" class="chart" role="img" aria-label="Federal pension spending, Rs billion, FY14 to FY27"></svg>
+      <p class="note" style="margin-top:8px">FY14-FY20 are SBP's "superannuation allowances and pension"; from FY21 the Finance Division's "pension" line, which is slightly narrower (hence the FY21 dip).</p>
+      <p class="src-line">Source: SBP Statistical Bulletin, Federal Government Expenditure (FY14-FY25); Finance Division, Fiscal Operations July-June 2025-26 (FY26); Budget in Brief 2026-27 (FY27).</p>
+    </div>
+    <div class="panel">
+      <p class="maptitle">Pensions take about 10 rupees of every 100 the centre keeps</p>
+      <p class="note" style="margin:2px 0 8px">Federal pensions as % of net federal revenue (after provinces' NFC share). The share peaked in FY19, when revenue fell; since FY24 revenue has grown faster than pensions.</p>
+      <svg id="pnShare" class="chart" role="img" aria-label="Federal pensions as a share of net federal revenue"></svg>
+      <dl class="kv" id="pnKV"></dl>
+      <p class="src-line">Source: SBP Statistical Bulletin (net federal revenue receipts, FY15-FY25); Finance Division, Fiscal Operations 2025-26; Budget in Brief 2026-27; provincial budget reports (Dawn, Express Tribune, Pakistan Today).</p>
+    </div>
+  </div>
+  <p class="note" style="margin:4px 0 18px">Reform: federal civil servants hired from 1 July 2024 join a contributory scheme (government pays 12% of pay, the employee 10%). Armed forces recruits were due to join from July 2025, but the scheme has not yet been applied to them, though military pensions are 70% of the bill. Everyone already in service or retired stays on the old defined-benefit pension, so the bill will keep rising for decades.</p>
   <h3 class="subh">Tax</h3>
   <div class="tiles" id="txTiles"></div>
   <div class="two">
@@ -5326,6 +5345,9 @@ function tradeInds(){
   add({id:"bud_100",theme:"Economy",name:"How Rs 100 of the federal budget is spent",unit:"Rs of 100",g:["Interest","Defence","Grants","Development","Pensions","Subsidies","Civil govt","Contingencies"],v:[43,16,14,7,6,6,6,2],hb:null,
     kw:["budget","spend","spending","expenditure","rs 100","100 rupees","where does the money go","allocation","psdp","defence budget","defense"],src:"Federal Budget in Brief 2026-27, Finance Division",def:"Shares of the FY2026-27 federal budget outlay of Rs 18,771 billion.",lvl:"Federal",
     mean:"Of every Rs 100 the federal government plans to spend in FY27, Rs 43 goes on interest, Rs 16 on defence and Rs 7 on development.",why:"Interest alone uses 69% of the revenue the centre keeps after paying provinces their NFC share, so most other spending is borrowed.",cav:"Federal budget only; provinces spend separately on health and education."});
+  add({id:"bud_pen",theme:"Economy",name:"Federal pension bill",unit:"Rs bn",g:["FY27 budget","FY26","FY24","FY20","FY14"],v:[1169,1001.6,807.8,447.3,180.2],hb:true,
+    kw:["pension","pensions","pension bill","pension burden","pension spending","military pensions","civil pensions","pension reform","contributory pension"],src:"SBP Statistical Bulletin; Finance Division Fiscal Operations and Budget in Brief 2026-27",def:"Federal spending on civil and military pensions, fiscal years.",lvl:"National",
+    mean:"The federal government plans Rs 1,169bn for pensions in FY27, 70% of it military. Spending rose from Rs 180bn in FY14 to Rs 1,002bn in FY26, about 15% a year.",why:"Pensions now cost more than the federal development programme (Rs 1,000bn in FY27) and about as much as running the civil government. New civil hires since July 2024 join a contributory scheme, but the armed forces and existing staff do not yet.",cav:"FY14-FY20 use SBP's wider 'superannuation allowances and pension' line. Provinces pay their own pensions on top: about Rs 812bn in Punjab, KP and Balochistan's FY27 budgets."});
   add({id:"bud_int",theme:"Economy",name:"Interest as a share of government revenue",unit:"%",g:["Pakistan (IMF, 2024)","Sri Lanka","India","Bangladesh","United States"],v:[61.4,79.9,34,20.8,20.3],hb:true,
     kw:["interest payments","interest bill","interest to revenue","markup","interest cost"],src:"IMF WEO (Pakistan); World Bank WDI GC.XPN.INTP.RV.ZS (others)",def:"Interest payments divided by government revenue.",lvl:"Country",
     mean:"Pakistan paid about 61% of its revenue in interest in 2024, the second-highest share among countries with data after Sri Lanka.",why:"The FY27 budget puts interest at Rs 8.05 trn, 69% of net federal revenue, after falling interest rates cut the bill from Rs 9.5 trn to Rs 7.3 trn in FY26.",cav:"Pakistan uses general government revenue (IMF); other countries use central government (World Bank), so the comparison is indicative."});
@@ -5487,7 +5509,33 @@ function renderBudget(){
   DEBT.forEach(([yr,v],j)=>{sv.append("circle").attr("cx",x(yr)).attr("cy",y(v)).attr("r",4.5).attr("fill",css("--bad")).attr("data-tip",`FY${yr}: ${fmt(v)}%`);sv.append("text").attr("x",x(yr)).attr("y",j>=3&&j%2===0?y(v)+17:y(v)-9).attr("text-anchor","middle").style("fill",css("--ink")).style("font-size","10.5px").text(fmt(v));});
   sv.append("line").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(60)).attr("y2",y(60)).attr("stroke",css("--accent")).attr("stroke-dasharray","2 3");
   sv.append("text").attr("x",W-pd.r).attr("y",y(60)+14).attr("text-anchor","end").style("fill",css("--accent")).style("font-size","10.5px").text("60% of GDP");
-  renderInt();
+  renderInt(); renderPension();
+}
+
+const PEN=[[2014,180.2],[2015,185.2],[2016,222.5],[2017,303.8],[2018,333.7],[2019,392.9],[2020,447.3],[2021,440.1],[2022,541.9],[2023,666.3],[2024,807.8],[2025,910.9],[2026,1001.6],[2027,1169]];
+const PEN_NFR={2015:2123.9,2016:2218.0,2017:2583.2,2018:2478.7,2019:2037.8,2020:3278.3,2021:3527.8,2022:3739.2,2023:4656.4,2024:7097.8,2025:9946.7,2026:10519.7,2027:11751};
+function renderPension(){
+  const last=PEN[PEN.length-2], first=PEN[0], yrs=last[0]-first[0], mult=last[1]/first[1], cagr=(Math.pow(mult,1/yrs)-1)*100;
+  tiles("#pnTiles",[["Federal pension bill, FY27 budget","Rs 1.17 trn","Rs 822bn military (70%), Rs 273bn civil","bad"],["Growth, FY14 to FY26",mult.toFixed(1)+"x",`about ${Math.round(cagr)}% a year`,"bad"],["Pensions vs federal development","Rs 1,169bn","FY27, against Rs 1,000bn for the federal PSDP",""],["Provinces' pension bills, FY27","Rs 812bn+","Punjab 505, KP 207, Balochistan 100 (retirement benefits)",""]]);
+  // bars
+  let sv=d3.select("#pnChart"); sv.selectAll("*").remove(); let W=440,H=260,pd={l:44,r:10,t:18,b:28}; sv.attr("viewBox",`0 0 ${W} ${H}`);
+  const xb=d3.scaleBand().domain(PEN.map(d=>d[0])).range([pd.l,W-pd.r]).padding(.22), y=d3.scaleLinear().domain([0,1200]).range([H-pd.b,pd.t]);
+  [0,300,600,900,1200].forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",.6);sv.append("text").attr("x",pd.l-6).attr("y",y(t)+4).attr("text-anchor","end").text(t.toLocaleString());});
+  PEN.forEach(([yr,v])=>{ const bud=yr===2027;
+    sv.append("rect").attr("x",xb(yr)).attr("y",y(v)).attr("width",xb.bandwidth()).attr("height",y(0)-y(v)).attr("fill",css("--bad")).attr("fill-opacity",bud?.4:.85).attr("data-tip",`FY${String(yr).slice(2)}${bud?" budget":""}: Rs ${v.toLocaleString()}bn`);
+    if((yr%2===0&&yr<2026)||bud) sv.append("text").attr("x",xb(yr)+xb.bandwidth()/2).attr("y",H-8).attr("text-anchor","middle").text("FY"+String(yr).slice(2));
+    if([2014,2020,2024,2026,2027].includes(yr)) sv.append("text").attr("x",xb(yr)+xb.bandwidth()/2).attr("y",y(v)-5).attr("text-anchor","middle").style("fill",css("--ink")).style("font-size","10.5px").text(Math.round(v).toLocaleString()); });
+  // share line
+  const S=PEN.filter(d=>PEN_NFR[d[0]]).map(([yr,v])=>[yr,v/PEN_NFR[yr]*100]);
+  sv=d3.select("#pnShare"); sv.selectAll("*").remove(); W=440;H=200;pd={l:36,r:14,t:18,b:28}; sv.attr("viewBox",`0 0 ${W} ${H}`);
+  const x=d3.scaleLinear().domain([2015,2027]).range([pd.l,W-pd.r]), y2=d3.scaleLinear().domain([0,20]).range([H-pd.b,pd.t]);
+  [0,5,10,15,20].forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y2(t)).attr("y2",y2(t)).attr("stroke-opacity",.6);sv.append("text").attr("x",pd.l-6).attr("y",y2(t)+4).attr("text-anchor","end").text(t+"%");});
+  [2015,2018,2021,2024,2027].forEach(t=>sv.append("text").attr("x",x(t)).attr("y",H-8).attr("text-anchor","middle").text("FY"+String(t).slice(2)));
+  sv.append("path").attr("d",d3.line().x(d=>x(d[0])).y(d=>y2(d[1]))(S.slice(0,-1))).attr("fill","none").attr("stroke",css("--bad")).attr("stroke-width",2);
+  sv.append("path").attr("d",d3.line().x(d=>x(d[0])).y(d=>y2(d[1]))(S.slice(-2))).attr("fill","none").attr("stroke",css("--bad")).attr("stroke-width",2).attr("stroke-dasharray","4 3");
+  S.forEach(([yr,v])=>{ sv.append("circle").attr("cx",x(yr)).attr("cy",y2(v)).attr("r",3.5).attr("fill",css("--bad")).attr("fill-opacity",yr===2027?.5:1).attr("data-tip",`FY${String(yr).slice(2)}${yr===2027?" budget":""}: ${v.toFixed(1)}% of net federal revenue`);
+    if([2019,2022,2025,2027].includes(yr)) sv.append("text").attr("x",x(yr)).attr("y",y2(v)-8).attr("text-anchor","middle").style("fill",css("--ink")).style("font-size","10.5px").text(v.toFixed(1)); });
+  kvs("#pnKV",[["Military pensions, FY27","Rs 822bn (Rs 742bn in FY26)"],["Civil pensions, FY27","Rs 272.5bn (Rs 243bn in FY26)"],["Pension fund and increase provision","Rs 74.5bn"],["FY26 actual","Rs 1,002bn against Rs 1,055bn budgeted"],["Running the civil government, FY26","Rs 1,034bn, about the same as pensions"]]);
 }
 function renderInt(){
   const rows=INT_WDI.split(" ").map(t=>{const [c,y,v]=t.split(",");return {c,y:+y,v:+v};}).filter(r=>r.y>=2019);
