@@ -275,3 +275,9 @@ women working in faisalabad	^dist:Faisalabad\|(l_flfp|lf_flfp|lfw_l|lf21_flfp)$
 internet in gilgit	^(dist|indprov):\S*
 solar in bahawalpur	^dist:Bahawalpur\|(solar|h_solar|c_solar)$
 remittances in chakwal	^dist:Chakwal\|remit$
+households with a member abroad in Chakwal	c_abroad
+literacy gap in Tharparkar	c_litgap
+kacha house in Badin	c_pacca
+piped gas in Lahore	c_gas
+elderly in Jhelum	c_old
+census literacy in Quetta	c_lit
