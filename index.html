@@ -720,9 +720,9 @@ form.ask{position:relative}
     <p class="lede">Growth, prices and the external account. Pakistan's pattern is stop-go: each growth spurt widens the current account deficit until a crisis forces a slowdown.</p></div>
   <div class="tiles" id="ecoTiles"></div>
   <div class="panel">
-    <p class="maptitle">GDP growth and the current account, 1990-2025</p>
-    <p class="note" style="margin:2px 0 8px">Real GDP growth (bars, %) above; current account balance (% of GDP) below. Calendar-year World Bank series.</p>
-    <svg id="stopgo" class="chart" role="img" aria-label="GDP growth and current account balance 1990-2025"></svg>
+    <p class="maptitle">GDP growth and the current account, 1961-2025</p>
+    <p class="note" style="margin:2px 0 8px">Real GDP growth (bars, %) above; current account balance (% of GDP) below. Calendar-year World Bank series; the current account starts in 1976.</p>
+    <svg id="stopgo" class="chart" role="img" aria-label="GDP growth and current account balance 1961-2025"></svg>
   </div>
   <h3 class="subh" id="s-infl">Inflation</h3>
   <div class="tiles" id="cpTiles"></div>
@@ -748,8 +748,8 @@ form.ask{position:relative}
       <svg id="cpWpi" class="chart" role="img" aria-label="CPI, wholesale price index and sensitive price indicator"></svg></div>
   </div>
   <div class="two">
-    <div class="panel"><p class="maptitle">Inflation since 1990, calendar years, %</p>
-      <svg id="cpiChart" class="chart" role="img" aria-label="Inflation 1990-2025"></svg></div>
+    <div class="panel"><p class="maptitle">Inflation since 1960, calendar years, %</p>
+      <svg id="cpiChart" class="chart" role="img" aria-label="Inflation 1960-2025"></svg></div>
     <div class="panel"><p class="maptitle">Where to read more</p>
       <p style="margin:6px 0 10px;font-size:14px">How prices hit the poorest fifth harder than the richest, and food against non-food by spending group, is on the Poverty tab. The policy rate's response is just below.</p>
       <button type="button" class="linkbtn" data-go="poverty">Who inflation hurts →</button>
@@ -793,8 +793,8 @@ form.ask{position:relative}
   <div class="two">
     <div class="panel">
       <p class="maptitle">Total reserves, $bn, end of year</p>
-      <p class="note" style="margin:2px 0 8px">Including gold. Red bars mark the low points that preceded IMF programmes.</p>
-      <svg id="resChart" class="chart" role="img" aria-label="Pakistan total reserves 1990-2025"></svg>
+      <p class="note" style="margin:2px 0 8px">Including gold. Red bars mark the low points that preceded IMF programmes since 1990.</p>
+      <svg id="resChart" class="chart" role="img" aria-label="Pakistan total reserves 1960-2025"></svg>
     </div>
     <div class="panel">
       <p class="maptitle">Months of imports reserves can pay for</p>
@@ -836,7 +836,7 @@ form.ask{position:relative}
     <div class="panel">
       <p class="maptitle">Savings and investment, Pakistan, % of GDP</p>
       <p class="note" style="margin:2px 0 8px">When investment runs above savings, the gap is filled by foreign borrowing: the current account deficit.</p>
-      <svg id="savInvChart" class="chart" role="img" aria-label="Pakistan national savings and investment 1995-2025"></svg>
+      <svg id="savInvChart" class="chart" role="img" aria-label="Pakistan national savings and investment since 1960"></svg>
     </div>
     <div class="panel">
       <p class="maptitle">National savings, % of GDP</p>
@@ -1316,7 +1316,7 @@ form.ask{position:relative}
     <p class="lede">Pakistan exports less of what it produces than almost any country at its income. Workers abroad now send home more than all goods exports earn.</p></div>
   <div class="tiles" id="trTiles"></div>
   <div class="panel">
-    <p class="maptitle">Exports as a share of GDP, 1990-2025</p>
+    <p class="maptitle">Exports as a share of GDP, 1960-2025</p>
     <p class="note" style="margin:2px 0 8px">Goods and services. Pakistan was ahead of India and Bangladesh in the 1990s.</p>
     <svg id="expChart" class="chart" role="img" aria-label="Exports as share of GDP, Pakistan, Bangladesh, India, Vietnam"></svg>
   </div>
@@ -3663,7 +3663,7 @@ function lineChart(sel,yrs,series,opt){
   const x=d3.scaleLinear().domain([yrs[0],yrs.at(-1)]).range([pd.l,W-pd.r]);
   const all=series.flatMap(s=>s.v).filter(v=>v!=null); const y=d3.scaleLinear().domain([Math.min(0,d3.min(all)),opt.max||d3.max(all)]).nice().range([H-pd.b,pd.t]);
   y.ticks(5).forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",t===0?1:.6);sv.append("text").attr("x",pd.l-6).attr("y",y(t)+4).attr("text-anchor","end").text(t+(opt.unit||""));});
-  yrs.filter(t=>t%5===0).forEach(t=>sv.append("text").attr("x",x(t)).attr("y",H-6).attr("text-anchor","middle").text(t));
+  yrs.filter(t=>t%(yrs.length>45?10:5)===0).forEach(t=>sv.append("text").attr("x",x(t)).attr("y",H-6).attr("text-anchor","middle").text(t));
   const ends=[];
   series.forEach(s=>{ sv.append("path").attr("d",d3.line().defined(v=>v!=null).x((v,j)=>x(yrs[j])).y(v=>y(v))(s.v)).attr("fill","none").attr("stroke",css(s.c)).attr("stroke-width",s.w||2);
     const lv=[...s.v].reverse().find(v=>v!=null); ends.push({y:y(lv),t:`${s.n} ${fmt(lv)}${opt.unit||""}`,c:s.c}); });
@@ -3675,15 +3675,15 @@ function lineChart(sel,yrs,series,opt){
 function drawStopGo(e){
   const sv=d3.select("#stopgo"); sv.selectAll("*").remove(); const W=760,H=392,pd={l:40,r:16,t:24,b:42},mid=196; sv.attr("viewBox",`0 0 ${W} ${H}`);
   const yrs=e.years; const x=d3.scaleBand().domain(yrs).range([pd.l,W-pd.r]).padding(.2);
-  const yg=d3.scaleLinear().domain([-2,8]).range([mid-14,pd.t]); const yc=d3.scaleLinear().domain([-8,4]).range([H-pd.b,mid+26]);
-  [-2,0,2,4,6,8].forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",yg(t)).attr("y2",yg(t)).attr("stroke-opacity",t===0?1:.5);sv.append("text").attr("x",pd.l-6).attr("y",yg(t)+4).attr("text-anchor","end").text(t);});
+  const gmax=Math.max(8,Math.ceil(d3.max(e.growth.filter(v=>v!=null))/2)*2); const yg=d3.scaleLinear().domain([-2,gmax]).range([mid-14,pd.t+14]); const yc=d3.scaleLinear().domain([-8,4]).range([H-pd.b,mid+26]);
+  d3.range(-2,gmax+1,2).forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",yg(t)).attr("y2",yg(t)).attr("stroke-opacity",t===0?1:.5);sv.append("text").attr("x",pd.l-6).attr("y",yg(t)+4).attr("text-anchor","end").text(t);});
   [-8,-4,0,4].forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",yc(t)).attr("y2",yc(t)).attr("stroke-opacity",t===0?1:.5);sv.append("text").attr("x",pd.l-6).attr("y",yc(t)+4).attr("text-anchor","end").text(t);});
   sv.append("text").attr("x",pd.l).attr("y",12).style("fill",css("--ink")).text("GDP growth, %");
   sv.append("text").attr("x",pd.l).attr("y",yc(4)-8).style("fill",css("--ink")).text("Current account, % of GDP");
   sv.append("g").selectAll("rect").data(e.growth).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>yg(Math.max(0,v))).attr("height",v=>Math.abs(yg(v)-yg(0))).attr("fill",v=>css(v>=6?"--accent":"--t3")).attr("rx",1);
   sv.append("g").selectAll("rect").data(e.ca).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>yc(Math.max(0,v))).attr("height",v=>Math.abs(yc(v)-yc(0))).attr("fill",v=>css(v<-4?"--bad":v<0?"--c3":"--good")).attr("rx",1);
-  yrs.filter(t=>t%5===0).forEach(t=>sv.append("text").attr("x",x(t)+x.bandwidth()/2).attr("y",H-26).attr("text-anchor","middle").text(t));
-  [[2008,"2008 crisis"],[2018,"2018-19 squeeze"],[2023,"2022-23 crisis"]].forEach(([yr,l])=>{const cx=x(yr)+x.bandwidth()/2; sv.append("text").attr("x",cx).attr("y",H-6).attr("text-anchor","middle").style("font-size","9.5px").style("fill",css("--bad")).text(l);});
+  yrs.filter(t=>t%(yrs.length>45?10:5)===0).forEach(t=>sv.append("text").attr("x",x(t)+x.bandwidth()/2).attr("y",H-26).attr("text-anchor","middle").text(t));
+  [[2008,"2008 crisis"],[2018,"2018-19"],[2023,"2022-23"]].forEach(([yr,l])=>{const cx=x(yr)+x.bandwidth()/2; sv.append("text").attr("x",cx).attr("y",H-6).attr("text-anchor","middle").style("font-size","9.5px").style("fill",css("--bad")).text(l);});
   hoverX(sv,yrs,bandX(x,pd.l,W-pd.r),spanY(H-pd.b,pd.t),[{n:"GDP growth",v:e.growth,c:"--accent",ys:yg},{n:"Current account, % of GDP",v:e.ca,c:"--bad",ys:yc}],{unit:"%"});
 }
 function renderEcon(){
@@ -3696,17 +3696,17 @@ function renderEcon(){
   const tr=TRADE.trade.filter(i=>i.key!=="resmo"), rm=TRADE.trade.filter(i=>i.key==="resmo");
 
   tiles("#resTiles",[["SBP reserves","$21.5 bn","week to 9 Oct 2026; low of $15.9bn in June",""],["Commercial banks","$5.4 bn","foreign currency held by banks",""],["Total liquid reserves","$26.9 bn","SBP plus banks",""],["Import cover","3.0 months","SBP reserves; 3 months is the usual floor","bad"]]);
-  const yrs=e.years; { const sv=d3.select("#resChart"); sv.selectAll("*").remove(); const W=420,H=250,pd={l:34,r:8,t:10,b:24}; sv.attr("viewBox",`0 0 ${W} ${H}`);
+  const yrs=e.years, RM0=Math.max(0,e.resmo.findIndex(v=>v!=null)); { const sv=d3.select("#resChart"); sv.selectAll("*").remove(); const W=420,H=250,pd={l:34,r:8,t:10,b:24}; sv.attr("viewBox",`0 0 ${W} ${H}`);
     const x=d3.scaleBand().domain(yrs).range([pd.l,W-pd.r]).padding(.18), y=d3.scaleLinear().domain([0,30]).range([H-pd.b,pd.t]);
     [0,10,20,30].forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",.6);sv.append("text").attr("x",pd.l-5).attr("y",y(t)+4).attr("text-anchor","end").text(t);});
     const lows=new Set([1996,2000,2008,2013,2018,2022]);
     sv.append("g").selectAll("rect").data(e.res).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>y(v)).attr("height",v=>y(0)-y(v)).attr("rx",1).attr("fill",(v,j)=>css(lows.has(yrs[j])?"--bad":"--t3"));
-    yrs.filter(t=>t%5===0).forEach(t=>sv.append("text").attr("x",x(t)+x.bandwidth()/2).attr("y",H-6).attr("text-anchor","middle").text(t));
-    sv.append("text").attr("x",x(2025)+x.bandwidth()/2).attr("y",y(26.5)-4).attr("text-anchor","end").style("fill",css("--ink")).text("26.5");
+    yrs.filter(t=>t%(yrs.length>45?10:5)===0).forEach(t=>sv.append("text").attr("x",x(t)+x.bandwidth()/2).attr("y",H-6).attr("text-anchor","middle").text(t));
+    { const ly=yrs.at(-1), lv=e.res.at(-1); if(lv!=null) sv.append("text").attr("x",x(ly)+x.bandwidth()/2).attr("y",y(lv)-4).attr("text-anchor","end").style("fill",css("--ink")).text(fmt(lv)); }
     hoverX(sv,yrs,bandX(x,pd.l,W-pd.r),y,[{n:"Reserves, $ bn",v:e.res,c:"--t3"}],{}); }
-  { const r=lineChart("#resMoChart",yrs.slice(5),[{n:"",v:e.resmo.slice(5),c:"--accent",w:2.5}],{unit:"",w:420,h:250,r:30,max:9,labels:false});
-    r.sv.append("line").attr("x1",r.x(1995)).attr("x2",r.x(2025)).attr("y1",r.y(3)).attr("y2",r.y(3)).attr("stroke",css("--bad")).attr("stroke-dasharray","5 4");
-    r.sv.append("text").attr("x",r.x(1995)+4).attr("y",r.y(3)-5).attr("text-anchor","start").style("fill",css("--bad")).text("3 months"); }
+  { const r=lineChart("#resMoChart",yrs.slice(RM0),[{n:"",v:e.resmo.slice(RM0),c:"--accent",w:2.5}],{unit:"",w:420,h:250,r:30,max:9,labels:false});
+    r.sv.append("line").attr("x1",r.x(yrs[RM0])).attr("x2",r.x(yrs.at(-1))).attr("y1",r.y(3)).attr("y2",r.y(3)).attr("stroke",css("--bad")).attr("stroke-dasharray","5 4");
+    r.sv.append("text").attr("x",r.x(yrs[RM0])+4).attr("y",r.y(3)-5).attr("text-anchor","start").style("fill",css("--bad")).text("3 months"); }
   renderSavings(); renderClimate(); renderPoverty(); renderFood(); renderNutDist(); renderNutSex(); renderNutrition(); renderGender(); renderMobility();
 }
 const SAVY=d3.range(1995,2026);
@@ -3719,8 +3719,8 @@ const kvs=(el,a)=>{$(el).innerHTML=a.map(([k,v])=>`<dt>${k}</dt><dd>${kvSplit(v)
 function renderSavings(){
   const e=TRADE.econ; if(!e.savser) return;
   tiles("#savTiles",[["National savings, FY26","14.1%","of GDP (Economic Survey); 15.2% in 2025 (WDI)","bad"],["Investment, FY26","14.4%","of GDP; 13.2% in 2024 (WDI)","bad"],["Bangladesh and India","about 35%","of GDP saved, 2025",""],["Expected at Pakistan's income","18.6%","similar-income median 19.5%",""]]);
-  lineChart("#savInvChart",SAVY,[{n:"Investment",v:e.invser,c:"--ochre"},{n:"Savings",v:e.savser.PAK,c:"--bad",w:2.5}],{unit:"%",w:420,h:250,r:132,max:25});
-  lineChart("#savCmpChart",SAVY,[{n:"Bangladesh",v:e.savser.BGD,c:"--t4"},{n:"India",v:e.savser.IND,c:"--ochre"},{n:"Pakistan",v:e.savser.PAK,c:"--bad",w:2.5}],{unit:"%",w:420,h:250,r:132,max:45});
+  lineChart("#savInvChart",TRADE.econ.savser.PAK.length===TRADE.econ.years.length?TRADE.econ.years:SAVY,[{n:"Investment",v:e.invser,c:"--ochre"},{n:"Savings",v:e.savser.PAK,c:"--bad",w:2.5}],{unit:"%",w:420,h:250,r:132,max:25});
+  lineChart("#savCmpChart",TRADE.econ.savser.PAK.length===TRADE.econ.years.length?TRADE.econ.years:SAVY,[{n:"Bangladesh",v:e.savser.BGD,c:"--t4"},{n:"India",v:e.savser.IND,c:"--ochre"},{n:"Pakistan",v:e.savser.PAK,c:"--bad",w:2.5}],{unit:"%",w:420,h:250,r:132,max:45});
 }
 const AQ={yr:d3.range(2000,2024),pm:[57.3,56.6,57.8,58.0,56.7,56.8,54.0,52.8,52.7,50.9,57.1,55.2,55.9,54.3,54.7,57.7,56.6,56.7,61.5,53.5,54.8,58.6,57.9,58.4],
  dist:[["Peshawar",62.1],["Lahore",59.5],["Sheikhupura",53.1],["Gujranwala",50.8],["Kasur",50.8],["Rawalpindi",48.9],["Sialkot",48.4],["Multan",43.6],["Attock",43.3],["Muzaffargarh",42.9],["Rahim Yar Khan",42.8],["Vehari",41.0],["Khanewal",40.8],["Bhakkar",40.4],["Bahawalnagar",40.0],["Bahawalpur",38.9],["Sargodha",38.5],["Gujrat",38.3],["Faisalabad",37.2],["Jhang",36.6],["Karachi East",32.9],["Karachi Malir",31.9],["Karachi Central",31.6],["Karachi South",30.2],["Karachi West",30.0]],
