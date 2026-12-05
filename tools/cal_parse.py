@@ -55,6 +55,27 @@ for i in range(-14,91):
     if d.day<=3 and d.weekday()<5 and all((d-dt.timedelta(days=x)).weekday()>=5 for x in range(1,d.day)):
         pm=(d.replace(day=1)-dt.timedelta(days=1))
         ev.append(dict(d=d.isoformat(),t='Inflation (CPI)',ref=pm.strftime('%b %Y'),src='PBS',k='usual',note='PBS usually publishes on the first working day of the month',url='https://www.pbs.gov.pk/cpi',big=1))
+# rule-based, usual timing for the This month series that come from outside SBP and PBS-CPI (first working day on or after the usual date)
+def onafter(y,m,day):
+    d=dt.date(y,m,day)
+    while d.weekday()>=5: d+=dt.timedelta(days=1)
+    return d
+def mback(d,n):
+    y,m=d.year,d.month-n
+    while m<1: m+=12; y-=1
+    return dt.date(y,m,1).strftime('%b %Y')
+RULES=[(2,1,'Petroleum product sales (OCAC)','OCAC','OCAC figures usually appear on the first or second working day; reported by brokerages','https://ocac.org.pk'),
+       (12,1,'Car and motorcycle sales (PAMA)','PAMA','PAMA usually posts its sheet around the 10th to 12th','https://www.pama.org.pk'),
+       (18,1,'Electricity generation','NEPRA','Monthly generation by fuel is usually reported around the middle of the month','https://www.nepra.org.pk'),
+       (19,2,'Large-scale manufacturing (LSM)','PBS','PBS usually releases LSM about seven weeks after the month ends','https://www.pbs.gov.pk/industry-2/')]
+for k in range(0,4):
+    y,m=today.year,today.month+k-1
+    while m>12: m-=12; y+=1
+    while m<1: m+=12; y-=1
+    for day,lag,t,src,note,url in RULES:
+        d=onafter(y,m,day)
+        if (today-dt.timedelta(days=14))<=d<=(today+dt.timedelta(days=90)):
+            ev.append(dict(d=d.isoformat(),t=t,ref=mback(d,lag),src=src,k='usual',note=note,url=url))
 # keep earlier official events already in calendar.json (the SBP page only lists the current month)
 old=json.load(open('calendar.json')).get('ev',[]) if os.path.exists('calendar.json') else []
 seen={(e['d'],e['t']) for e in ev}

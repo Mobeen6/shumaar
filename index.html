@@ -928,8 +928,8 @@ form.ask{position:relative}
       <label class="calall"><input type="checkbox" id="calAll"> Show every SBP table</label>
       <span>Add to your calendar: <a href="https://calendar.google.com/calendar/u/0/r?cid=webcal%3A%2F%2Fshumaar.org%2Fcalendar.ics" target="_blank" rel="noopener">Google</a> · <a href="webcal://shumaar.org/calendar.ics" id="calWebcal">Apple</a> · <a href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fshumaar.org%2Fcalendar.ics&amp;name=Pakistan%20data%20releases" target="_blank" rel="noopener">Outlook</a> · <button type="button" class="fbbtn" id="calCopy">Copy feed link</button></span>
     </div>
-    <p class="note" style="margin-top:10px">Dates are SBP's own, from its data calendar ("not later than") and monetary policy calendar. PBS publishes no calendar, so its CPI and weekly price dates are marked <i>expected</i> and can move. The calendar refreshes every morning.</p>
-    <p class="note">Source: State Bank of Pakistan data calendar and MPC calendar; Pakistan Bureau of Statistics.</p>
+    <p class="note" style="margin-top:10px">Dates are SBP's own, from its data calendar ("not later than") and monetary policy calendar. PBS, PAMA, OCAC and NEPRA publish no calendars, so their dates (CPI, weekly prices, LSM, car and fuel sales, power generation) are marked <i>expected</i> from past timing and can move. The calendar refreshes every morning.</p>
+    <p class="note">Source: State Bank of Pakistan data calendar and MPC calendar; Pakistan Bureau of Statistics; usual timing of PAMA, OCAC and NEPRA releases.</p>
   </div>
   <h3 class="subh" id="spiH">Prices this week</h3>
   <div class="panel" id="spiPanel">
@@ -6208,13 +6208,13 @@ function calDraw(){ if(!CAL) return; const all=$("#calAll").checked, t=new Date(
   $("#calNext").innerHTML=nx.map(li).join("")||`<li><span class="cd"></span><span class="ce">Nothing scheduled.</span></li>`;
   $("#calPast").innerHTML=ps.map(li).join("")||`<li><span class="cd"></span><span class="ce">Nothing released.</span></li>`;
   const big=CAL.ev.find(e=>e.big&&e.d>=td);
-  $("#calNote").textContent=(big?`Next big one: ${big.t.toLowerCase().startsWith("monetary")?"the policy rate decision":big.t+(big.ref?" for "+new Date("1 "+big.ref).toLocaleDateString("en-GB",{month:"long"}):"")}, ${big.k==="usual"?"expected ":""}${new Date(big.d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}. `:"")+`SBP and PBS releases, checked ${new Date(CAL.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}.`;
+  $("#calNote").textContent=(big?`Next big one: ${big.t.toLowerCase().startsWith("monetary")?"the policy rate decision":big.t+(big.ref?" for "+new Date("1 "+big.ref).toLocaleDateString("en-GB",{month:"long"}):"")}, ${big.k==="usual"?"expected ":""}${new Date(big.d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}. `:"")+`SBP, PBS and industry releases, checked ${new Date(CAL.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}.`;
 }
 fetch("calendar.json").then(r=>r.ok?r.json():null).then(d=>{ if(d&&d.ev){ CAL=d; calDraw(); } else $("#calNote").textContent="The release calendar could not be loaded."; }).catch(()=>{ $("#calNote").textContent="The release calendar could not be loaded."; });
 $("#calAll").addEventListener("change",calDraw);
 $("#calCopy").addEventListener("click",()=>{ const u="https://shumaar.org/calendar.ics", b=$("#calCopy"); const done=()=>{ b.textContent="Copied"; setTimeout(()=>b.textContent="Copy feed link",1500); };
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done).catch(()=>{ b.textContent=u; }); });
-REG.calNext=()=>CAL?CAL.ev.map(e=>R("Data release calendar",e.t+(e.ref?" ("+e.ref+")":""),"Pakistan",e.d,null,"",e.src==="SBP"?"State Bank of Pakistan":"Pakistan Bureau of Statistics","",e.k==="usual"?"Usual timing, not an official date":"Official: not later than this date")):[];
+REG.calNext=()=>CAL?CAL.ev.map(e=>R("Data release calendar",e.t+(e.ref?" ("+e.ref+")":""),"Pakistan",e.d,null,"",({SBP:"State Bank of Pakistan",PBS:"Pakistan Bureau of Statistics",OCAC:"Oil Companies Advisory Council",PAMA:"Pakistan Automotive Manufacturers Association",NEPRA:"NEPRA"}[e.src]||e.src),"",e.k==="usual"?"Usual timing, not an official date":"Official: not later than this date")):[];
 /* ---------- weekly prices (PBS SPI) ---------- */
 let SPI=null;
 const spiShort=n=>n.replace(/\(.*?\)/g,"").replace(/\b(DALDA\/HABIB|DALDA|NATIONAL\/SHAN|NATIONAL|Lipton Yellow Label|Philips|LIFEBUOY|Capstan|Gul Ahmed\/Al Karam|NIDO|Bata|Sufi)\b/gi,"").replace(/or Other (superior Quality|Similar Brand)/i,"").replace(/,?\s*\bor\b\s*$/i,"").replace(/\s*,\s*/g," ").replace(/\s+/g," ").trim();
