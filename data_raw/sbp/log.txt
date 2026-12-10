@@ -1,12 +1,12 @@
-ok Homeremit_Arch.xlsx 213473
+ok Homeremit_Arch.xlsx 212879
 ok BPM6_Ach_M.xlsx 76025
 ok M3-Arch.xlsx 3131793
 ok BroadMoney_M2_Arch.xls 1071104
-ok Forex_Arch.xlsx 84199
+ok Forex_Arch.xlsx 84302
 ok ORA_Arch.xlsx 14004
 ok BFER_Daily_Arch.xlsx 780016
 ok Lendingdepositrates_Arch.xls 506368
-ok IR-Corridor-Hist.xls 221696
+ok IR-Corridor-Hist.xls 61952
 ok ExportsImports-Goods-Arch.xlsx 173386
 ok QGDP.xlsx 58122
 ok GDP_table.xlsx 29395
