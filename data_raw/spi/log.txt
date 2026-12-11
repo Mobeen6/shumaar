@@ -231,3 +231,8 @@
 
 
 
+2026-12-10 page ok, 4 files: https://www.pbs.gov.pk/wp-content/uploads/2020/07/3.-SPI-Report-10.12.2026.xlsx | https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf | https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.xlsx | https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Executive-Summary-Report_10.12.2026.pdf
+  got data_raw/spi/2026-12-10__3.-SPI-Report-10.12.2026.xlsx
+  got data_raw/spi/2026-12-10__SPI-Annexture_10.12.2026.pdf
+  got data_raw/spi/2026-12-10__SPI-Annexture_10.12.2026.xlsx
+  got data_raw/spi/2026-12-10__SPI-Executive-Summary-Report_10.12.2026.pdf
