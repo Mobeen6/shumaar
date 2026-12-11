@@ -6,7 +6,7 @@ ok Forex_Arch.xlsx 84302
 ok ORA_Arch.xlsx 14004
 ok BFER_Daily_Arch.xlsx 780016
 ok Lendingdepositrates_Arch.xls 506368
-ok IR-Corridor-Hist.xls 61952
+ok IR-Corridor-Hist.xls 222208
 ok ExportsImports-Goods-Arch.xlsx 173386
 ok QGDP.xlsx 58122
 ok GDP_table.xlsx 29395
