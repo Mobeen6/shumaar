@@ -6583,7 +6583,7 @@ buildSubnav(); addTools(); setTimeout(()=>{ try{ tidyTitles(); headlineNotes(); 
   <p class="note">Send from your JazzCash, Easypaisa or bank app to this number. Any amount is welcome. Shumaar is not a registered charity, so contributions are not tax-deductible.</p>
 </dialog>
 <script>
-(function(){const SUP={"title": "Muhammad Mobeen Mukhtar", "wallets": [{"name": "JazzCash", "num": "0320 7434088"}]};
+(function(){const SUP={"title": "Muhammad Mobeen Mukhtar", "wallets": [{"name": "JazzCash · Easypaisa", "num": "0320 7434088"}]};
 const w=SUP.wallets.filter(x=>x.num); if(!w.length) return;
 const b=document.getElementById("supOpen"), d=document.getElementById("supDlg"), box=document.getElementById("supWal");
 box.innerHTML=w.map((x,i)=>`<div class="supw"><div><b>${x.name}</b><div class="num">${x.num}</div><div class="ttl">${x.title||SUP.title}</div></div><button type="button" data-i="${i}">Copy</button></div>`).join("");
