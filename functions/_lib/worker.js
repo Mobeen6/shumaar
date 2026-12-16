@@ -11,6 +11,7 @@ import AskCore from "./askcore.js";
 import BUNDLE from "./askdata.json";
 import { makeDataApi } from "./dataapi.js";
 import { logQuestion, logFeedback, statsPage } from "./log.js";
+import { handleContact, contactRows, TYPES } from "./contact.js";
 const DATA = makeDataApi(BUNDLE);
 
 const CATALOG = AskCore.catalog(BUNDLE);
@@ -114,7 +115,9 @@ export default {
       return json(r.body, r.status, head);
     }
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-    if (url.pathname.endsWith("/health")) return json({ ok: !!(env.ANTHROPIC_API_KEY && env.ASK_KV), log: !!env.DB, has: { key: !!env.ANTHROPIC_API_KEY, kv: !!env.ASK_KV, db: !!env.DB, token: !!env.PREWARM_TOKEN }, data: BUNDLE.built }, 200, cors);
+    if (url.pathname.endsWith("/health")) return json({ ok: !!(env.ANTHROPIC_API_KEY && env.ASK_KV), log: !!env.DB, has: { mail: !!(env.CONTACT_MAIL && env.CONTACT_TO), key: !!env.ANTHROPIC_API_KEY, kv: !!env.ASK_KV, db: !!env.DB, token: !!env.PREWARM_TOKEN }, data: BUNDLE.built }, 200, cors);
+    // Contact form: feedback, data-error reports and enquiries (saved in D1, emailed to the owner).
+    if (url.pathname.endsWith("/contact")) return handleContact(req, env, ctx, json, cors);
     // Question log and feedback (from the page), and the private stats page.
     if (url.pathname.endsWith("/log") || url.pathname.endsWith("/fb")) {
       if (req.method !== "POST") return json({ code: "not_found" }, 404, cors);
@@ -126,7 +129,15 @@ export default {
     if (url.pathname.endsWith("/stats")) {
       if (!env.DB || !env.PREWARM_TOKEN || url.searchParams.get("token") !== env.PREWARM_TOKEN) return new Response("Not found", { status: 404 });
       const days = Math.min(Math.max(+url.searchParams.get("days") || 30, 1), 3650);
-      return new Response(await statsPage(env.DB, days), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+      let page = await statsPage(env.DB, days);
+      try {
+        const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+        const rows = await contactRows(env.DB, since);
+        const e = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+        const sec = `<section><h2>Contact messages</h2><p class="m">${rows.length} in this period, newest first.</p>` + (rows.length ? `<div class="tw"><table><tr><th>Date</th><th>Type</th><th>From</th><th>About</th><th>Message</th></tr>${rows.map((r) => { let c = {}; try { c = JSON.parse(r.ctx || "{}"); } catch (x) {} return `<tr><td>${e(r.day)}</td><td>${e(TYPES[r.type] || r.type)}</td><td>${e(r.name)}${r.email ? "<br>" + e(r.email) : ""}</td><td>${e(c.item || c.view || "")}</td><td style="white-space:pre-wrap">${e(r.msg)}</td></tr>`; }).join("")}</table></div>` : "") + `</section>`;
+        page = page.replace('<section><h2>No answer', sec + '<section><h2>No answer');
+      } catch (x) { console.log("contact stats error", x.message); }
+      return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
     }
     if (url.pathname.endsWith("/sig")) return json({ sig: AskCore.sig(url.searchParams.get("q") || "") }, 200, cors);
     if (req.method !== "POST" || !url.pathname.endsWith("/ask")) return json({ code: "not_found" }, 404, cors);

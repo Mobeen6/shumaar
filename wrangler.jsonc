@@ -8,6 +8,10 @@
   // Storage is created automatically on first deploy (no IDs needed).
   "kv_namespaces": [{ "binding": "ASK_KV" }],
   "d1_databases": [{ "binding": "DB", "database_name": "shumaar-log" }],
+  // Contact form email via Email Routing. The inbox (CONTACT_TO) is a dashboard secret so it stays out of this public repo;
+  // it must be a verified destination address in Email Routing.
+  "send_email": [{ "name": "CONTACT_MAIL" }],
+  "vars": { "CONTACT_FROM": "contact@shumaar.org" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
