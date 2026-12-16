@@ -583,9 +583,9 @@ form.ask{position:relative}
 .trkhead{font-family:var(--f-display);font-size:clamp(19px,2.6vw,23px);line-height:1.3;margin:0;text-wrap:balance;max-width:52ch}
 
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
-.brandrow .brand{order:0}.brandrow #supOpen{order:0;margin:0 auto 0 0}.brandrow .ctbtn{order:1;margin:0 6px 0 0}.brandrow .themesw{order:2}
-@media (min-width:900px){.brandrow .supbtn{order:2;margin:0;flex:none}.brandrow #supOpen{order:0;margin:0 0 0 -4px}.brandrow .themesw{order:3}.brandrow .brand{flex:none}}
-@media (min-width:900px) and (max-width:1180px){.brandrow .brand .bn{display:none}.brandrow .themesw button span{display:none}.brandrow .themesw button{padding:5px 8px}}
+.top .brandrow .brand{order:0;margin-right:auto}.top .brandrow .ctbtn{order:1;margin:0}.top .brandrow #supOpen{order:2;margin:0}.top .brandrow .themesw{order:3;margin-left:4px}.top .brandrow{gap:8px}
+@media (min-width:900px){.top .topin{flex-wrap:wrap;row-gap:8px}.top .brandrow{display:flex}.top .views{order:5;flex:1 1 100%!important;justify-content:center}}
+@media (max-width:480px){.top .brandrow .brand .bn{display:none}.top .brandrow .ctbtn span{display:none}.top .brandrow .ctbtn{padding:0 10px}.top .brandrow .themesw button span{display:none}.top .brandrow{gap:6px}}
 .ctform{display:grid;gap:10px}.ctform label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
 .ctform select,.ctform input,.ctform textarea{font:400 14px var(--f-body);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 10px;width:100%;box-sizing:border-box}
 .ctform textarea{resize:vertical;min-height:110px}.ctform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -596,10 +596,10 @@ form.ask{position:relative}
 .ctdone{text-align:center;padding:10px 0}.ctdone b{display:block;font:600 18px var(--f-display);margin-bottom:6px}
 .src-line .rep{all:unset;cursor:pointer;margin-left:8px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;font-size:inherit;white-space:nowrap}.src-line .rep:hover{color:var(--accent)}.src-line .rep::after{content:"Report an issue"}
 @media (max-width:560px){.ctform .two{grid-template-columns:1fr}}
-.supbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:600 12.5px var(--f-body);color:var(--accent);border:1px solid var(--accent);margin-left:auto;margin-right:8px}
-.ctbtn{margin-left:auto}
-.supbtn:hover{background:var(--accent);color:var(--sheet)}
-.supbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.supbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;font:600 13.5px var(--f-body);color:var(--accent);border:1.5px solid var(--accent);white-space:nowrap}
+.supbtn:hover{background:var(--accent-soft)}
+#supOpen{background:var(--accent);color:var(--sheet)}#supOpen:hover{filter:brightness(1.1);background:var(--accent)}
+.supbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .supdlg{border:none;border-radius:16px;padding:26px 26px 20px;max-width:440px;width:calc(100% - 32px);background:var(--sheet);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .supdlg::backdrop{background:rgba(0,0,0,.45)}
 .supdlg h2{margin:0 0 8px;font-family:var(--f-display)}
@@ -609,7 +609,7 @@ form.ask{position:relative}
 .supw{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;margin-bottom:8px}
 .supw b{display:block;font-size:13px;color:var(--muted);font-weight:600}.supw .num{font:600 18px var(--f-body);letter-spacing:.02em;user-select:all}.supw .ttl{font-size:12.5px;color:var(--muted)}
 .supw button{all:unset;margin-left:auto;cursor:pointer;font:600 12.5px var(--f-body);padding:6px 12px;border-radius:8px;background:var(--accent);color:var(--sheet)}
-.supbtn span{display:none}.supbtn{padding:6px 9px}
+
 .themesw{display:inline-flex;gap:2px;background:var(--paper);padding:3px;border-radius:999px}
 .themesw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font:500 12.5px var(--f-body);color:var(--muted)}
 .themesw button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
