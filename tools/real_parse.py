@@ -54,17 +54,18 @@ if os.path.exists(K):
         if m: acc.setdefault(f'20{m[3]}-{pd.to_datetime(m[2],format="%b").month:02d}',[]).append(v['offer'])
     R['kibor']={k:round(sum(a)/len(a),3) for k,a in sorted(acc.items())}
 # OCAC monthly sales: grand total (internal + overseas) from each month's "Pak-Provinces" file, accumulated across runs
-O='data_raw/real/ocac_monthly.json'; om=json.load(open(O)) if os.path.exists(O) else {}
+O='data_raw/real/ocac_monthly.json'; om={}  # rebuilt from the PDFs on every run
 try:
     import pdfplumber
     for f in glob.glob('data_raw/real/ocac_*-Pak-Provinces.pdf'):
         t=pdfplumber.open(f).pages[0].extract_text() or ''
+        t=re.sub(r'(\d) (?=,)',r'\1',t)   # the PDF text splits numbers: '1 ,414,888' -> '1,414,888'
         mh=re.search(r'SECTORAL SALES OF ENERGY PRODUCTS\s+([A-Z]+),?\s+(\d{4})',t)
         mt=re.search(r'GRAND TOTAL \(A\+B\)[^\n]*?([\d,]{7,})\s+([\d,]{7,})\s*$',t,re.M)
         if mh and mt:
             m=dt.datetime.strptime(mh[1][:3].title()+' '+mh[2],'%b %Y').strftime('%Y-%m')
             om[m]=round(int(mt[1].replace(',',''))/1000,3)
-            y0=f'{int(m[:4])-1}{m[4:]}'; om.setdefault(y0,round(int(mt[2].replace(',',''))/1000,3))
+            y0=f'{int(m[:4])-1}{m[4:]}'; om.setdefault('prev:'+y0,round(int(mt[2].replace(',',''))/1000,3))
     json.dump(om,open(O,'w'),indent=0)
 except Exception as e: print('ocac',e)
 T0=json.load(open('tracker.json'))
@@ -95,6 +96,10 @@ if os.path.exists('cpi.json'):
 for k,src in SRC.items():
     s={m:v for m,v in R.get(k,{}).items() if m>='2021-01'}
     if len(s)>=12:
+        # keep newer months entered by hand (e.g. from a press release) until the publisher's own file catches up
+        last=max(s)
+        for m,v in zip(T[k]['m'],T[k]['v']):
+            if m>last and v is not None: s[m]=v
         T[k]['m']=sorted(s); T[k]['v']=[s[m] for m in T[k]['m']]; T[k]['src']=src
 T['elec']['src']='NEPRA'
 json.dump(T,open('tracker.json','w'),separators=(',',':'))
