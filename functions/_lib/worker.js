@@ -51,7 +51,10 @@ async function callClaude(env, messages, final) {
       cache_control: { type: "ephemeral" }, // automatic caching of the growing tool conversation
     }),
   });
-  if (!r.ok) throw Object.assign(new Error("anthropic " + r.status + " " + (await r.text()).slice(0, 300)), { code: r.status === 429 ? "rate_limited" : "upstream_error" });
+  if (!r.ok) {
+    const t = await r.text(); let type = ""; try { type = JSON.parse(t).error.type; } catch (e) {}
+    throw Object.assign(new Error("anthropic " + r.status + " " + t.slice(0, 300)), { code: r.status === 429 ? "rate_limited" : "upstream_error", status: r.status, type });
+  }
   return r.json();
 }
 
@@ -172,7 +175,7 @@ export default {
     } catch (e) {
       console.log("error", e.message);
       ctx.waitUntil(logQuestion(env.DB, { q, kind: "munshi_error" }).catch(() => {}));
-      return json({ code: e.code || "upstream_error" }, 502, cors);
+      return json({ code: e.code || "upstream_error", status: e.status || 0, type: e.type || "" }, 502, cors);
     }
   },
 };
