@@ -38,6 +38,10 @@ PEER = {
 }
 CTY_PEER = "PAK;BGD;IND;VNM;LKA;NPL"
 
+try:
+    OLD = json.load(open("wdi.json")).get("ind", {})
+except Exception:
+    OLD = {}
 out = {"fetched": datetime.date.today().isoformat(),
        "source": "World Bank WDI (UN IGME for child mortality; UN MMEIG for maternal mortality)", "ind": {}}
 JOBS = [(c, n, CTY) for c, n in IND.items()] + [(c, n, CTY_ECON) for c, n in ECON.items()] + [(c, n, CTY_PEER) for c, n in PEER.items()]
@@ -52,6 +56,8 @@ for code, name, cty in JOBS:
             print("retry", code, e)
             time.sleep(5)
     if not data or len(data) < 2:
+        if code in OLD:
+            out["ind"][code] = OLD[code]; print("kept previous", code)
         continue
     series = {}
     for r in data[1] or []:
@@ -61,4 +67,6 @@ for code, name, cty in JOBS:
                         "data": {k: sorted(v) for k, v in series.items()}}
     print(code, len(series), "countries; Pakistan latest", sorted(series.get("PAK", []))[-1:])
 
+if len(out["ind"]) < len(OLD) // 2:
+    raise SystemExit(f"only {len(out['ind'])} series fetched (had {len(OLD)}); wdi.json left unchanged")
 json.dump(out, open("wdi.json", "w"), separators=(",", ":"))
