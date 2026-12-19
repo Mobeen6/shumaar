@@ -698,6 +698,12 @@ form.ask{position:relative}
   .vmenu{left:max(10px, env(safe-area-inset-left, 0px))!important;right:max(10px, env(safe-area-inset-right, 0px));grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media (max-width:480px){.vmenu{grid-template-columns:minmax(0,1fr)!important}.views .vcur{display:none}.views .vtop,.views .vgbtn{padding:7px 4px;gap:1px;font-size:12.5px}.views .vch{width:9px;height:9px;margin-left:-1px}.top .views{gap:0;justify-content:space-between;padding:2px}}
 .fbbar{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);display:grid;gap:10px;font-size:14px;color:var(--muted)}.fbrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fbbtn{font:inherit;font-size:13px;padding:4px 14px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}.fbbtn:hover{border-color:var(--accent)}.fbnote{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.fbnote label{display:grid;gap:6px;flex:1 1 260px;min-width:0}.fbnote textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:inherit;resize:vertical;width:100%;box-sizing:border-box}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 22px}
+.spgrid .spc p{margin:0 0 2px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.spgrid .spc small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.mvtab td.ns{color:var(--muted)} .mvtab td.up{color:var(--good);font-weight:600} .mvtab td.dn{color:var(--bad);font-weight:600}
+.mvtab tr.mvh td{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:12px}
+.lgk{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12.5px;color:var(--muted)} .lgk i{display:inline-block;width:14px;height:3px;border-radius:2px}
 </style>
 
 <header class="top">
@@ -1053,6 +1059,11 @@ form.ask{position:relative}
       <p class="src-line">Source: SBP Statistical Bulletin (net federal revenue receipts, FY15-FY25); Finance Division, Fiscal Operations 2025-26; Budget in Brief 2026-27; provincial budget reports (Dawn, Express Tribune, Pakistan Today).</p>
     </div>
   </div>
+  <div class="panel" id="s-penpsdp"><p class="maptitle">Development gets cut during the year; pensions do not</p>
+    <p class="note" style="margin:2px 0 8px">Federal government, Rs billion. Outline: federal PSDP as budgeted; solid green: PSDP after the mid-year revision; red: pensions (revised estimate; FY27 budget). Label: rupees of pension per rupee of federal development.</p>
+    <svg id="psChart" class="chart" role="img" aria-label="Federal pensions against federal PSDP, budget and revised, FY22 to FY27"></svg>
+    <p class="note" style="margin-top:8px" id="psNote"></p>
+    <p class="src-line">Source: Finance Division, Budget in Brief 2022-23 to 2026-27 (budget and revised estimates, Tables on current expenditure and PSDP). FY25 and FY26 PSDP: the revised allocation shown in the following year's Budget in Brief.</p></div>
   <p class="note" style="margin:4px 0 18px">Reform: federal civil servants hired from 1 July 2024 join a contributory scheme (government pays 12% of pay, the employee 10%). Armed forces recruits were due to join from July 2025, but the scheme has not yet been applied to them, though military pensions are 70% of the bill. Everyone already in service or retired stays on the old defined-benefit pension, so the bill will keep rising for decades.</p>
   <h3 class="subh">Tax</h3>
   <div class="tiles" id="txTiles"></div>
@@ -1620,6 +1631,11 @@ form.ask{position:relative}
   <div class="tiles" id="clSolar"></div>
   <div class="panel"><p style="margin:0 0 10px;font-size:14px">Cheap Chinese panels and grid tariffs that rose sharply after 2022 pushed households and businesses to install solar themselves, without a government programme. Grid electricity sales have fallen as a result, spreading fixed capacity payments over fewer units.</p>
     <div class="chips"><button class="chip" data-mapgo="solar">District map: owns a solar panel (PSLM 2019-20)</button><button class="chip" data-mapgo="h_solar">District map: solar as main lighting (HIES 2024-25)</button></div></div>
+    <div class="panel" id="s-solargrid"><p class="maptitle">Night lights kept rising after grid power peaked</p>
+    <p class="note" style="margin:2px 0 8px">Index, FY21 = 100. Night-time light summed over all districts (satellite) against electricity generated for the national grid, July-June years.</p>
+    <svg id="sgChart" class="chart" role="img" aria-label="Night-time light and grid generation, index FY21 = 100, FY16 to FY26"></svg>
+    <p class="note" style="margin-top:8px" id="sgNote"></p>
+    <p class="src-line">Source: NASA Black Marble VNP46A2 (monthly median of cloud-free nights, by district; Earth Engine), with a dark-district background removed; NEPRA State of Industry Reports (grid generation).</p></div>
   <div class="panel pxlinks"><p class="maptitle">Compare Pakistan with other countries</p>
     <p class="note" style="margin:2px 0 10px">Open a measure in the peer explorer for a full-size chart, citation and data table.</p>
     <div class="chips"><button class="chip" data-px="co2">CO2 per person</button><button class="chip" data-px="pm25">Air pollution</button><button class="chip" data-px="water">Freshwater per person</button><button class="chip" data-px="forest">Forest cover</button></div></div>
@@ -2000,6 +2016,19 @@ form.ask{position:relative}
       <svg id="gnDec" class="chart" role="img" aria-label="Women's decision-making and attitudes to wife-beating by province"></svg></div>
   </div>
   <p class="note">Sources: WEF Global Gender Gap Report 2025; Pakistan Economic Survey 2025-26 (literacy 10+); PSLM/HIES microdata 2004-05 to 2018-19 (out of school by sex); Pakistan DHS 2012-13 and 2017-18 microdata (women's say, attitudes, spousal violence); LFS 2024-25; Global Findex 2025 via WDI; GSMA Mobile Gender Gap Report 2026; IPU Parline; FAFEN; WDI.</p>
+  <h3 class="subh">The literacy gap, district by district</h3>
+  <div class="tiles" id="gxTiles"></div>
+  <div class="two">
+    <div class="panel"><p class="maptitle">Widest and narrowest gaps between men and women</p>
+      <p class="note" style="margin:2px 0 8px">Literacy 10+, %, Census 2023 (full count). Last column: the gap in the PSLM 2006-07 survey, where the district existed then.</p>
+      <div class="nltab-wrap"><table class="nltab mvtab" id="gxTab"></table></div>
+      <div class="chips" style="margin-top:10px"><button class="chip" data-mapgo="c_litgap">Literacy gap on the map</button><button class="chip" data-mapgo="c_litf">Women's literacy on the map</button></div></div>
+    <div class="panel"><p class="maptitle">The gap by province, over time</p>
+      <p class="note" style="margin:2px 0 8px">Men's minus women's literacy 10+, percentage points. PSLM surveys 2006-07 and 2019-20 (published tables); Census 2023.</p>
+      <div class="nltab-wrap"><table class="nltab" id="gxProv"></table></div>
+      <p class="note" style="margin-top:10px" id="gxNote"></p></div>
+  </div>
+  <p class="src-line">Source: PBS, PSLM 2006-07 and 2019-20, Table 2.14(a) (literacy 10+ by sex, district); Census 2023 Table 12.</p>
 </section>
 
 <section class="view" data-view="mobility" hidden>
@@ -2190,6 +2219,25 @@ form.ask{position:relative}
   </div>
   <p class="note">Each layer is labelled: official figure, estimate from official microdata, or model/satellite estimate. For survey percentages, hatching marks estimates with an approximate margin of error of ±7.5-15 points; above ±15 they are greyed out and left out of rankings. HIES and LFS 2024-25 layers cover rural areas only.</p>
       
+  <h3 class="subh">How districts changed</h3>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Thirteen years of district surveys, PSLM 2006-07 to 2019-20. District estimates carry sampling error, so changes smaller than the margin of error are shown in grey.</p>
+  <div class="tiles" id="mvTiles"></div>
+  <div class="two">
+    <div class="panel"><p class="maptitle">Literacy, 10+: biggest gains and falls</p>
+      <p class="note" style="margin:2px 0 8px">% of people aged 10 and over who can read and write, 2006-07 and 2019-20, and the change in percentage points.</p>
+      <div class="nltab-wrap"><table class="nltab mvtab" id="mvLit"></table></div>
+      <div class="chips" style="margin-top:10px"><button class="chip" data-mapgo="lit">Literacy on the map</button></div></div>
+    <div class="panel"><p class="maptitle">Out-of-school children, 5-16: biggest falls and rises</p>
+      <p class="note" style="margin:2px 0 8px">% of children aged 5-16 not in school, 2006-07 and 2019-20. A fall is an improvement.</p>
+      <div class="nltab-wrap"><table class="nltab mvtab" id="mvOos"></table></div>
+      <div class="chips" style="margin-top:10px"><button class="chip" data-mapgo="oosc">Out of school on the map</button></div></div>
+  </div>
+  <p class="note" id="mvNote"></p>
+  <div class="panel" id="s-provgap"><p class="maptitle">Inside each province: the least literate fifth against the most literate fifth</p>
+    <p class="note" style="margin:2px 0 10px">Literacy 10+, %. Each district counts by its 2023 population; lines show the average for the fifth of the province's people living in its least literate and its most literate districts. Survey rounds 2006-07 to 2019-20; the last point is Census 2023, a full count.</p>
+    <div class="spgrid" id="spGrid"></div>
+    <p class="note" style="margin-top:8px" id="spNote"></p>
+    <p class="src-line">Source: PBS, PSLM district surveys 2006-07, 2008-09, 2012-13, 2014-15 and 2019-20; Census 2023 Table 12 (literacy) and district populations.</p></div>
 </section>
 <section class="view" data-view="satellite" hidden>
   <div class="intro narrow"><div class="eyebrow">Satellites and maps</div><h2>Pakistan from space</h2>
@@ -2678,6 +2726,12 @@ form.ask{position:relative}
     <p class="note" id="cfSub" style="margin:2px 0 8px"></p>
     <svg id="cfChart" role="img" aria-label="Pakistan GDP per capita 1995-2025 against counterfactual paths"></svg>
   </div>
+  <div class="panel" id="s-peert"><p class="maptitle">When the neighbours pulled ahead</p>
+    <p class="note" style="margin:2px 0 10px">Pakistan against Bangladesh and India over time. "Ahead since": the year from which the neighbour has stayed ahead of Pakistan every year since.</p>
+    <div class="nltab-wrap"><table class="nltab" id="ptTab"></table></div>
+    <div class="spgrid" id="ptGrid" style="margin-top:14px"></div>
+    <p class="note" style="margin-top:8px" id="ptNote"></p>
+    <p class="src-line">Source: World Bank, World Development Indicators (UN IGME for child mortality; ILO modelled estimates for women's labour force; UNESCO for enrolment; JME for stunting).</p></div>
   <p class="note" id="peerNote"></p>
 </section>
 
@@ -3755,7 +3809,7 @@ function renderEcon(){
   { const r=lineChart("#resMoChart",yrs.slice(RM0),[{n:"",v:e.resmo.slice(RM0),c:"--accent",w:2.5}],{unit:"",w:420,h:250,r:30,max:9,labels:false});
     r.sv.append("line").attr("x1",r.x(yrs[RM0])).attr("x2",r.x(yrs.at(-1))).attr("y1",r.y(3)).attr("y2",r.y(3)).attr("stroke",css("--bad")).attr("stroke-dasharray","5 4");
     r.sv.append("text").attr("x",r.x(yrs[RM0])+4).attr("y",r.y(3)-5).attr("text-anchor","start").style("fill",css("--bad")).text("3 months"); }
-  renderSavings(); renderClimate(); renderPoverty(); renderFood(); renderNutDist(); renderNutSex(); renderNutrition(); renderGender(); renderMobility();
+  renderSavings(); renderClimate(); renderPoverty(); renderFood(); renderNutDist(); renderNutSex(); renderNutrition(); renderGender(); renderMobility(); renderAng();
 }
 const SAVY=d3.range(1995,2026);
 const ddText=dd=>{ if(!dd) return ""; const b=dd.querySelector("b"), sm=dd.querySelector("small"); return b?(b.textContent+(sm?" ("+sm.textContent+")":"")).trim():dd.textContent.trim(); };
@@ -3764,6 +3818,71 @@ function pairRows(el,rows,labs){ const L=labs||["Women","Men"];
     return `<div class="pr"><span class="l">${esc(l)}${note?`<small>${esc(note)}</small>`:""}</span><span class="v vw">${F(w)}</span><span class="v vm">${F(m)}</span><span class="pbar"><i style="width:${w/mx*100}%;background:var(--ochre)"></i><i style="width:${m/mx*100}%;background:var(--accent)"></i></span></div>`; }).join(""); }
 const kvSplit=v=>{ v=String(v); if(/<[a-z]/i.test(v)) return v; let m=v.match(/^(.*?)\s*\(([^)]*)\)\s*,?\s*(.*)$/); if(m&&m[1]) return `<b>${m[1]}</b><small>${m[2]}${m[3]?", "+m[3]:""}</small>`; m=v.match(/^(.*?),\s+(.*)$/); if(m&&m[1].length<24) return `<b>${m[1]}</b><small>${m[2]}</small>`; return `<b>${v}</b>`; };
 const kvs=(el,a)=>{$(el).innerHTML=a.map(([k,v])=>`<dt>${k}</dt><dd>${kvSplit(v)}</dd>`).join("");};
+const ANG={"sg":{"fy":[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"nl":[82.8,91.6,99.5,103.6,96.7,100.0,115.9,121.0,124.2,131.3,137.3],"gen":[null,null,93.0,95.4,93.5,100.0,107.3,96.5,95.5,94.1,null]},"mv":{"lit":{"n":87,"better":25,"worse":4,"med":5.0,"top":[["Kohlu","Balochistan",20.4,54.1,33.7,true],["Gwadar","Balochistan",32.9,60.9,28.0,true],["Narowal","Punjab",51.3,75.5,24.2,true],["Sialkot","Punjab",59.3,78.0,18.7,true],["Lakki Marwat","Khyber Pakhtunkhwa",40.5,56.9,16.4,true],["Okara","Punjab",43.8,60.1,16.3,true],["Dadu","Sindh",41.4,56.9,15.5,true],["Kharan","Balochistan",34.9,49.3,14.4,true]],"bot":[["Ziarat","Balochistan",61.4,42.9,-18.5,true],["Barkhan","Balochistan",40.1,22.9,-17.2,true],["Dera Bugti","Balochistan",25.8,10.4,-15.4,true],["Killa Abdullah","Balochistan",47.6,38.4,-9.2,true],["Thatta","Sindh",34.4,28.1,-6.3,false],["Hangu","Khyber Pakhtunkhwa",39.5,33.4,-6.1,false]],"dropped":17},"oosc":{"n":87,"better":30,"worse":1,"med":-5.9,"top":[["Pishin","Balochistan",53.3,31.0,-22.3,true],["Kohlu","Balochistan",70.7,49.1,-21.6,false],["Charsadda","Khyber Pakhtunkhwa",43.0,24.2,-18.8,true],["Jhang","Punjab",41.8,23.1,-18.7,true],["Okara","Punjab",39.4,21.9,-17.5,true],["Peshawar","Khyber Pakhtunkhwa",41.7,25.0,-16.7,true],["Bahawalpur","Punjab",46.9,31.7,-15.2,true],["Killa Abdullah","Balochistan",69.7,55.4,-14.3,true]],"bot":[["Ziarat","Balochistan",36.2,57.6,21.4,true],["Awaran","Balochistan",42.4,52.8,10.4,false],["Khuzdar","Balochistan",51.1,60.5,9.4,false],["Kalat","Balochistan",43.5,52.8,9.3,false],["Kech","Balochistan",32.1,41.1,9.0,false],["Barkhan","Balochistan",45.6,53.1,7.5,false]],"dropped":17}},"sp":{"Punjab":[["2006-07",40.2,75.7,100],["2008-09",41.3,78.3,100],["2012-13",47.1,78.1,100],["2014-15",44.5,79.9,100],["2019-20",46.4,77.5,100],["Census 2023",48.6,80.7,100]],"Sindh":[["2006-07",35.3,77.4,100],["2008-09",41.7,78.1,100],["2012-13",40.4,81.8,100],["2014-15",39.3,81.9,100],["2019-20",35.2,80.1,100],["Census 2023",38.1,81.5,100]],"Khyber Pakhtunkhwa":[["2006-07",37.3,58.3,100],["2008-09",39.5,61.3,100],["2012-13",40.6,64.9,100],["2014-15",39.9,65.3,100],["2019-20",40.2,65.5,100],["Census 2023",41.1,68.2,100]],"Balochistan":[["2006-07",27.3,61.8,100],["2008-09",25.6,66.7,100],["2012-13",26.0,70.1,96],["2014-15",28.8,63.0,88],["2019-20",22.7,62.9,88],["Census 2023",29.8,56.3,100]]},"ps":[[2022,480,540,900,550],[2023,609,609,727,714],[2024,801,821,950,659],[2025,1014,1014,1400,1100],[2026,1055,1055,1000,1000],[2027,1169,null,1000,null]],"gx":{"wide":[["Hangu","Khyber Pakhtunkhwa",22.0,66.0,44.0,55],["Khyber","Khyber Pakhtunkhwa",17.2,58.1,40.9,null],["Karak","Khyber Pakhtunkhwa",45.6,84.1,38.5,52],["Lakki Marwat","Khyber Pakhtunkhwa",28.9,67.3,38.4,48],["Kohat","Khyber Pakhtunkhwa",40.3,76.4,36.1,43],["Orakzai","Khyber Pakhtunkhwa",15.0,50.7,35.7,null],["Bannu","Khyber Pakhtunkhwa",23.8,58.4,34.6,48],["Tor Ghar","Khyber Pakhtunkhwa",12.5,46.6,34.1,null],["Tank","Khyber Pakhtunkhwa",23.2,56.9,33.7,42],["Buner","Khyber Pakhtunkhwa",27.4,60.6,33.2,47]],"narrow":[["Central Karachi","Sindh",83.3,83.8,0.5,null],["East Karachi","Sindh",78.7,81.4,2.7,null],["Gujranwala","Punjab",75.4,78.2,2.8,10],["Korangi Karachi","Sindh",78.3,81.2,2.9,null],["Sialkot","Punjab",76.5,80.2,3.7,7],["Lahore","Punjab",77.6,81.4,3.8,8]],"n":135,"gt25":28,"med":18.7,"pslm":{"n":91,"med0":32.0,"med1":27.0,"closed":76,"wider":12}},"pg":[["Pakistan",[67,42],[70,49],[68.0,52.84]],["Punjab",[67,48],[72,57],[71.98,60.19]],["Sindh",[67,42],[68,47],[64.23,50.21]],["Khyber Pakhtunkhwa",[67,28],[71,35],[64.57,37.15]],["Balochistan",[58,22],[61,29],[50.5,32.8]]]};
+function angLine(sel,xs,series,o){ const sv=d3.select(sel); sv.selectAll("*").remove(); const W=o.w||760,H=o.h||260,pd={l:o.l||38,r:o.r||16,t:12,b:24}; sv.attr("viewBox",`0 0 ${W} ${H}`);
+  const x=d3.scalePoint().domain(xs).range([pd.l,W-pd.r]).padding(.3), y=d3.scaleLinear().domain([o.min,o.max]).range([H-pd.b,pd.t]);
+  y.ticks(o.nt||5).forEach(t=>{ sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",.6); sv.append("text").attr("x",pd.l-6).attr("y",y(t)+4).attr("text-anchor","end").text(t); });
+  xs.forEach((v,i)=>{ if(!o.every||i%o.every===0||i===xs.length-1) sv.append("text").attr("x",x(v)).attr("y",H-6).attr("text-anchor","middle").text(o.fx?o.fx(v):v); });
+  series.forEach(s=>{ sv.append("path").attr("d",d3.line().defined(v=>v!=null).x((v,j)=>x(xs[j])).y(v=>y(v))(s.v)).attr("fill","none").attr("stroke",css(s.c)).attr("stroke-width",s.w||2.2);
+    s.v.forEach((v,j)=>{ if(v!=null&&(o.dots||s.dots)) sv.append("circle").attr("cx",x(xs[j])).attr("cy",y(v)).attr("r",o.dotr||2.6).attr("fill",css(s.c)); });
+    if(s.lab){ const j=s.v.map((v,i)=>v!=null?i:-1).filter(i=>i>=0).pop(); sv.append("text").attr("x",x(xs[j])+6).attr("y",y(s.v[j])+(s.dy||4)).style("fill",css(s.c)).style("font-weight","600").text(s.lab); } });
+  const px=Object.assign(v=>x(v),{range:()=>[pd.l,W-pd.r]}); hoverX(sv,xs,px,y,series,{fx:o.fx,fv:o.fv});
+  return {sv,x,y}; }
+function renderSG(){ const S=ANG.sg, fx=v=>"FY"+String(v).slice(2);
+  angLine("#sgChart",S.fy,[{n:"Night-time light",v:S.nl,c:"--accent",w:2.6,lab:"Night-time light",dots:1},{n:"Grid generation",v:S.gen,c:"--bad",w:2.6,lab:"Grid generation",dots:1}],{min:70,max:140,nt:7,fx,r:120,fv:v=>v.toFixed(0)});
+  const i22=S.fy.indexOf(2022), i25=S.fy.indexOf(2025), nl=(S.nl[i25]/S.nl[i22]-1)*100, g=(S.gen[i25]/S.gen[i22]-1)*100;
+  $("#sgNote").textContent=`Until FY22 the two moved together. Since then night-time light has risen ${nl.toFixed(0)}% (FY22 to FY25, and further in FY26) while grid generation fell ${Math.abs(g).toFixed(0)}%. The gap fits rooftop solar taking daytime demand off the grid, while net-metered homes still draw grid power at night; higher tariffs also cut grid use. Night light measures activity and lighting, not electricity consumed.`; }
+function mvRows(M,good){ const td=(r)=>{ const d=r[4], cls=!r[5]?"ns":((d>0)===(good>0)?"up":"dn"); return `<td class="${cls}">${d>0?"+":"−"}${Math.abs(d).toFixed(1)}</td>`; };
+  const row=r=>`<tr><td>${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(r[1])}</small></td><td>${r[2].toFixed(1)}</td><td>${r[3].toFixed(1)}</td>${td(r)}</tr>`;
+  return `<thead><tr><th>District</th><th>2006-07</th><th>2019-20</th><th>Change</th></tr></thead><tbody><tr class="mvh"><td colspan="4">${good>0?"Biggest gains":"Biggest falls (better)"}</td></tr>${M.top.map(row).join("")}<tr class="mvh"><td colspan="4">${good>0?"Biggest falls":"Biggest rises (worse)"}</td></tr>${M.bot.map(row).join("")}</tbody>`; }
+function renderMV(){ const L=ANG.mv.lit, O=ANG.mv.oosc;
+  tiles("#mvTiles",[["Literacy rose beyond the margin of error",`${L.better} of ${L.n}`,`districts; it fell in ${L.worse}, all in Balochistan`,""],["Typical change in literacy",`+${L.med} pts`,"median district, 2006-07 to 2019-20",""],["Fewer children out of school",`${O.better} of ${O.n}`,`districts improved beyond the margin; ${O.worse} got worse`,""],["Typical change, out of school",`${O.med} pts`,"median district",""]]);
+  $("#mvLit").innerHTML=mvRows(L,1); $("#mvOos").innerHTML=mvRows(O,-1);
+  $("#mvNote").textContent=`Grey: change within the margin of error (95%, allowing for the survey design). Districts created after 2006-07 are left out, because their 2006-07 figure is their parent district's (${L.dropped} districts, including Karachi's six). Several Balochistan districts have small samples, so their swings are large in both directions.`; }
+function renderSP(){ const xs=[0,1,2,3,4,5], lab=["06-07","08-09","12-13","14-15","19-20","C 2023"], P=ANG.sp, g=$("#spGrid"); g.innerHTML="";
+  const names={"Punjab":"Punjab","Sindh":"Sindh","Khyber Pakhtunkhwa":"Khyber Pakhtunkhwa","Balochistan":"Balochistan"};
+  Object.keys(names).forEach((p,k)=>{ const R=P[p], lo=R.map(r=>r[1]), hi=R.map(r=>r[2]); const id="spc"+k;
+    g.insertAdjacentHTML("beforeend",`<div class="spc"><p>${names[p]}</p><small>Gap ${Math.round(hi[0]-lo[0])} points in 2006-07, ${Math.round(hi[4]-lo[4])} in 2019-20, ${Math.round(hi[5]-lo[5])} in Census 2023</small><svg id="${id}" class="chart" role="img" aria-label="${names[p]}: literacy of least and most literate fifth"></svg></div>`);
+    angLine("#"+id,xs,[{n:"Most literate fifth",v:hi,c:"--accent",dots:1},{n:"Least literate fifth",v:lo,c:"--ochre",dots:1}],{min:20,max:90,nt:4,w:340,h:190,l:30,r:10,fx:i=>lab[i],fv:v=>v.toFixed(0)+"%"}); });
+  g.insertAdjacentHTML("afterbegin",`<div style="grid-column:1/-1"><span class="lgk"><i style="background:var(--accent)"></i>Most literate fifth of people</span><span class="lgk"><i style="background:var(--ochre)"></i>Least literate fifth</span></div>`);
+  const s=P["Sindh"], pj=P["Punjab"], kp=P["Khyber Pakhtunkhwa"];
+  $("#spNote").textContent=`Sindh's least literate fifth (${s[0][1].toFixed(0)}% literate in 2006-07, ${s[4][1].toFixed(0)}% in 2019-20, ${s[5][1].toFixed(0)}% in the 2023 census) has barely moved while its top fifth stayed near 80%. Punjab's bottom fifth gained about ${Math.round(pj[5][1]-pj[0][1])} points and narrowed the gap. In Khyber Pakhtunkhwa the better-off districts pulled ahead: the top fifth gained ${Math.round(kp[5][2]-kp[0][2])} points, the bottom ${Math.round(kp[5][1]-kp[0][1])}. Balochistan's survey figures swing with small samples; read its line loosely. Merged tribal districts, surveyed only from 2019-20, are left out so the set of districts stays the same.`; }
+function renderPS(){ const D=ANG.ps, sv=d3.select("#psChart"); sv.selectAll("*").remove(); const W=760,H=290,pd={l:46,r:12,t:26,b:28}; sv.attr("viewBox",`0 0 ${W} ${H}`);
+  const x=d3.scaleBand().domain(D.map(d=>d[0])).range([pd.l,W-pd.r]).padding(.28), xi=d3.scaleBand().domain(["psdp","pen"]).range([0,x.bandwidth()]).padding(.12), y=d3.scaleLinear().domain([0,1500]).range([H-pd.b,pd.t]);
+  [0,500,1000,1500].forEach(t=>{ sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",.6); sv.append("text").attr("x",pd.l-6).attr("y",y(t)+4).attr("text-anchor","end").text(t.toLocaleString()); });
+  D.forEach(([yr,pb,pr,db,dr])=>{ const X=x(yr), bw=xi.bandwidth(), bud=yr===2027, pen=pr??pb, dev=dr??db;
+    sv.append("rect").attr("x",X+xi("psdp")).attr("y",y(db)).attr("width",bw).attr("height",y(0)-y(db)).attr("fill","none").attr("stroke",css("--good")).attr("stroke-width",1.4).attr("stroke-dasharray",dr!=null&&dr<db?"4 3":null).attr("data-tip",`FY${String(yr).slice(2)} PSDP budgeted: Rs ${db.toLocaleString()}bn`);
+    sv.append("rect").attr("x",X+xi("psdp")).attr("y",y(dev)).attr("width",bw).attr("height",y(0)-y(dev)).attr("fill",css("--good")).attr("fill-opacity",bud?.35:.8).attr("data-tip",`FY${String(yr).slice(2)} PSDP ${bud?"budget":"after revision"}: Rs ${dev.toLocaleString()}bn`+(dr!=null&&dr<db?` (cut ${Math.round((1-dr/db)*100)}%)`:""));
+    sv.append("rect").attr("x",X+xi("pen")).attr("y",y(pen)).attr("width",bw).attr("height",y(0)-y(pen)).attr("fill",css("--bad")).attr("fill-opacity",bud?.4:.85).attr("data-tip",`FY${String(yr).slice(2)} pensions${bud?" (budget)":""}: Rs ${pen.toLocaleString()}bn`);
+    if(dr!=null&&dr<db*0.95) sv.append("text").attr("x",X+xi("psdp")+bw/2).attr("y",y(db)-5).attr("text-anchor","middle").style("font-size","10px").style("fill",css("--good")).text(`−${Math.round((1-dr/db)*100)}%`);
+    const r=pen/dev; sv.append("text").attr("x",X+x.bandwidth()/2).attr("y",pd.t-10).attr("text-anchor","middle").style("font-size","11px").style("font-weight","600").style("fill",css(r>=1?"--bad":"--ink")).text(r.toFixed(2));
+    sv.append("text").attr("x",X+x.bandwidth()/2).attr("y",H-8).attr("text-anchor","middle").text("FY"+String(yr).slice(2)+(bud?" budget":"")); });
+  const over=D.filter(d=>d[0]<2027&&(d[2]??d[1])>(d[4]??d[3])).map(d=>"FY"+String(d[0]).slice(2));
+  $("#psNote").textContent=`Each year the PSDP is what gets trimmed when money runs short: it was revised down 39% in FY22, 31% in FY24 and 21% in FY25, while the pension estimate was never cut (it rose in FY22 and FY24). After the cuts, pensions outweighed federal development in ${over.join(" and ")}, and the FY27 budget sets aside Rs 1.17 for pensions for every rupee of federal PSDP.`; }
+function renderGX(){ const G=ANG.gx, P=ANG.pg;
+  tiles("#gxTiles",[["Gap narrowed since 2006-07",`${G.pslm.closed} of ${G.pslm.n}`,"districts, PSLM 2006-07 to 2019-20 (survey estimates)",""],["Typical district gap",`${G.pslm.med0} → ${G.pslm.med1} pts`,"median, men minus women, 2006-07 to 2019-20",""],["Gap above 25 points, 2023",`${G.gt25} of ${G.n}`,"districts, Census 2023","bad"],["Widest gap",`${G.wide[0][0]}, ${Math.round(G.wide[0][4])} pts`,`${Math.round(G.wide[0][3])}% of men, ${Math.round(G.wide[0][2])}% of women`,"bad"]]);
+  const row=r=>`<tr><td>${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(r[1])}</small></td><td>${r[2].toFixed(0)}</td><td>${r[3].toFixed(0)}</td><td style="font-weight:600">${r[4].toFixed(0)}</td><td class="ns">${r[5]==null?"–":r[5]}</td></tr>`;
+  $("#gxTab").innerHTML=`<thead><tr><th>District</th><th>Women</th><th>Men</th><th>Gap</th><th>Gap 2006-07</th></tr></thead><tbody><tr class="mvh"><td colspan="5">Widest gaps</td></tr>${G.wide.map(row).join("")}<tr class="mvh"><td colspan="5">Narrowest gaps</td></tr>${G.narrow.map(row).join("")}</tbody>`;
+  $("#gxProv").innerHTML=`<thead><tr><th>Area</th><th>2006-07</th><th>2019-20</th><th>Census 2023</th></tr></thead><tbody>`+P.map(([n,a,b,c])=>`<tr><td>${esc(n)}</td><td>${a[0]-a[1]}</td><td>${b[0]-b[1]}</td><td>${(c[0]-c[1]).toFixed(0)}</td></tr>`).join("")+`</tbody>`;
+  const k=G.wide.find(r=>r[0]==="Karak");
+  $("#gxNote").textContent=`In the surveys the gap narrowed by 3 to 4 points in every province between 2006-07 and 2019-20; the census, a different instrument, puts it lower still. Khyber Pakhtunkhwa's gap is the widest on every measure, and the widest district gaps cluster in its south${k?`: in Karak ${Math.round(k[3])}% of men can read against ${Math.round(k[2])}% of women`:""}, so the gap there is not just a matter of poverty. In Lahore, Sialkot, Gujranwala and Karachi it is under 5 points. District changes between surveys carry wide margins of error, so read single districts loosely; the census figures are a full count.`; }
+const PTM=[["NY.GDP.PCAP.PP.KD","Income per person (PPP $)",1,v=>"$"+Math.round(v).toLocaleString()],["SP.DYN.LE00.IN","Life expectancy (years)",1,v=>v.toFixed(1)],["SH.DYN.MORT","Under-5 deaths per 1,000 births",-1,v=>v.toFixed(0)],["SP.DYN.TFRT.IN","Births per woman",-1,v=>v.toFixed(1)],["EG.ELC.ACCS.ZS","Electricity access (%)",1,v=>v.toFixed(0)],["SE.SEC.ENRR.FE","Girls' secondary enrolment (%)",1,v=>v.toFixed(0)],["SL.TLF.CACT.FE.ZS","Women in the labour force (%)",1,v=>v.toFixed(0)],["SH.STA.STNT.ZS","Stunted children (%)",-1,v=>v.toFixed(0)]];
+function ptAhead(pk,pe,dir){ const P=new Map(pk), Y=pe.filter(([y])=>P.has(y)).map(([y,v])=>[y,dir*(v-P.get(y))>0]); if(!Y.length) return null; let i=Y.length-1; if(!Y[i][1]) return "behind"; while(i>0&&Y[i-1][1]) i--; return i===0?`before ${Y[0][0]}`:String(Y[i][0]); }
+function renderPeerT(){ if(!WD||!WD.ind) return; const C=[["PAK","Pakistan","--bad"],["BGD","Bangladesh","--t4"],["IND","India","--ochre"]];
+  const rows=[], g=$("#ptGrid"); if(!g) return; g.innerHTML=""; let k=0;
+  PTM.forEach(([code,lab,dir,f])=>{ const I=WD.ind[code]; if(!I||!I.data||!I.data.PAK) return; const D=I.data, last=c=>(D[c]||[]).at(-1);
+    const a=c=>D[c]?ptAhead(D.PAK,D[c],dir):null, cell=c=>{ const l=last(c); return l?`${f(l[1])}<small style="color:var(--muted)"> ${l[0]}</small>`:"–"; };
+    const ah=c=>{ const v=a(c); return v==null?"–":v==="behind"?`<span style="color:var(--good)">Pakistan ahead</span>`:`<b>${v}</b>`; };
+    rows.push(`<tr><td>${esc(lab)}</td><td>${cell("PAK")}</td><td>${cell("BGD")}</td><td>${cell("IND")}</td><td>${ah("BGD")}</td><td>${ah("IND")}</td></tr>`);
+    const y0=1990, y1=Math.max(...C.map(([c])=>(last(c)||[0])[0])); const xs=d3.range(y0,y1+1);
+    const ser=C.map(([c,n,col])=>{ const m=new Map(D[c]||[]); return {n,c:col,v:xs.map(y=>m.has(y)?m.get(y):null),w:c==="PAK"?2.6:1.8}; });
+    const all=ser.flatMap(s=>s.v).filter(v=>v!=null); if(!all.length) return; const lo=d3.min(all), hi=d3.max(all), pad=(hi-lo)*.08||1;
+    const id="ptc"+(k++); g.insertAdjacentHTML("beforeend",`<div class="spc"><p>${esc(lab)}</p><svg id="${id}" class="chart" role="img" aria-label="${esc(lab)}: Pakistan, Bangladesh and India"></svg></div>`);
+    angLine("#"+id,xs,ser,{min:Math.max(0,Math.floor(lo-pad)),max:Math.ceil(hi+pad),nt:4,w:340,h:180,l:42,r:10,every:10,fv:v=>f(v)}); });
+  $("#ptTab").innerHTML=`<thead><tr><th>Measure</th><th>Pakistan</th><th>Bangladesh</th><th>India</th><th>Bangladesh ahead since</th><th>India ahead since</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+  g.insertAdjacentHTML("afterbegin",`<div style="grid-column:1/-1">${C.map(([c,n,col])=>`<span class="lgk"><i style="background:var(${col})"></i>${n}</span>`).join("")}</div>`);
+  $("#ptNote").textContent="Latest year shown beside each figure; countries report in different years. For births per woman and stunting, lower counts as ahead. Lines start in 1990; some series begin later or have gaps."; }
+function renderAng(){ [renderSG,renderMV,renderSP,renderPS,renderGX].forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); }
 function renderSavings(){
   const e=TRADE.econ; if(!e.savser) return;
   tiles("#savTiles",[["National savings, FY26","14.1%","of GDP (Economic Survey); 15.2% in 2025 (WDI)","bad"],["Investment, FY26","14.4%","of GDP; 13.2% in 2024 (WDI)","bad"],["Bangladesh and India","about 35%","of GDP saved, 2025",""],["Expected at Pakistan's income","18.6%","similar-income median 19.5%",""]]);
@@ -4781,7 +4900,7 @@ function renderChildMort(){ if(!CM||!WD||typeof lineChart!=="function") return;
   }
 }
 fetch("childmort.json").then(r=>r.json()).then(d=>{CM=d; try{renderChildMort();}catch(e){console.error(e);} }).catch(e=>console.error(e));
-fetch("wdi.json").then(r=>r.json()).then(d=>{WD=d; try{renderChildMort();}catch(e){console.error(e);} }).catch(e=>console.error(e));
+fetch("wdi.json").then(r=>r.json()).then(d=>{WD=d; try{renderChildMort();}catch(e){console.error(e);} try{renderPeerT();}catch(e){console.error(e);} }).catch(e=>console.error(e));
 fetch("pmdays.json").then(r=>r.json()).then(d=>{PD=d; try{renderPmDays();}catch(e){console.error(e);} }).catch(e=>console.error(e));
 fetch("temp.json").then(r=>r.json()).then(d=>{TW=d; try{renderWarming();}catch(e){console.error(e);} }).catch(e=>console.error(e));
 fetch("agri.json").then(r=>r.json()).then(d=>{AG=d; renderAgri(); renderAccess(); try{renderKiln();}catch(e){console.error(e);} const N=AG.nat;
