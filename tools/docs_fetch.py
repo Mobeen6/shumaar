@@ -44,6 +44,11 @@ for y in ['2023-24','2024-25']:
 # PBS PSLM 2019-20 district report (for validating inherited district layers)
 U['pslm_2019_20_district.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/PSLM_2019_20_District_Level.pdf','https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/PSLM_2019_20_District_Level.pdf']
 U['pslm_2019_20_district_keyfindings.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/Key_Finding_Report_of_PSLM_District_Level_Survey_2019-20.pdf','https://www.pbs.gov.pk/wp-content/uploads/2020/07/Key_Finding_Report_of_PSLM_District_Level_Survey_2019-20.pdf']
+# PBS PSLM district tables 2.14a: literacy 10+ by sex, urban/rural (for district gender gaps over time)
+U['pslm_2019_20_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files//pslm/publications/pslm_district_2019-20/tables/2.14a.pdf','https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/tables/2.14a.pdf']
+U['pslm_2012_13_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2012-13/education/2.14a.pdf']
+U['pslm_2004_05_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm0405_district/table2.14a.pdf']
+U['pslm_2014_15_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/education/2.14a.pdf','https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/tables/2.14a.pdf']
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue

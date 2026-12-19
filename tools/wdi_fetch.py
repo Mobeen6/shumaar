@@ -26,10 +26,21 @@ ECON = {
     "NE.EXP.GNFS.ZS": "Exports of goods and services, % of GDP",
 }
 CTY_ECON = "PAK;BGD;IND;VNM"
+# Peers over time: when did neighbours pull ahead of Pakistan?
+PEER = {
+    "NY.GDP.PCAP.PP.KD": "GDP per person, PPP (constant 2021 international $)",
+    "SP.DYN.LE00.IN": "Life expectancy at birth, years",
+    "SP.DYN.TFRT.IN": "Fertility rate, births per woman",
+    "EG.ELC.ACCS.ZS": "Access to electricity, % of population",
+    "SL.TLF.CACT.FE.ZS": "Female labour force participation, % of women 15+ (ILO modelled)",
+    "SE.SEC.ENRR.FE": "Secondary school enrolment, girls, % gross",
+    "SH.STA.STNT.ZS": "Stunting, % of children under 5",
+}
+CTY_PEER = "PAK;BGD;IND;VNM;LKA;NPL"
 
 out = {"fetched": datetime.date.today().isoformat(),
        "source": "World Bank WDI (UN IGME for child mortality; UN MMEIG for maternal mortality)", "ind": {}}
-JOBS = [(c, n, CTY) for c, n in IND.items()] + [(c, n, CTY_ECON) for c, n in ECON.items()]
+JOBS = [(c, n, CTY) for c, n in IND.items()] + [(c, n, CTY_ECON) for c, n in ECON.items()] + [(c, n, CTY_PEER) for c, n in PEER.items()]
 for code, name, cty in JOBS:
     url = f"https://api.worldbank.org/v2/country/{cty}/indicator/{code}?format=json&per_page=20000&date=1960:2030"
     data = None
