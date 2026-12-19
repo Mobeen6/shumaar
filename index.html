@@ -704,6 +704,14 @@ form.ask{position:relative}
 .mvtab td.ns{color:var(--muted)} .mvtab td.up{color:var(--good);font-weight:600} .mvtab td.dn{color:var(--bad);font-weight:600}
 .mvtab tr.mvh td{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:12px}
 .lgk{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12.5px;color:var(--muted)} .lgk i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.hzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:8px}
+.hzc{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;min-width:0}
+.hzc p{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+.hzc .hzk{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hzc .hzbig{font-family:var(--f-display);font-size:24px;font-weight:700;margin-bottom:2px}
+.hzc .hzsm{color:var(--muted);font-size:12.5px}
+.hzc .hzh{font-weight:600;margin:10px 0 2px;font-size:13px}
+#hzProf td b{color:var(--bad)} #hzProf th small{font-weight:400;color:var(--muted)}
 </style>
 
 <header class="top">
@@ -1527,6 +1535,30 @@ form.ask{position:relative}
       <div class="hbars" id="hzTrip"></div>
       <div class="chips" style="margin-top:12px"><button class="chip" data-mapgo="hz_n">Hazards faced, on the map</button></div>
       <p class="note" style="margin-top:10px">Cut-offs: 10 or more nights a year above 30 °C (2011-2025), 150 or more days a year of PM2.5 above 55.5 µg/m³ (2021-2025), and 2% or more of land flooded three or more times (2000-2018). Moving the cut-offs (5-15 hot nights, 120-180 bad-air days, 1-3% of land) puts the number facing all three between 26 and 61 million; the bad-air cut-off matters most. People counted at Census 2023 district population; Azad Kashmir and Gilgit-Baltistan are not included. Sources: ECMWF ERA5-Land; Copernicus CAMS and ACAG; Global Flood Database; PBS Census 2023.</p></div>
+  <div class="panel" id="s-hzwhy"><p class="maptitle">What each hazard does, and what it means for the people living with it</p>
+    <div class="hzgrid">
+      <div class="hzc"><p class="hzk">Hot nights</p><p class="hzbig">88 m people</p><p class="hzsm">in 38 districts with 10+ nights a year when the temperature never drops below 30 °C. About 26 such nights a year on average; 69 in Lehri, 62 in Nasirabad.</p>
+        <p class="hzh">Why it is a hazard</p><p>The body sheds the day's heat at night. When nights stay hot, core temperature stays high, sleep breaks down and the heart and kidneys keep working. Studies of heatwaves find hot nights add deaths on top of hot days.</p>
+        <p class="hzh">For communities</p><p>The risk falls on people who cannot cool down: single-room homes that hold the heat, no fan or cooler, or load-shedding at night. Labourers go back to work in the morning without having recovered. Infants, the elderly and people with heart disease are most at risk.</p></div>
+      <div class="hzc"><p class="hzk">Unhealthy air</p><p class="hzbig">133 m people</p><p class="hzsm">in 63 districts with 150+ days a year of PM2.5 above 55.5 µg/m³, the "unhealthy" band. They average 195 such days, more than half the year; upper Sindh is worst (258 in Shaheed Benazirabad, 248 in Dadu).</p>
+        <p class="hzh">Why it is a hazard</p><p>Fine particles reach deep into the lungs and the blood, raising rates of heart disease, stroke, lung disease and child pneumonia. Estimates put the cost at 3 to 4 years of the average Pakistani's life, and more in Lahore.</p>
+        <p class="hzh">For communities</p><p>Smog does not stay outside: homes that cook on wood or dung add their own smoke. Farm and brick-kiln workers, rickshaw drivers and street vendors breathe it all day. Children lose school days, and households pay for medicines and lost wages.</p></div>
+      <div class="hzc"><p class="hzk">Repeat floods</p><p class="hzbig">86 m people</p><p class="hzsm">in 40 districts where 2% or more of the land flooded three or more times in 2000-2018; up to 15% in Kashmore and Kambar Shahdad Kot, 14% in Sujawal.</p>
+        <p class="hzh">Why it is a hazard</p><p>One flood destroys homes, standing crops, livestock and stored grain. Repeat floods hit before families have rebuilt, so losses pile up. In 2022 alone, 33 million people were affected, about 1,700 died, over 2 million homes were damaged, and damage and losses passed $30 billion.</p>
+        <p class="hzh">For communities</p><p>Families borrow to rebuild on the same land, sell livestock and pull children out of school. Standing water brings malaria, dengue and diarrhoea, and schools double as shelters for months.</p></div>
+    </div>
+    <p class="maptitle" style="font-size:14px;margin-top:18px">When hazards stack up: who lives in the districts facing all three</p>
+    <p class="note" style="margin:2px 0 8px">Census 2023, % of people, population-weighted across districts.</p>
+    <div class="nltab-wrap"><table class="nltab" id="hzProf"><thead><tr><th></th><th>All three hazards<br><small>42 m people</small></th><th>None of the three<br><small>66 m people</small></th><th>Pakistan</th></tr></thead><tbody>
+      <tr><td>Live in brick or concrete (pacca) homes</td><td><b>56</b></td><td>69</td><td>68</td></tr>
+      <tr><td>Have grid electricity as main lighting</td><td><b>78</b></td><td>85</td><td>85</td></tr>
+      <tr><td>Have no toilet at home</td><td><b>19</b></td><td>8</td><td>12</td></tr>
+      <tr><td>Can read and write (10+)</td><td><b>50</b></td><td>63</td><td>60</td></tr>
+      <tr><td>Are children under 15</td><td><b>40</b></td><td>36</td><td>36</td></tr>
+    </tbody></table></div>
+    <p class="note" style="margin-top:10px">The hazards make each other worse, and they land on households least able to cope. Kacha homes trap heat at night and wash away in floods; fewer homes on the grid means fewer fans when nights stay hot; heat and dirty air together strain the heart and lungs more than either alone; and families displaced by floods spend the hot, smoggy months in tents or shared rooms. These district averages describe where people live, not what each household faces, and they do not show that one causes the other.</p>
+    <p class="src-line">Source: Shumaar hazard layers (ERA5-Land; Copernicus CAMS and ACAG; Global Flood Database); PBS Census 2023. Health evidence: Environmental Health Perspectives (2023) and The Lancet Planetary Health (2022) on hot nights; AQLI Pakistan fact sheet 2024 and Pakistan Air Quality Initiative (2025) on PM2.5; UN and Government of Pakistan PDNA (2022) on the floods.</p></div>
+
   </div>
   <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Where floods hit, and where people were least able to cope. The index follows the INFORM method used by the UN and EU: risk is the geometric mean of hazard, vulnerability and lack of coping capacity, so a district scores high only when all three are high.</p>
   <div class="tiles" id="crTiles"></div>
