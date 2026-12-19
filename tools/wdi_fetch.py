@@ -35,6 +35,10 @@ PEER = {
     "SL.TLF.CACT.FE.ZS": "Female labour force participation, % of women 15+ (ILO modelled)",
     "SE.SEC.ENRR.FE": "Secondary school enrolment, girls, % gross",
     "SH.STA.STNT.ZS": "Stunting, % of children under 5",
+    "SE.ADT.LITR.ZS": "Adult literacy, % of people 15+",
+    "SE.ADT.1524.LT.ZS": "Youth literacy, % of people 15-24",
+    "SN.ITK.DEFC.ZS": "Undernourishment, % of population",
+    "SH.STA.WAST.ZS": "Wasting, % of children under 5",
 }
 CTY_PEER = "PAK;BGD;IND;VNM;LKA;NPL"
 
