@@ -1508,7 +1508,7 @@ form.ask{position:relative}
       <p class="note" style="margin-top:10px">World Weather Attribution found climate change likely intensified the heaviest 2022 monsoon rainfall in Sindh and Balochistan by up to about 50%.</p></div>
   </div>
   <h3 class="subh">District climate risk</h3>
-  <div class="two">
+  <div>
     <div class="panel" id="s-hazards"><p class="maptitle">Three hazards at once: hot nights, unhealthy air, repeat floods</p>
       <p class="note" style="margin:2px 0 10px" id="hzLede"></p>
       <div class="hbars" id="hzPop"></div>
@@ -1516,10 +1516,6 @@ form.ask{position:relative}
       <div class="hbars" id="hzTrip"></div>
       <div class="chips" style="margin-top:12px"><button class="chip" data-mapgo="hz_n">Hazards faced, on the map</button></div>
       <p class="note" style="margin-top:10px">Cut-offs: 10 or more nights a year above 30 °C (2011-2025), 150 or more days a year of PM2.5 above 55.5 µg/m³ (2021-2025), and 2% or more of land flooded three or more times (2000-2018). Moving the cut-offs (5-15 hot nights, 120-180 bad-air days, 1-3% of land) puts the number facing all three between 26 and 61 million; the bad-air cut-off matters most. People counted at Census 2023 district population; Azad Kashmir and Gilgit-Baltistan are not included. Sources: ECMWF ERA5-Land; Copernicus CAMS and ACAG; Global Flood Database; PBS Census 2023.</p></div>
-    <div class="panel"><p class="maptitle">Do climate hazards line up with poverty and child health?</p>
-      <p class="note" style="margin:2px 0 10px">Rank correlation across districts (Spearman ρ). Positive means districts with more of the hazard also have more of the outcome. Bold where the link is unlikely to be chance (p &lt; 0.05).</p>
-      <div class="nltab-wrap"><table class="nltab" id="hzCorr"></table></div>
-      <p class="note" style="margin-top:10px" id="hzCorrNote"></p></div>
   </div>
   <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Where floods hit, and where people were least able to cope. The index follows the INFORM method used by the UN and EU: risk is the geometric mean of hazard, vulnerability and lack of coping capacity, so a district scores high only when all three are high.</p>
   <div class="tiles" id="crTiles"></div>
@@ -4732,8 +4728,6 @@ function renderHazards(){ if(!HT||!HT.hz) return; const Z=HT.hz, pn=p=>p.replace
   hbars("#hzPop",[3,2,1,0].map(k=>[k===0?"None of the three":k===1?"One hazard":`${k} hazards`,+M(Z.popk[k]||0)]),false,1);
   $("#hzPop").querySelectorAll(".n").forEach(e=>e.textContent+=" m");
   hbars("#hzTrip",Z.trip.slice(0,10).map(r=>[`${r[0]} (${pn(r[1])})`,+M(r[2])]),false,1); $("#hzTrip").querySelectorAll(".n").forEach(e=>e.textContent+=" m");
-  const C=Z.corr; $("#hzCorr").innerHTML=`<thead><tr><th></th>${C.o.map(o=>`<th>${esc(o)}</th>`).join("")}</tr></thead><tbody>`+C.h.map((h,i)=>`<tr><td style="white-space:nowrap">${esc(h)}</td>${C.v[i].map(([r,n,p])=>`<td title="n = ${n} districts, p = ${p}"${p<0.05?' style="font-weight:600"':' style="color:var(--muted)"'}>${r>0?"+":""}${r.toFixed(2)}</td>`).join("")}</tr>`).join("")+"</tbody>";
-  $("#hzCorrNote").textContent="The links are weak: no hazard accounts for more than about a sixth of the variation in any outcome (|ρ| at most 0.41). Districts with more unhealthy air and hot nights are somewhat poorer and have more child wasting; repeat-flood districts are not measurably poorer. Night warming runs the other way because it is fastest in better-off KP. Correlation, not cause. Source: ECMWF ERA5-Land; Copernicus CAMS; ACAG; Global Flood Database; PBS (PSLM 2019-20, HIES 2024-25, PDS 2020); MICS.";
   if(!IND.some(i=>i.id==="cl_hz")) IND.push({id:"cl_hz",theme:"Climate",lvl:"National",name:"People in districts facing several climate hazards (hot nights, unhealthy air, repeat floods)",unit:"million people",g:["All three hazards","Two hazards","One hazard","None"],v:[3,2,1,0].map(k=>+M(Z.popk[k]||0)),hb:null,
     kw:["multi hazard","multiple hazards","climate hazards","climate exposure","most climate vulnerable","climate vulnerable districts","exposed to climate","triple hazard","heat floods and smog"],src:"Shumaar composite: ERA5-Land, CAMS/ACAG, Global Flood Database, Census 2023",
     def:"Districts counted against three cut-offs: 10+ hot nights a year, 150+ unhealthy air days a year, 2%+ of land flooded three or more times.",
