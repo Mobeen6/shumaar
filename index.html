@@ -3796,6 +3796,10 @@ document.addEventListener("pointerover",e=>{ const el=e.target.closest&&e.target
 document.addEventListener("pointermove",e=>{ const n=e.target.closest&&e.target.closest("svg.chart [data-tip]"); if(n) tipShow(esc(n.dataset.tip),e.clientX,e.clientY); });
 document.addEventListener("pointerout",e=>{ if(e.target.closest&&e.target.closest("svg.chart [data-tip]")) tipHide(); });
 addEventListener("scroll",tipHide,{passive:true});
+(function(){ const hideAll=()=>{ ["tip","ctip"].forEach(id=>{ const t=document.getElementById(id); if(t) t.hidden=true; }); }; let timer;
+  addEventListener("scroll",hideAll,{passive:true,capture:true}); addEventListener("touchmove",hideAll,{passive:true}); addEventListener("resize",hideAll);
+  document.addEventListener("pointerdown",e=>{ if(!(e.target.closest&&e.target.closest("svg"))) hideAll(); },true);
+  document.addEventListener("pointerup",e=>{ if(e.pointerType==="mouse") return; clearTimeout(timer); timer=setTimeout(hideAll,3000); },true); })();
 function lineChart(sel,yrs,series,opt){
   const sv=d3.select(sel); sv.selectAll("*").remove(); const W=opt.w||760,H=opt.h||260,pd={l:40,r:opt.r||110,t:10,b:24}; sv.attr("viewBox",`0 0 ${W} ${H}`);
   const x=d3.scaleLinear().domain([yrs[0],yrs.at(-1)]).range([pd.l,W-pd.r]);
