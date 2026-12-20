@@ -325,9 +325,9 @@ ecodata https://www.sbp.org.pk/assets/document/Productselect.pdf
 ecodata https://www.sbp.org.pk/assets/document/Productselect.xlsx
 ecodata https://www.sbp.org.pk/assets/document/ARC.xls
 ecodata https://www.sbp.org.pk/assets/document/Badla_FinancingContinuous_Funding_System_-_CFS.pdf
-guess KIBOR_Arch.xlsx 213106 b'\n\n\n\n\n\t\n<'
-guess Kibor_Arch.xlsx 213106 b'\n\n\n\n\n\t\n<'
-guess KIBOR-Arch.xlsx 213106 b'\n\n\n\n\n\t\n<'
-guess kibor_arch.xls 213104 b'\n\n\n\n\n\t\n<'
-guess KIBOR_Arch.xls 213104 b'\n\n\n\n\n\t\n<'
-guess Kibor-Rates-Arch.xlsx 213118 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xlsx 213226 b'\n\n\n\n\n\t\n<'
+guess Kibor_Arch.xlsx 213226 b'\n\n\n\n\n\t\n<'
+guess KIBOR-Arch.xlsx 213226 b'\n\n\n\n\n\t\n<'
+guess kibor_arch.xls 213224 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xls 213224 b'\n\n\n\n\n\t\n<'
+guess Kibor-Rates-Arch.xlsx 213238 b'\n\n\n\n\n\t\n<'
