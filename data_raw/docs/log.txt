@@ -157,3 +157,15 @@ fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist
 fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/tables/2.14a.pdf HTTP Error 404: Not Found
 fail https://www.imf.org/-/media/files/publications/cr/2026/english/1pakea2026001.pdf HTTP Error 403: Forbidden
 ok imf_cr_26_101_third_review.pdf 2325876
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_26_balochistan_district.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_26_balochistan_district.xlsx HTTP Error 404: Not Found
+fail https://agripunjab.punjab.gov.pk/system/files/Final%20Rabi%20Estimates%202025-26.pdf HTTP Error 403: Forbidden
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/PSLM_2019_20_District_Level.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/PSLM_2019_20_District_Level.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files//pslm/publications/pslm_district_2019-20/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2012-13/education/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm0405_district/table2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/education/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/tables/2.14a.pdf HTTP Error 404: Not Found
+ok wiki_2024_pak_election.html 2371389
