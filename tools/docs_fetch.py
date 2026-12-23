@@ -49,6 +49,10 @@ U['pslm_2019_20_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files//
 U['pslm_2012_13_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2012-13/education/2.14a.pdf']
 U['pslm_2004_05_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm0405_district/table2.14a.pdf']
 U['pslm_2014_15_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/education/2.14a.pdf','https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/tables/2.14a.pdf']
+# Constituency view: 2024 general election constituency table (NA no., district, winner)
+U['wiki_2024_pak_election.html']=['https://en.wikipedia.org/wiki/2024_Pakistani_general_election']
+# IMF tracker: EFF third review staff report (May 2026), Table 1 QPCs/ITs
+U['imf_cr_26_101_third_review.pdf']=['https://www.imf.org/-/media/files/publications/cr/2026/english/1pakea2026001.pdf','https://www.finance.gov.pk/mefp/imf_country_report_may2026.pdf']
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
