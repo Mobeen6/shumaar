@@ -30,6 +30,9 @@
 .imfbar{height:22px;border-radius:6px;background:var(--rule);position:relative;overflow:hidden}
 .imfbar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px}
 .imfbar span{position:absolute;right:8px;top:2px;font-size:12px;font-weight:600}
+.bktab th,.bktab td{text-align:right;font-variant-numeric:tabular-nums} .bktab th:first-child,.bktab td:first-child{text-align:left}
+.bktab td small{display:block;color:var(--muted);font-size:11.5px} .bktab tr.tot td{font-weight:700;border-top:2px solid var(--rule)}
+.bktab td.up{color:var(--bad)} .bktab td.dn{color:var(--good)}
 </style>
 <title>Shumaar Pakistan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1011,6 +1014,16 @@ form.ask{position:relative}
     <p class="note" style="margin-top:10px">Prices are the average of several shops in each city, collected every week for 51 essential items in 17 cities. Weeks missing from the trend are weeks whose reports were not on the PBS site in a readable form.</p>
     <p class="note">Source: Pakistan Bureau of Statistics, weekly Sensitive Price Indicator.</p>
   </div>
+  <div class="panel" id="s-basket"><p class="maptitle">What a month's essentials cost, city against city</p>
+    <p class="note" style="margin:2px 0 10px">An illustrative monthly basket for a family of six, priced at this week's PBS city prices. Pick two cities to compare item by item; the bars rank all 17 cities.</p>
+    <div class="mapctl" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:10px"><label for="bkA">City<select id="bkA"></select></label><label for="bkB">Against<select id="bkB"></select></label></div>
+    <div class="tiles" id="bkTiles"></div>
+    <div class="two">
+      <div style="min-width:0"><div class="nltab-wrap"><table class="nltab bktab" id="bkTab"></table></div></div>
+      <div style="min-width:0"><p class="maptitle" style="font-size:13px" id="bkBarT"></p><div class="hbars" id="bkBars"></div></div>
+    </div>
+    <p class="note" style="margin-top:10px" id="bkNote"></p>
+    <p class="src-line">Source: Pakistan Bureau of Statistics, weekly Sensitive Price Indicator (average prices by city). Basket quantities are Shumaar's illustration, not an official measure.</p></div>
   <h3 class="subh">Every indicator, month by month</h3>
   <p class="hint">Click any card, or any row in the chart above, to see its full monthly history in the chart below ↓</p>
   <div class="trk" id="trkGrid"></div>
@@ -6572,7 +6585,24 @@ function spiFill(){
   const cheap=rows.at(-1), dear=rows[0];
   $("#spiNote").textContent=`Week to ${spiDate(w)}. ${spiShort(it.n)} (${it.u}) averages Rs ${fmt(pk)} nationally`+(prev?`, ${pk>=prev?"up":"down"} ${fmt(Math.abs((pk/prev-1)*100))}% on the previous report`:"")+`. Dearest in ${dear[0]} (Rs ${fmt(dear[1])}), cheapest in ${cheap[0]} (Rs ${fmt(cheap[1])}).`;
 }
-function spiInit(d){ SPI=d; const iS=$("#spiItem"), cS=$("#spiCity");
+// item id, label, quantity in PBS units, quantity text
+const BASKET=[[1,"Wheat flour",2,"2 bags of 20 kg"],[3,"Rice (IRRI)",5,"5 kg"],[8,"Fresh milk",30,"30 litres"],[11,"Eggs",4,"4 dozen"],[13,"Cooking oil",1,"5-litre tin"],[24,"Sugar",5,"5 kg"],[17,"Masoor daal",2,"2 kg"],[20,"Gram daal",2,"2 kg"],[7,"Chicken",4,"4 kg"],[21,"Potatoes",8,"8 kg"],[22,"Onions",6,"6 kg"],[23,"Tomatoes",4,"4 kg"],[29,"Tea",3,"3 packs of 190 g"],[26,"Salt",2,"2 packs"],[49,"LPG",1,"one 11.67 kg cylinder"],[47,"Petrol",20,"20 litres"]];
+function bkPrice(w,city,k){ const W=SPI.weeks, j=W.indexOf(w); for(let i=j;i>=0&&i>=j-6;i--){ const v=SPI.p[W[i]]&&SPI.p[W[i]][city]&&SPI.p[W[i]][city][k]; if(v!=null) return [v,i!==j]; } const n=SPI.pk[w]&&SPI.pk[w][k]; return n!=null?[n,true]:[null,true]; }
+function bkCost(w,city){ if(!SPI.p[w]||!SPI.p[w][city]) return null; let t=0, fill=0; const rows=BASKET.map(([id,n,q])=>{ const [v,f]=bkPrice(w,city,SPI.items.findIndex(i=>i.id===id)); if(f) fill++; if(v==null) return null; t+=v*q; return v*q; }); return {t,rows,fill,miss:0}; }
+function renderBasket(){ if(!SPI||!$("#bkA")) return; const w=SPI.weeks.at(-1), cs=SPI.cities, rs=n=>"Rs "+Math.round(n).toLocaleString();
+  if(!$("#bkA").options.length){ const o=cs.map(c=>`<option>${esc(c)}</option>`).join(""); $("#bkA").innerHTML=o; $("#bkB").innerHTML=o; $("#bkA").value="Lahore"; $("#bkB").value="Quetta"; $("#bkA").onchange=renderBasket; $("#bkB").onchange=renderBasket; }
+  const A=$("#bkA").value, B=$("#bkB").value, ca=bkCost(w,A), cb=bkCost(w,B);
+  const all=cs.map(c=>[c,bkCost(w,c)]).filter(x=>x[1]&&!x[1].miss).sort((a,b)=>b[1].t-a[1].t);
+  const tgt=new Date(w+"T00:00:00")-365*864e5, w0=SPI.weeks.reduce((b,x)=>Math.abs(new Date(x+"T00:00:00")-tgt)<Math.abs(new Date(b+"T00:00:00")-tgt)?x:b,SPI.weeks[0]), cy=bkCost(w0,A);
+  const dd=new Date(w+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}), d0=new Date(w0+"T00:00:00").toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+  tiles("#bkTiles",[[`Basket in ${A}`,rs(ca.t),`week of ${dd}`,""],[`Basket in ${B}`,rs(cb.t),`${cb.t>ca.t?"+":"−"}${rs(Math.abs(cb.t-ca.t)).slice(3)} (${(cb.t/ca.t*100-100).toFixed(1)}%) against ${A}`,cb.t>ca.t?"bad":"good"],[`${A}, a year earlier`,cy&&!cy.miss?rs(cy.t):"–",cy&&!cy.miss?`${d0}; ${((ca.t/cy.t-1)*100).toFixed(1)}% change since`:"",""],["Cheapest and dearest",`${all.at(-1)[0]} · ${all[0][0]}`,`${rs(all.at(-1)[1].t)} to ${rs(all[0][1].t)}`,""]]);
+  $("#bkTab").innerHTML=`<thead><tr><th>Item</th><th>${esc(A)}</th><th>${esc(B)}</th><th>Difference</th></tr></thead><tbody>`+BASKET.map(([id,n,q,qt],i)=>{ const a=ca.rows[i], b=cb.rows[i]; const d=a!=null&&b!=null?b-a:null;
+    return `<tr><td>${esc(n)}<small>${esc(qt)}</small></td><td>${a!=null?Math.round(a).toLocaleString():"–"}</td><td>${b!=null?Math.round(b).toLocaleString():"–"}</td><td class="${d==null||Math.abs(d)<1?"":d>0?"up":"dn"}">${d==null?"–":(d>0?"+":d<0?"−":"")+Math.abs(Math.round(d)).toLocaleString()}</td></tr>`; }).join("")+`<tr class="tot"><td>Total</td><td>${Math.round(ca.t).toLocaleString()}</td><td>${Math.round(cb.t).toLocaleString()}</td><td class="${cb.t>ca.t?"up":"dn"}">${cb.t>ca.t?"+":"−"}${Math.abs(Math.round(cb.t-ca.t)).toLocaleString()}</td></tr></tbody>`;
+  $("#bkBarT").textContent=`The same basket in every city, week of ${dd} (Rs)`;
+  hbars("#bkBars",all.map(([c,x])=>[(c===A||c===B)?`<b>${esc(c)}</b>`:esc(c),Math.round(x.t)]),false,0);
+  const big=BASKET.map(([id,n],i)=>[n,(cb.rows[i]??0)-(ca.rows[i]??0)]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0];
+  $("#bkNote").textContent=`The biggest single difference between ${A} and ${B} is ${big[0].toLowerCase()} (${big[1]>0?"+":"−"}Rs ${Math.abs(Math.round(big[1])).toLocaleString()} a month in ${B}). Rent, school fees, electricity and transport fares are not in the weekly price survey, so the basket leaves them out; electricity and gas tariffs are set nationally.${(ca.fill||cb.fill)?" Where a city had no price for an item this week, its most recent earlier price is used.":""}`; }
+function spiInit(d){ SPI=d; setTimeout(()=>{ try{ renderBasket(); }catch(e){ console.error(e); } },0); const iS=$("#spiItem"), cS=$("#spiCity");
   iS.innerHTML=d.items.map((t,j)=>`<option value="${j}">${esc(spiShort(t.n))} (${esc(t.u)})</option>`).join(""); iS.value="0";
   cS.innerHTML=d.cities.map(c=>`<option>${esc(c)}</option>`).join(""); cS.value="Lahore";
   iS.onchange=cS.onchange=spiFill; spiFill();
