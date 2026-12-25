@@ -97,7 +97,7 @@ fmd https://www.sbp.org.pk/assets/document/Cumulative-TVGS.pdf
 fmd https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-24-Decemeber-2026.pdf
 fmd https://www.sbp.org.pk/assets/document/mark-to-market-revaluation-exchange-rate-24-december-2026.pdf
 fmd https://www.sbp.org.pk/assets/document/conversion-rates-24-december-2026.pdf
-fmd https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-23-December-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-24-December-2026.pdf
 fmd https://www.sbp.org.pk/assets/document/FXIM.pdf
 fmd https://www.sbp.org.pk/assets/document/BankNon-BankHoldingGoP.pdf
 fmd https://www.sbp.org.pk/assets/document/BankNon-BankHoldingGoP.pdf
@@ -231,7 +231,7 @@ ecodata https://www.sbp.org.pk/assets/document/BFER_Daily_Arch.xlsx
 ecodata https://www.sbp.org.pk/assets/document/IBF_Rates.pdf
 ecodata https://www.sbp.org.pk/assets/document/IBF_Arch.xls
 ecodata https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-24-Decemeber-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-23-December-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-24-December-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/conversion-rates-24-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/CDIS-Sdds-Invest-Position.pdf
 ecodata https://www.sbp.org.pk/assets/document/CDIS-Sdds-Invest-Position.xls
@@ -325,9 +325,9 @@ ecodata https://www.sbp.org.pk/assets/document/Productselect.pdf
 ecodata https://www.sbp.org.pk/assets/document/Productselect.xlsx
 ecodata https://www.sbp.org.pk/assets/document/ARC.xls
 ecodata https://www.sbp.org.pk/assets/document/Badla_FinancingContinuous_Funding_System_-_CFS.pdf
-guess KIBOR_Arch.xlsx 213035 b'\n\n\n\n\n\t\n<'
-guess Kibor_Arch.xlsx 213035 b'\n\n\n\n\n\t\n<'
-guess KIBOR-Arch.xlsx 213035 b'\n\n\n\n\n\t\n<'
-guess kibor_arch.xls 213033 b'\n\n\n\n\n\t\n<'
-guess KIBOR_Arch.xls 213033 b'\n\n\n\n\n\t\n<'
-guess Kibor-Rates-Arch.xlsx 213047 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xlsx 213090 b'\n\n\n\n\n\t\n<'
+guess Kibor_Arch.xlsx 213090 b'\n\n\n\n\n\t\n<'
+guess KIBOR-Arch.xlsx 213090 b'\n\n\n\n\n\t\n<'
+guess kibor_arch.xls 213088 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xls 213088 b'\n\n\n\n\n\t\n<'
+guess Kibor-Rates-Arch.xlsx 213102 b'\n\n\n\n\n\t\n<'
