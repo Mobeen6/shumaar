@@ -2,7 +2,7 @@ ok Homeremit_Arch.xlsx 212879
 ok BPM6_Ach_M.xlsx 76418
 ok M3-Arch.xlsx 3176813
 ok BroadMoney_M2_Arch.xls 1072640
-ok Forex_Arch.xlsx 84312
+ok Forex_Arch.xlsx 84512
 ok ORA_Arch.xlsx 14004
 ok BFER_Daily_Arch.xlsx 780016
 ok Lendingdepositrates_Arch.xls 506368
