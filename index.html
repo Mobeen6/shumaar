@@ -38,7 +38,20 @@
 .bktab th,.bktab td{text-align:right;font-variant-numeric:tabular-nums} .bktab th:first-child,.bktab td:first-child{text-align:left}
 .bktab td small{display:block;color:var(--muted);font-size:11.5px} .bktab tr.tot td{font-weight:700;border-top:2px solid var(--rule)}
 .bktab td.up{color:var(--bad)} .bktab td.dn{color:var(--good)}
-</style>
+/*cs-css*/
+.bvwrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
+@media(max-width:760px){.bvwrap{grid-template-columns:minmax(0,1fr)}}
+#bvMap{width:100%;height:auto;display:block}
+.bvleg{display:grid;justify-content:start;grid-template-columns:22px repeat(3,26px);grid-template-rows:repeat(3,26px) auto;gap:2px;align-items:center;font:12px var(--f-body,Poppins,sans-serif);color:var(--muted)}
+.bvleg i{display:block;width:26px;height:26px;border-radius:3px}
+.bvleg .ya{grid-row:1/4;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;justify-self:center;font-size:11px}
+.bvleg .xa{grid-column:1/-1;padding:4px 0 0 24px;font-size:11px;width:200px;max-width:100%}
+.bvboth{font-size:13px;margin-top:12px;line-height:1.5}
+.csgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.csf svg{width:100%;height:auto;display:block;margin-top:8px}
+.csf .pvk{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:6px}
+.csf .pvk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+/*cs-css-end*/</style>
 <title>Shumaar Pakistan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=%D8%B4%D9%85%D8%A7%D8%B1&display=swap">
@@ -2322,6 +2335,24 @@ form.ask{position:relative}
     <div class="spgrid" id="spGrid"></div>
     <p class="note" style="margin-top:8px" id="spNote"></p>
     <p class="src-line">Source: PBS, PSLM district surveys 2006-07, 2008-09, 2012-13, 2014-15 and 2019-20; Census 2023 Table 12 (literacy) and district populations.</p></div>
+
+
+
+
+<!--cs-start--><h3 class="subh" id="s-censat">Census and satellites together</h3>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Census 2023 counts who lives in each district. Satellites, maps and records show what surrounds them: heat, floods, distance to care, groundwater. Laid together, a few patterns hold up. Each was checked inside provinces, so none is just Punjab against Balochistan.</p>
+  <div class="tiles" id="csTiles"></div>
+  <p class="note" style="margin-top:-4px">Counts multiply each district's census figures by the share of its people in the satellite or model layer, so they assume both are spread evenly within a district. They cover the 131 districts in the census (238 million people); Azad Jammu and Kashmir and Gilgit-Baltistan are counted separately and are not included.</p>
+  <div class="panel" id="s-bvmap"><p class="maptitle">Any two layers on one map</p>
+    <p class="note" style="margin:2px 0 10px">Each measure is split into three equal groups of districts. Dark districts are high on both, red high on the first only, blue high on the second only.</p>
+    <div class="mapctl" style="margin-bottom:12px"><label for="bvX">First measure<select id="bvX"></select></label><label for="bvY">Second measure<select id="bvY"></select></label></div>
+    <div class="bvwrap"><svg id="bvMap" viewBox="0 0 640 560" role="img" aria-label="Map of two district measures together"></svg>
+      <div><div class="bvleg" id="bvLeg"></div><div class="bvboth" id="bvBoth"></div></div></div>
+    <p class="src-line">Source: the two layers as shown on the district map; their sources are listed there.</p></div>
+  <div class="csgrid" id="csFind"></div>
+  <p class="note">Tested and not shown: whether the fastest-growing districts (2017-23) had the slowest growth in night-time light (no consistent link); and whether the Sindh districts the 2022 floods hit hardest have fewer brick homes, which mostly reflects Karachi, built-up and unflooded, against the rest of the province.</p>
+  <p class="src-line">Source: PBS, Census 2023 district results; ERA5-Land reanalysis (hot nights); UNOSAT 2022 flood extent; Malaria Atlas Project and WorldPop (travel time to health facilities); PBS Mouza Census 2020 (brackish groundwater). Averages weight districts by 2023 population; a "fifth" is the group of districts holding about a fifth of Pakistan's people.</p>
+<!--cs-end-->
   <h3 class="subh">By constituency</h3>
   <div class="panel" id="s-con"><p class="maptitle">Your National Assembly constituency</p>
     <p class="note" style="margin:2px 0 10px">Pick a seat, or search by number, name or district. Shumaar's figures are by district, so a constituency shows the district it sits in; seats that cover several districts show their population-weighted average, and seats in the same district share its figures.</p>
@@ -4801,6 +4832,74 @@ function renderIMF(){ if(!$("#imfTab")) return; const dd=IMF.dates;
   $("#imfTab").innerHTML=`<thead><tr><th>Target</th>${dd.map((d,i)=>`<th>${d}<small style="display:block;font-weight:400;color:var(--muted)">${i===4?"next test":i%2?"criteria":"watched"}</small></th>`).join("")}</tr></thead><tbody><tr class="grp"><td colspan="6">Performance criteria</td></tr>${IMF.pc.map(r=>row(r,1)).join("")}<tr class="grp"><td colspan="6">Indicative targets</td></tr>${IMF.it.map(r=>row(r,0)).join("")}</tbody>`;
   $("#imfNote").textContent="Bold is the target, below it the outcome. September and March are checkpoints with indicative targets only; December and June are the binding test dates. End-June 2026 outcomes come from the IMF's December press release, which reports which criteria were met but not the figures; the staff report with full numbers is due shortly. FBR revenue in FY26 was just over Rs 13,000 billion, below the Rs 13,979 billion indicative target set in May 2026.";
   $("#imfSb").innerHTML=`<thead><tr><th>Reform</th><th>Due</th></tr></thead><tbody>`+IMF.sb.map(([a,b])=>`<tr><td>${esc(a)}</td><td style="white-space:nowrap">${esc(b)}</td></tr>`).join("")+`<tr><td colspan="2" style="color:var(--muted);font-size:12.5px">At the fourth review, 12 of 13 benchmarks due were met. Parliament's approval of the FY27 budget, due by end-June 2026, was itself a benchmark.</td></tr></tbody>`; }
+//cs-js
+const CSPV={"Punjab":"#2f7d6b","Sindh":"#c0812a","Khyber Pakhtunkhwa":"#7b5ea7","Balochistan":"#4f86c6","Islamabad ICT":"#c25f8f"};
+const BVC=[["#e8e8e8","#e4acac","#c85a5a"],["#b0d5df","#ad9ea5","#985356"],["#64acbe","#627f8c","#574249"]];
+const CSF=[
+ {x:"c_abroad",y:"c_old",xl:"Households with a member abroad, %",yl:"People 65 and over, %",t:"Where people left, people are older",
+  p:"In the fifth of Pakistan's people living in its oldest districts, 4.8% are 65 or over and 10% of households have a member living abroad. In the youngest fifth it is 2.4% and 2%. The oldest districts are Chakwal (6.6%), Jhelum, Attock and Gujrat. Outside Sindh, older districts also have fewer men than women at home. The link holds inside every province."},
+ {x:"c_old",y:"c_dis",xl:"People 65 and over, %",yl:"Any functional difficulty, %",t:"Disability is reported most where people are older",
+  p:"In the fifth of people living in districts with the highest figures, 13.5% report some difficulty seeing, hearing, walking, remembering, self-care or communicating, and 4.2% are 65 or over. The lowest, under 5% in Dera Bugti, Kolai Palas and Sherani, are young, remote districts where a quarter of people are more than an hour from any clinic even by vehicle. Low counts there more likely reflect age, and perhaps how readily difficulty is reported, than better health."},
+ {x:"a_wwalk",y:"c_litgap",xl:"Women 15-49 over an hour's walk from a clinic, %",yl:"Literacy gap, men minus women, points",t:"The farther from services, the wider the literacy gap between men and women",
+  p:"Where almost all women (89%) live more than an hour's walk from a health facility, 30% of women can read and men lead by 23 points. Where few do (10%), women's literacy is 70% and the gap is 7 points. The pattern holds inside Punjab, Sindh and Khyber Pakhtunkhwa. In Balochistan literacy is low for both, and the gap does not follow distance."},
+ {x:"ht_n30",y:"c_net",xl:"Hot nights a year (above 30 °C)",yl:"Household internet, %",t:"The heat falls on the poorest districts",
+  p:"In the hottest third of Punjab and Sindh's people, with about 31 nights a year above 30 °C, 8% of households have internet and 45% of women can read. In the coolest third it is 24% and 63%, and children are a smaller share of people (33% against 38%). Balochistan shows the same pattern, less strongly; Khyber Pakhtunkhwa, where few districts get hot nights, does not.",prov:["Punjab","Sindh"]},
+ {x:"m_brack",y:"c_water",xl:"Villages with brackish groundwater, %",yl:"Households with drinking water inside the home, %",t:"In Sindh, salty groundwater means no water at home",
+  p:"In the 11 Sindh districts where 30% or more of villages have brackish groundwater, 45% of households have drinking water inside the home and 35% have no toilet. Where fewer than 15% of villages do, it is 87% and 21%. In Tharparkar, where two-thirds of villages have brackish water, 15% of households have water at home. The groundwater layer covers rural areas, so Karachi is not included.",prov:["Sindh"]},
+];
+function csVal(id,c){ const v=D.vals[id]&&D.vals[id][c]; return v&&v[0]!=null&&isFinite(v[0])?v[0]:null; }
+function csTip(e,html){ tip.innerHTML=html; tip.hidden=false; const x=Math.min(e.clientX+14,innerWidth-250); tip.style.left=x+"px"; tip.style.top=(e.clientY+14)+"px"; }
+function csShort(c){ const l=D.inds[c].label.replace(/ \(Census 2023\)/,""); return l.length>46?l.slice(0,44)+"…":l; }
+function csScatter(svgEl,f){
+  const W=440,H=290,m={l:42,r:10,t:24,b:38}; const sv=d3.select(svgEl); sv.selectAll("*").remove(); sv.attr("viewBox",`0 0 ${W} ${H}`);
+  const pts=GEO.features.map(g=>({id:g.id,n:g.properties.n,p:g.properties.p,x:csVal(g.id,f.x),y:csVal(g.id,f.y),w:csVal(g.id,"c_pop")}))
+    .filter(d=>d.x!=null&&d.y!=null&&d.w&&CSPV[d.p]&&(!f.prov||f.prov.includes(d.p)));
+  const xs=d3.scaleLinear().domain(d3.extent(pts,d=>d.x)).nice().range([m.l,W-m.r]), ys=d3.scaleLinear().domain(d3.extent(pts,d=>d.y)).nice().range([H-m.b,m.t]);
+  const r=d3.scaleSqrt().domain([0,d3.max(pts,d=>d.w)]).range([0,9]);
+  const mu=css("--muted"), ru=css("--rule");
+  const ax=sv.append("g").attr("transform",`translate(0,${H-m.b})`).call(d3.axisBottom(xs).ticks(5).tickSizeOuter(0));
+  const ay=sv.append("g").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(ys).ticks(5).tickSize(-(W-m.l-m.r)));
+  [ax,ay].forEach(a=>{ a.selectAll("text").attr("fill",mu).style("font-size","13px"); a.selectAll("line,path").attr("stroke",ru); }); ay.select(".domain").remove();
+  sv.append("text").attr("x",W-m.r).attr("y",H-4).attr("text-anchor","end").attr("fill",mu).style("font-size","13px").text((f.xl||csShort(f.x))+" →");
+  sv.append("text").attr("x",m.l+4).attr("y",12).attr("fill",mu).style("font-size","13px").text("↑ "+(f.yl||csShort(f.y)));
+  const ix=D.inds[f.x], iy=D.inds[f.y];
+  sv.append("g").selectAll("circle").data(pts.sort((a,b)=>b.w-a.w)).join("circle").attr("cx",d=>xs(d.x)).attr("cy",d=>ys(d.y)).attr("r",d=>Math.max(2,r(d.w)))
+    .attr("fill",d=>CSPV[d.p]).attr("fill-opacity",.72).attr("stroke",css("--sheet")).attr("stroke-width",.6)
+    .on("mousemove",(e,d)=>csTip(e,`<b>${esc(d.n)}</b>, ${esc(d.p)}<br>${esc(csShort(f.x))}: ${fmtU(d.x,ix)}<br>${esc(csShort(f.y))}: ${fmtU(d.y,iy)}`)).on("mouseleave",tipOff);
+  return [...new Set(pts.map(d=>d.p))];
+}
+function bvOpts(){ const ok=Object.entries(D.inds).filter(([k,v])=>v.noN&&!/^cg\d/.test(k)&&!/^(ct2[0-3]|sp_)/.test(k));
+  const cen=ok.filter(([k,v])=>/Census 2023/.test(v.src)), oth=ok.filter(([k,v])=>!/Census 2023/.test(v.src)).sort((a,b)=>(a[1].theme+a[1].label).localeCompare(b[1].theme+b[1].label));
+  return `<optgroup label="Census 2023">${cen.map(([k,v])=>`<option value="${k}">${esc(v.label.replace(/ \(Census 2023\)/,""))}</option>`).join("")}</optgroup><optgroup label="Satellites, maps and records">${oth.map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join("")}</optgroup>`; }
+function renderBV(){
+  const X=$("#bvX").value, Y=$("#bvY").value, ix=D.inds[X], iy=D.inds[Y];
+  const fs=GEO.features.filter(g=>csVal(g.id,X)!=null&&csVal(g.id,Y)!=null);
+  const t3=c=>{ const v=fs.map(g=>csVal(g.id,c)).sort((a,b)=>a-b); return [d3.quantile(v,1/3),d3.quantile(v,2/3)]; };
+  const qx=t3(X), qy=t3(Y), cl=(v,q)=>v<=q[0]?0:v<=q[1]?1:2;
+  const cell={}; fs.forEach(g=>cell[g.id]=[cl(csVal(g.id,X),qx),cl(csVal(g.id,Y),qy)]);
+  const sv=d3.select("#bvMap"); sv.selectAll("*").remove(); const W=640,H=560; const pr=d3.geoMercator().fitExtent([[6,6],[W-6,H-6]],GEO), pth=d3.geoPath(pr);
+  sv.append("g").selectAll("path").data(GEO.features).join("path").attr("d",pth).attr("stroke",css("--sheet")).attr("stroke-width",.5)
+    .attr("fill",d=>cell[d.id]?BVC[cell[d.id][1]][cell[d.id][0]]:css("--nodata"))
+    .on("mousemove",(e,d)=>{ const a=csVal(d.id,X), b=csVal(d.id,Y); csTip(e,`<b>${esc(d.properties.n)}</b>, ${esc(d.properties.p)}<br>${esc(csShort(X))}: ${a==null?"no data":fmtU(a,ix)}<br>${esc(csShort(Y))}: ${b==null?"no data":fmtU(b,iy)}`); }).on("mouseleave",tipOff);
+  let lg=`<span class="ya">${esc(csShort(Y))} →</span>`; for(let y=2;y>=0;y--) for(let x=0;x<3;x++) lg+=`<i style="background:${BVC[y][x]}"></i>`; 
+  $("#bvLeg").innerHTML=lg+`<span class="xa">${esc(csShort(X))} →</span>`;
+  const both=fs.filter(g=>cell[g.id][0]===2&&cell[g.id][1]===2).sort((a,b)=>(csVal(b.id,"c_pop")||0)-(csVal(a.id,"c_pop")||0));
+  $("#bvBoth").innerHTML=`<b>High on both (${both.length} of ${fs.length} districts)</b><br>${both.slice(0,14).map(g=>esc(g.properties.n)).join(", ")}${both.length>14?"…":""}`;
+}
+function renderCS(){
+  if(!GEO||!D||!$("#bvX")) return;
+  tiles("#csTiles",[["People in areas the 2022 floods covered","32.7m","about 2.9 million households of them in homes not built of brick or concrete",""],
+    ["Children under 15 in districts with 30+ hot nights a year","14.0m","17 districts, where nights stay above 30 °C",""],
+    ["People 65 and over far from care","1.2m","more than 30 minutes from a clinic, even by vehicle",""],
+    ["People with a functional difficulty far from care","3.4m","more than 30 minutes from a clinic by vehicle",""]]);
+  if(!$("#bvX").options.length){ const o=bvOpts(); $("#bvX").innerHTML=o; $("#bvY").innerHTML=o; $("#bvX").value="c_abroad"; $("#bvY").value="c_old";
+    $("#bvX").onchange=renderBV; $("#bvY").onchange=renderBV; }
+  renderBV();
+  $("#csFind").innerHTML=CSF.map((f,i)=>`<div class="panel csf"><p class="maptitle">${esc(f.t)}</p><p class="note" style="margin:4px 0 0">${esc(f.p)}</p><svg id="csSc${i}" role="img" aria-label="${esc(f.t)}"></svg><div class="pvk" id="csK${i}"></div><div class="chips" style="margin-top:10px"><button type="button" class="chip" data-bv="${f.x}|${f.y}">Both on the two-layer map</button></div></div>`).join("");
+  CSF.forEach((f,i)=>{ const pv=csScatter($("#csSc"+i),f); $("#csK"+i).innerHTML=Object.keys(CSPV).filter(p=>pv.includes(p)).map(p=>`<span><i style="background:${CSPV[p]}"></i>${esc(p)}</span>`).join("")+`<span>Dot size: population</span>`; });
+  $("#csFind").querySelectorAll("[data-bv]").forEach(b=>b.onclick=()=>{ const [x,y]=b.dataset.bv.split("|"); $("#bvX").value=x; $("#bvY").value=y; renderBV(); $("#s-bvmap").scrollIntoView({behavior:"smooth",block:"start"}); });
+}
+//cs-js-end
 function renderDProfile(){
   if(!GEO||!D) return; if(PFSEL==null){ const st=GEO.features.find(f=>f.properties.n==="Swat"); PFSEL=st?st.id:0; }
   const dl=$("#pfList"); if(!dl.options.length){ dl.innerHTML=GEO.features.map(f=>`<option value="${esc(f.properties.n)}, ${esc(f.properties.p)}"></option>`).join("");
@@ -6310,7 +6409,7 @@ Promise.all([fetch("districts.geojson").then(r=>r.json()),fetch("districts.json"
   const provs=["All",...new Set(GEO.features.map(f=>f.properties.p))].filter(p=>p==="All"||["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad ICT","Azad Jammu & Kashmir","Gilgit-Baltistan"].includes(p));
   $("#mProv").innerHTML=provs.map(p=>`<option value="${p}">${p==="All"?"All of Pakistan":p}</option>`).join("");
   patterns();
-  renderClimRisk(); renderPMap(); renderNutDist(); renderDProfile(); try{ renderCon(); }catch(e){ console.error(e); } renderAccess(); renderDurables(); renderAgMap(); renderFloodMap();
+  renderClimRisk(); renderPMap(); renderNutDist(); renderDProfile(); try{ renderCon(); }catch(e){ console.error(e); } try{ renderCS(); }catch(e){ console.error(e); } renderAccess(); renderDurables(); renderAgMap(); renderFloodMap();
   const start=GEO.features.find(f=>f.properties.n==="Rajanpur"); setMap({code:"imm",exp:true,sel:start?start.id:null}); routeHash(); renderCompare();
 }).catch(err=>{ console.error(err); $("#mapTitle").textContent="District data could not be loaded."; });
 fetch("peers.json").then(r=>r.json()).then(p=>{ PEER=p;
@@ -6322,7 +6421,7 @@ fetch("trade.json").then(r=>r.json()).then(t=>{TRADE=t; tradeInds(); renderEcon(
 renderBudget();
 fetch("eci.json").then(r=>r.json()).then(t=>{ECIX=t; eciInd(); renderECI();}).catch(err=>console.error(err));
 $("#mdlBody").innerHTML=MDL.map(([n,y,w,u])=>`<tr><td><strong>${n}</strong></td><td>${y}</td><td>${w}</td><td><a href="${u}" target="_blank" rel="noopener">Catalogue entry</a></td></tr>`).join("");
-const mq=matchMedia("(prefers-color-scheme: dark)"); const rethem=()=>{ if(GEO){patterns();renderMap();} renderTri(); renderPeers(); renderEcon(); renderRate(); try{ renderMoney(); }catch(e){} try{ renderCPI(); }catch(e){} try{ renderFert(); }catch(e){} try{ renderFertD(); }catch(e){} try{ renderFertW(); }catch(e){} try{ renderSon(); }catch(e){} renderECI(); renderBudget(); renderFiscal(); renderBX(); renderMix(); renderFloodYears(); renderFloodMap(); renderProvinces(); renderPMap(); renderReturns(); renderPopulation(); renderIndustry(); renderTrade2(); renderEnvX(); renderDebt(); renderEnergy(); renderX2(); renderTax(); renderSim(); renderTracker(); renderMigration(); renderInfl(); renderDProfile(); renderAgri(); renderAccess(); renderHuman(); renderDigital(); renderCompare(); renderJobs(); renderGeo(); renderDurables(); renderAgMap(); renderWheat(); };
+const mq=matchMedia("(prefers-color-scheme: dark)"); const rethem=()=>{ if(GEO){patterns();renderMap();} renderTri(); renderPeers(); renderEcon(); renderRate(); try{ renderMoney(); }catch(e){} try{ renderCPI(); }catch(e){} try{ renderFert(); }catch(e){} try{ renderFertD(); }catch(e){} try{ renderFertW(); }catch(e){} try{ renderSon(); }catch(e){} renderECI(); renderBudget(); renderFiscal(); renderBX(); renderMix(); renderFloodYears(); renderFloodMap(); renderProvinces(); renderPMap(); renderReturns(); renderPopulation(); renderIndustry(); renderTrade2(); renderEnvX(); renderDebt(); renderEnergy(); renderX2(); renderTax(); renderSim(); renderTracker(); renderMigration(); renderInfl(); renderDProfile(); try{ renderCS(); }catch(e){} renderAgri(); renderAccess(); renderHuman(); renderDigital(); renderCompare(); renderJobs(); renderGeo(); renderDurables(); renderAgMap(); renderWheat(); };
 mq.addEventListener&&mq.addEventListener("change",rethem);
 new MutationObserver(rethem).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
