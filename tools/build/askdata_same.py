@@ -4,6 +4,10 @@ new, old = sys.argv[1], sys.argv[2]
 a = json.load(open(new)); 
 try: b = json.load(open(old))
 except Exception: b = {}
-if {k: v for k, v in a.items() if k != "built"} == {k: v for k, v in b.items() if k != "built"}:
+def norm(x):
+    x = {k: v for k, v in x.items() if k != "built"}
+    if isinstance(x.get("ind"), list): x["ind"] = sorted(x["ind"], key=lambda i: str(i.get("id")))
+    return x
+if norm(a) == norm(b):
     print("unchanged"); sys.exit(0)
 open(old, "w").write(json.dumps(a, separators=(",", ":"))); print("updated", a["built"])
