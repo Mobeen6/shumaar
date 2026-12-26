@@ -1,0 +1,28 @@
+name: Rebuild Munshi data
+on:
+  schedule:
+    - cron: '0 21 * * *'   # daily, 02:00 PKT, after the data fetches
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', '*.json', 'tools/build/askdata_build.js', '.github/workflows/askdata.yml']
+concurrency: { group: askdata, cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save playwright-core@1.49.0
+      - run: (python3 -m http.server 8790 >/dev/null 2>&1 &) && sleep 2
+      - run: node tools/build/askdata_build.js http://localhost:8790/index.html /tmp/askdata.json
+      - run: python3 tools/build/askdata_same.py /tmp/askdata.json functions/_lib/askdata.json
+      - name: Commit
+        run: |
+          git config user.name "shumaar-bot"; git config user.email "actions@users.noreply.github.com"
+          git add functions/_lib/askdata.json; git diff --cached --quiet && exit 0
+          git commit -q -m "Munshi: rebuild data"
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1

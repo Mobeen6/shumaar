@@ -1,7 +1,7 @@
 // Rebuild functions/_lib/askdata.json (Ask + public API) with the page's own AskCore.makeBundle, after every view has rendered.
-const {chromium}=require('playwright'); const fs=require('fs');
+let chromium, LO={}; try{ ({chromium}=require('playwright')); }catch(e){ ({chromium}=require('playwright-core')); LO={executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']}; } const fs=require('fs');
 (async()=>{ const [url,out,d3p]=process.argv.slice(2);
-  const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1300,height:900}});
+  const b=await chromium.launch(LO); const p=await b.newPage({viewport:{width:1300,height:900}});
   if(d3p) await p.route(/d3.*\.js/,r=>r.fulfill({path:d3p})); await p.route(/fonts\./,r=>r.abort());
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(url); await p.waitForTimeout(8000);
