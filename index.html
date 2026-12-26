@@ -3298,7 +3298,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-near]"); 
   q.addEventListener("input",()=>{ clearTimeout(tm); tm=setTimeout(()=>{ act=-1; items=q.value.trim().length>=2?nearList(q.value,7):[]; draw(); },90); });
   q.addEventListener("keydown",e=>{ if(box.hidden) return; if(e.key==="ArrowDown"){ e.preventDefault(); act=Math.min(items.length-1,act+1); draw(); } else if(e.key==="ArrowUp"){ e.preventDefault(); act=Math.max(-1,act-1); draw(); } else if(e.key==="Enter"&&act>=0){ e.preventDefault(); const o=items[act]; nearGo(o.t,o.id); } else if(e.key==="Escape"){ box.hidden=true; } });
   q.addEventListener("blur",()=>setTimeout(()=>{ box.hidden=true; q.setAttribute("aria-expanded","false"); },180));
-  $("#askForm").addEventListener("submit",()=>{ box.hidden=true; items=[]; },true); }
+  $("#askForm").addEventListener("submit",()=>{ clearTimeout(tm); box.hidden=true; items=[]; q.setAttribute("aria-expanded","false"); },true); }
 
 /* Extra Ask phrasings, added from tests of natural questions (Nov 2026). Applied once each indicator exists. */
 const KWX={stunt:["undernourished kids","undernourished children","undernourished"],pv_intl:["less than 3 dollars","3 dollars a day","$3 a day","dollar a day","dollars a day","extreme poor","extremely poor"],
@@ -3385,8 +3385,8 @@ function askRoute(raw){ applyKWX(); const q=raw.toLowerCase().replace(/[a-z]+/g,
 
 /* ---------- local answers for rankings and two-place comparisons (no AI tokens) ---------- */
 const RK_PLACE=/\b(districts?|cities|city|division|divisions)\b/;
-const RK_SUP=/\b(which|what|top \d+|bottom \d+|top|bottom|highest|lowest|most|least|fewest|worst|best|poorest|richest|largest|biggest|smallest|fastest|slowest|hardest|farthest|furthest|nearest|longest|shortest|greatest|rank|ranking|ranked|list)\b/;
-const RK_OVR=[[/\b(poor|poorest|poverty|richest|rich|deprived)\b/,"mpi_h"],[/\b(populated|populous|biggest|largest)\b(?!.*\b(share|rate|growth)\b)/,"c_pop"],[/\b(hospitals?|clinics?|health facilit)/,"a_hmot"],[/\b(polluted|pollution|smog|air quality|pm2\.?5)\b/,"sat_pm"],[/\belectric/,null],[/\bgrowing\b/,"c_grow"]];
+const RK_SUP=/\b(oldest|youngest|ageing|aging|which|what|top \d+|bottom \d+|top|bottom|highest|lowest|most|least|fewest|worst|best|poorest|richest|largest|biggest|smallest|fastest|slowest|hardest|farthest|furthest|nearest|longest|shortest|greatest|rank|ranking|ranked|list)\b/;
+const RK_OVR=[[/\b(poor|poorest|poverty|richest|rich|deprived)\b/,"mpi_h"],[/\b(oldest|ageing|aging|elderly)\b/,"c_old"],[/\byoungest\b/,"c_kids"],[/\b(populated|populous|biggest|largest)\b(?!.*\b(share|rate|growth)\b)/,"c_pop"],[/\b(hospitals?|clinics?|health facilit)/,"a_hmot"],[/\b(polluted|pollution|smog|air quality|pm2\.?5)\b/,"sat_pm"],[/\belectric/,null],[/\bgrowing\b/,"c_grow"]];
 function rkStrip(q){ return q.replace(/\b(which|what|top|bottom|\d+|highest|lowest|most|least|fewest|worst|best|largest|biggest|smallest|fastest|slowest|hardest|farthest|furthest|nearest|longest|shortest|greatest|rank|ranking|ranked|list|districts?|cities|city|division|divisions|has|have|had|the|are|is|in|of|by|for|with|on|pakistan|hit)\b/g," ").replace(/\s+/g," ").trim(); }
 function rkLayer(q){ for(const [re,c] of RK_OVR) if(re.test(q)) return c&&D.inds[c]?c:(c===null?"":null); const rest=rkStrip(q); if(!rest) return ""; const c=matchDistInd(rest); return c&&!MTL_OLD.has(c)?mTlLatest(c):""; }
 function rkRows(code,provIdx){ const ind=D.inds[code]; const seen=new Set(), out=[];
@@ -3426,7 +3426,48 @@ function cmpAnswer(pl){ const ia=pl.q.search(rxw(pl.a.key)), ib=pl.q.search(rxw(
   REG.answer=()=>codes.flatMap(c=>[[nA,A.id],[nB,B.id]].map(([n,id])=>R("Comparison",D.inds[c].label,n,D.inds[c].src,val(id,c),D.inds[c].unit||"",D.inds[c].src))); return true; }
 const AI_TREND=/\b(trend|changed?|change|since|over time|over the (years|last)|improv|worsen|rising|falling|gone (up|down)|grown|growth over)\b/;
 const PROV_RE=/\b(punjab|sindh|kp|kpk|khyber|pakhtunkhwa|balochistan|baluchistan)\b/g;
+//ask2
+const BK_W=/\b(cost of living|living costs?|basket|expensive|cheap|cheaper|cheapest|dearer|dearest|costlier|costliest|affordable|pricier|priciest|grocer(y|ies) bill|monthly (bill|budget|expenses?))\b/;
+function askCities(q){ if(!SPI) return []; const al={rawalpindi:"Rawalpindi",islamabad:"Islamabad",karachi:"Karachi",lahore:"Lahore",quetta:"Quetta",peshawar:"Peshawar"};
+  return SPI.cities.map(c=>[c,q.search(new RegExp("\\b"+c.toLowerCase().replace(/[^a-z ]/g,".")+"\\b"))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]); }
+function bkAnswer(q){ if(!SPI||typeof bkCost!=="function") return false; const w=SPI.weeks.at(-1); const rows=SPI.cities.map(c=>{ const k=bkCost(w,c); return k?[c,k.t]:null; }).filter(Boolean).sort((a,b)=>b[1]-a[1]);
+  if(rows.length<4) return false; const named=askCities(q), rs=n=>"Rs "+Math.round(n).toLocaleString(), val=c=>(rows.find(r=>r[0]===c)||[])[1];
+  const lo=rows.at(-1), hi=rows[0]; let h2;
+  if(named.length>=2&&val(named[0])&&val(named[1])){ const [a,b]=named, d=val(a)-val(b); h2=`${esc(d>=0?b:a)} is cheaper: ${rs(Math.min(val(a),val(b)))} a month against ${rs(Math.max(val(a),val(b)))} in ${esc(d>=0?a:b)}`; }
+  else if(named.length===1&&val(named[0])){ const c=named[0], i=rows.findIndex(r=>r[0]===c)+1; h2=`${esc(c)}: ${rs(val(c))} a month, ${i===1?"the dearest":i===rows.length?"the cheapest":ordinal(i)+" dearest"} of ${rows.length} cities`; }
+  else h2=`Cheapest: <b>${esc(lo[0])}</b>, ${rs(lo[1])} a month. Dearest: <b>${esc(hi[0])}</b>, ${rs(hi[1])}`;
+  const mx=hi[1]; CUR=null; CURDIST=null;
+  const br=`<div class="bars">${rows.map(([c,t])=>`<span class="lbl ${named.includes(c)?"on":""}">${esc(c)}</span><div class="track"><div class="fill" style="width:${Math.max(1.5,t/mx*100)}%"></div></div><span class="val">${Math.round(t/1000*10)/10}k</span>`).join("")}</div>`;
+  $("#answer").innerHTML=`<div><div class="eyebrow">Cost of living · ${rows.length} cities · PBS weekly SPI, week of ${esc(w)}</div><h2>${h2}</h2></div>${br}
+    <div class="meaning"><section class="mc"><p class="mc-h">${MC_ICO.mean}What the basket holds</p><p>${BASKET.map(b=>esc(b[1].toLowerCase()+" ("+b[3]+")")).join(", ")}. Same quantities in every city, at that week's average prices. The dearest city costs ${Math.round((hi[1]/lo[1]-1)*100)}% more than the cheapest.</p></section></div>
+    <p><button class="linkbtn" data-bkgo="${esc(named[0]||hi[0])}|${esc(named[1]||lo[0])}">Compare any two cities, item by item →</button></p>`;
+  $("#answer").querySelector("[data-bkgo]").onclick=e=>{ const [a,b]=e.target.dataset.bkgo.split("|"); showView("monthly"); const el=$("#s-basket"), seg=el&&el.closest("[data-seg]"); if(seg) spSelect(el.closest(".view").dataset.view,seg.dataset.seg,true);
+    try{ $("#bkA").value=a; $("#bkB").value=b; $("#bkA").dispatchEvent(new Event("change")); }catch(x){} requestAnimationFrame(()=>el.scrollIntoView({block:"start"})); };
+  REG.answer=()=>rows.map(([c,t])=>R("Cost of living by city","Monthly basket",c,"week of "+w,Math.round(t),"Rs","PBS weekly SPI; basket priced by Shumaar")); return true; }
+function ordinal(n){ return n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th"); }
+function imfAnswer(){ if(typeof IMF==="undefined") return false; const j=IMF.dates.indexOf("Jun 2026"); CUR=null; CURDIST=null;
+  const st=x=>x==="M"?'<span style="color:var(--good)">met</span>':x==="W"?'<span style="color:var(--bad)">missed, waived</span>':x==="NM"?'<span style="color:var(--bad)">missed</span>':"–";
+  const row=r=>{ const v=r[r.length-1][j]||[]; return `<li>${esc(r[0])}: ${st(v[2])}</li>`; };
+  const nxt=IMF.sb.slice(0,3).map(([n,d])=>`${esc(n)} (${esc(d)})`).join("; ");
+  $("#answer").innerHTML=`<div><div class="eyebrow">IMF programme · Extended Fund Facility, 2024-27 · IMF Country Report 26/101</div><h2>4 of 6 reviews done; <b>6 of 7</b> performance criteria met at the last test (end-June 2026)</h2></div>
+    <div class="meaning"><section class="mc"><p class="mc-h">${MC_ICO.mean}Where it stands</p><p>About $6 bn disbursed so far, under the EFF and the climate (RSF) arrangement. The fourth review was completed on 11 Dec 2026. The next test date is end-December 2026, for the fifth review; the next tranche is available from 15 Mar 2027.</p></section>
+    <section class="mc"><p class="mc-h">${MC_ICO.why}End-June 2026 scorecard</p><ul style="margin:4px 0 0 18px;padding:0">${IMF.pc.filter(r=>(r[r.length-1][j]||[])[2]).map(row).join("")}</ul></section></div>
+    <p class="note">Reforms due next: ${nxt}.</p>
+    <p><button class="linkbtn" id="imfGo">Every target, test by test →</button></p>`;
+  $("#imfGo").onclick=()=>{ showView("budget"); const el=$("#s-imf"), seg=el&&el.closest("[data-seg]"); if(seg) spSelect(el.closest(".view").dataset.view,seg.dataset.seg,true); requestAnimationFrame(()=>el.scrollIntoView({block:"start"})); };
+  REG.answer=REG.imfSum; return true; }
+function conAnswer(q){ if(typeof CON==="undefined"||!$("#conQ")) return false; const m=q.match(/\bna[- ]?(\d{1,3})\b/); let key=m?m[1]:"";
+  if(!key){ const d=D&&detectDistrict(q); if(d) key=GEO.features[d.id].properties.n.replace(/ (Karachi|Upper|Lower)$/,""); }
+  showView("districts"); const el=$("#conQ"), seg=el.closest("[data-seg]"); if(seg) spSelect(el.closest(".view").dataset.view,seg.dataset.seg,true);
+  if(key){ el.value=key; el.oninput&&el.oninput(); } requestAnimationFrame(()=>el.closest(".panel").scrollIntoView({block:"start"})); return true; }
+function askLocal2(q){
+  if(/\bimf\b|extended fund facility/.test(q)&&!/\b(repay|repayments?|owe|owed|debt)\b/.test(q)) return {t:"imf",render:()=>imfAnswer()};
+  if(/\bna[- ]?\d{1,3}\b|\bconstituenc(y|ies)\b|\bmnas?\b|national assembly seat/.test(q)) return {t:"con",render:()=>conAnswer(q)};
+  if(BK_W.test(q)&&!/\bprice of\b/.test(q)&&(askCities(q).length||/\bcit(y|ies)\b|\bwhere\b|cost of living|basket/.test(q))) return {t:"basket",render:()=>bkAnswer(q)};
+  return null; }
+//ask2-end
 function localHard(raw,r){ if(!D||!GEO) return null; const q=raw.toLowerCase();
+  { const l2=askLocal2(q); if(l2) return l2; }
   if(RK_PLACE.test(q)&&RK_SUP.test(q)&&!(r.kind==="dist"||r.kind==="profile"||r.kind==="indprov")){ const c=rkLayer(q); if(c) return {t:"rank",render:()=>rkAnswer(q,c)}; }
   const pl=askTwoPlaces(q); if(pl) return {t:"cmp",render:()=>cmpAnswer(pl)};
   const np=new Set((q.match(PROV_RE)||[]).map(w=>detectProv(w))).size;
@@ -3587,7 +3628,7 @@ const AI_DEEP=/\b(why|correlat\w*|relationship|related to|linked to|link between
 function aiShouldAuto(q,r,loc){ if(loc&&!(loc.t==="trend"&&AI_DEEP.test(q))) return false; return r.kind==="none"||(r.conf||0)<4.5||AI_DEEP.test(q); }
 const aiKey=q=>"shumaar-ai2:"+AskCore.sig(q);
 let FAQ=null; fetch("faq.json").then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.answers) FAQ=j.answers; }).catch(()=>{});
-function aiCacheGet(q){ try{ const o=JSON.parse(localStorage.getItem(aiKey(q))||"null"); if(o&&Date.now()-o.ts<30*864e5) return o.t; }catch(e){} return FAQ&&FAQ[AskCore.sig(q)]||null; }
+function aiCacheGet(q){ try{ const o=JSON.parse(localStorage.getItem(aiKey(q))||"null"); if(o&&Date.now()-o.ts<3*864e5) return o.t; }catch(e){} return FAQ&&FAQ[AskCore.sig(q)]||null; }
 function aiCacheSet(q,t){ try{ localStorage.setItem(aiKey(q),JSON.stringify({t,ts:Date.now()})); }catch(e){} }
 function aiFmt(t){ const lines=String(t).replace(/\r/g,"").split("\n"); let view=null; const keep=[];
   for(const l of lines){ const m=l.match(/^\s*VIEW:\s*(.+?)\s*$/i); if(m){ view=m[1]; continue; } keep.push(l); }

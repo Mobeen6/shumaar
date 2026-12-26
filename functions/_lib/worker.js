@@ -2,8 +2,7 @@
 // using only Shumaar's own data. Three cost controls are built in:
 //   1. Claude Haiku (cheapest model), short answers, at most 4 tool rounds.
 //   2. Answers saved in KV under a word-signature key ("literacy in Lahore?" = "lahore literacy"),
-//      tied to the data version, so repeat and reworded questions cost nothing. They are kept until
-//      the data is rebuilt (CACHE_TTL=0) or for CACHE_TTL seconds.
+//      so repeat and reworded questions cost nothing. They are kept for CACHE_TTL seconds (default 3 days).
 //   3. Prompt caching: the instructions + data catalog (~7k tokens) are cached by
 //      Anthropic and billed at a tenth of the normal input price on reuse.
 // Plus limits: PER_IP_DAY questions per visitor per day and DAILY_CAP questions in total.
@@ -26,7 +25,9 @@ const SYSTEM = [
 const json = (body, status, cors) => new Response(JSON.stringify(body), { status: status || 200, headers: { "content-type": "application/json; charset=utf-8", ...cors } });
 const normQ = (q) => AskCore.norm(q).replace(/\s+/g, " ").trim();
 const VER = String(BUNDLE.built || "v").replace(/[^0-9a-z]/gi, "").slice(0, 16);
-const cacheKey = (q) => "a2:" + VER + ":" + (AskCore.sig(q) || normQ(q));
+// Answers are kept for CACHE_TTL seconds (default 3 days), not tied to the data version: the data snapshot now rebuilds
+// whenever any figure changes, which would otherwise wipe every saved answer several times a week.
+const cacheKey = (q) => "a3:" + (AskCore.sig(q) || normQ(q));
 const today = () => new Date().toISOString().slice(0, 10);
 
 async function bump(kv, key, limit) {
@@ -167,8 +168,8 @@ export default {
     try {
       const { text, usage } = await answer(env, q);
       if (!text) return json({ code: "empty_completion", ...(prewarm ? { usage } : {}) }, 502, cors);
-      const ttl = +(env.CACHE_TTL ?? 0);
-      ctx.waitUntil(env.ASK_KV.put(key, text, ttl >= 60 ? { expirationTtl: ttl } : {}));
+      const ttl = Math.max(60, +(env.CACHE_TTL || 259200));
+      ctx.waitUntil(env.ASK_KV.put(key, text, { expirationTtl: ttl }));
       console.log(JSON.stringify({ q: normQ(q), key, usage }));
       if (!prewarm) ctx.waitUntil(logQuestion(env.DB, { q, kind: "munshi" }).catch(() => {}));
       return json({ text, cached: false }, 200, cors);
