@@ -158,3 +158,40 @@ try:
             log(f"fail {u} {e}")
             if os.path.exists(dest): os.remove(dest)
 except Exception as e: log(f"hdx fail {e}")
+
+# SBP agriculture credit, district-wise: the page lists its files from a JSON catalogue
+try:
+    sd = "data_raw/sbp_agcredit"; os.makedirs(sd, exist_ok=True)
+    with urllib.request.urlopen(urllib.request.Request("https://www.sbp.org.pk/assets/dt_collection_75160/econmicMainDataNew.json", headers=HDR), timeout=120) as r: cat = _json.load(r)
+    def walk(o, path=""):
+        if isinstance(o, dict):
+            for k, v in o.items(): yield from walk(v, path + "/" + str(k))
+        elif isinstance(o, list):
+            for v in o: yield from walk(v, path)
+        elif isinstance(o, str) and re.search(r"\.(pdf|xlsx?|zip)$", o, re.I): yield path, o
+    hits = sorted({u for p, u in walk(cat) if re.search(r"agri|acd|district", p + u, re.I)})
+    _json.dump([u for u in hits], open(f"{sd}/_files.json", "w"), indent=0)
+    log(f"sbp catalogue: {len(hits)} candidate files")
+    for u in hits:
+        if not re.search(r"dist|dwd|dws", u, re.I): continue
+        u2 = urllib.parse.urljoin("https://www.sbp.org.pk/", u)
+        dest = f"{sd}/" + re.sub(r"[^A-Za-z0-9._-]", "_", urllib.parse.unquote(u2.rsplit("/", 1)[-1]))[-100:]
+        if os.path.exists(dest): continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(u2, safe=":/?=&%"), headers=HDR), timeout=300) as r, open(dest, "wb") as f: shutil.copyfileobj(r, f, 1 << 20)
+            log(f"ok {dest} {os.path.getsize(dest)}")
+        except Exception as e: log(f"fail {u2} {e}")
+except Exception as e: log(f"sbp catalogue fail {e}")
+
+# PBS trade portal (trade.data.gov.pk): keep its pages and scripts to find the data endpoints
+try:
+    td = "data_raw/pbs_trade_portal"; os.makedirs(td, exist_ok=True)
+    for pg in ["Home/Exports", "Home/Imports", "Home/Bulletin", "Home/About"]:
+        with urllib.request.urlopen(urllib.request.Request("https://trade.data.gov.pk/" + pg, headers=HDR), timeout=120) as r: h = r.read().decode("utf8", "ignore")
+        open(f"{td}/{pg.replace('/', '_')}.html", "w").write(h)
+        for js in set(re.findall(r'src=["\']([^"\']+\.js[^"\']*)', h)):
+            u = urllib.parse.urljoin("https://trade.data.gov.pk/" + pg, js); dest = f"{td}/" + re.sub(r"[^A-Za-z0-9._-]", "_", u.split("?")[0].rsplit("/", 1)[-1])
+            if os.path.exists(dest) or "jquery" in u or "bootstrap" in u: continue
+            with urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=60) as r, open(dest, "wb") as f: shutil.copyfileobj(r, f)
+    log("trade portal pages saved")
+except Exception as e: log(f"trade portal fail {e}")
