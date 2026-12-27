@@ -8,6 +8,7 @@ let chromium, LO={}; try{ ({chromium}=require('playwright')); }catch(e){ ({chrom
   const views=await p.evaluate(()=>[...document.querySelectorAll('section.view')].map(s=>s.dataset.view));
   for(const v of views){ await p.evaluate(v=>{location.hash=v;},v); await p.waitForTimeout(1500); }
   await p.waitForTimeout(3000);
+  await p.evaluate(()=>window.loadTeh?window.loadTeh():null);
   const B=await p.evaluate(()=>JSON.parse(JSON.stringify(AskCore.makeBundle({IND,D,GEO,REG,P,PROVKEY,DALIAS:FZ_DALIAS}))));
   fs.writeFileSync(out,JSON.stringify(B));
   console.log('indicators',B.ind.length,'layers',Object.keys(B.layers).length,'districts',B.dist.length,'tables',Object.keys(B.tables).length,'errors',errs.length,errs.slice(0,3));
