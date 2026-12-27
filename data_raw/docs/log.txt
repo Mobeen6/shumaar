@@ -222,3 +222,1516 @@ ok pbs_crime_district_balochistan.xlsx 16773
 ok pbs_crime_district_punjab.xlsx 19857
 ok pbs_crime_district_sindh.xlsx 21278
 ok pbs_crime_district_kp.xlsx 40066
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_26_balochistan_district.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_26_balochistan_district.xlsx HTTP Error 404: Not Found
+fail https://agripunjab.punjab.gov.pk/system/files/Final%20Rabi%20Estimates%202025-26.pdf HTTP Error 403: Forbidden
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/PSLM_2019_20_District_Level.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/PSLM_2019_20_District_Level.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files//pslm/publications/pslm_district_2019-20/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2012-13/education/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm0405_district/table2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/education/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://ljcp.gov.pk/SiteImage/Misc/files/6880%2825%29Judicial%20Statistics%202024.pdf <urlopen error _ssl.c:994: The handshake operation timed out>
+fail https://ljcp.gov.pk/SiteImage/Misc/files/F1669%2824%29Judicial%20Statistics%202023.pdf <urlopen error _ssl.c:994: The handshake operation timed out>
+fail https://ljcp.gov.pk/SiteImage/Misc/files/3bar%20%282%29.pdf <urlopen error _ssl.c:994: The handshake operation timed out>
+fail https://ljcp.gov.pk/SiteImage/Misc/files/bar.pdf <urlopen error _ssl.c:994: The handshake operation timed out>
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/Crime-by-Type-by-Provinces.xlsx HTTP Error 404: Not Found
+ok census23_table_1_punjab_districts.xlsx 69003
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_1_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_1_punjab_districts.pdf 571387
+ok census23_table_1_kp_districts.xlsx 62461
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_1_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_1_kp_districts.pdf 562894
+ok census23_table_1_sindh_districts.xlsx 62483
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_1_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_1_sindh_districts.pdf 517605
+ok census23_table_1_balochistan_districts.xlsx 61693
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_1_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_1_balochistan_districts.pdf 592795
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_1_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_1_islamabad.pdf 17456
+ok census23_table_5_punjab_districts.xlsx 225639
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_5_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_5_punjab_districts.pdf 2823585
+ok census23_table_5_kp_districts.xlsx 195746
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_5_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_5_kp_districts.pdf 2733545
+ok census23_table_5_sindh_districts.xlsx 196729
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_5_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_5_sindh_districts.pdf 2587626
+ok census23_table_5_balochistan_districts.xlsx 202554
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_5_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_5_balochistan_districts.pdf 2895720
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_5_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_5_islamabad.pdf 26249
+ok census23_table_12_punjab_districts.xlsx 722980
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_12_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_12_punjab_districts.pdf 3626093
+ok census23_table_12_kp_districts.xlsx 687814
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_12_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_12_kp_districts.pdf 3470903
+ok census23_table_12_sindh_districts.xlsx 689664
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_12_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_12_sindh_districts.pdf 3262429
+ok census23_table_12_balochistan_districts.xlsx 694213
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_12_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_12_balochistan_districts.pdf 9970868
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_12_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_12_islamabad.pdf 48502
+ok census23_table_20_punjab_districts.xlsx 39902
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_20_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_20_punjab_districts.pdf 350867
+ok census23_table_20_kp_districts.xlsx 36133
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_20_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_20_kp_districts.pdf 344598
+ok census23_table_20_sindh_districts.xlsx 35076
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_20_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_20_sindh_districts.pdf 316959
+ok census23_table_20_balochistan_districts.xlsx 37168
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_20_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_20_balochistan_districts.pdf 362345
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_20_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_20_islamabad.pdf 11947
+ok census23_table_21_punjab_districts.xlsx 186461
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_21_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_21_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_21_punjab_districts.pdf 5057493
+ok census23_table_21_kp_districts.xlsx 154544
+ok census23_table_21_kp_districts.pdf 266372
+ok census23_table_21_sindh_districts.xlsx 162599
+ok census23_table_21_sindh_districts.pdf 282761
+ok census23_table_21_balochistan_districts.xlsx 162727
+ok census23_table_21_balochistan_districts.pdf 304286
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_21_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_21_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_21_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_21_islamabad.pdf 31244
+ok census23_table_22_punjab_districts.xlsx 63718
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_22_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_22_punjab_districts.pdf 638510
+ok census23_table_22_kp_districts.xlsx 61519
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_22_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_22_kp_districts.pdf 641845
+ok census23_table_22_sindh_districts.xlsx 57331
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_22_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_22_sindh_districts.pdf 593184
+ok census23_table_22_balochistan_districts.xlsx 57465
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_22_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_22_balochistan_districts.pdf 670160
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_22_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_22_islamabad.pdf 17469
+ok census23_table_23_punjab_districts.xlsx 63092
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_23_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_23_punjab_districts.pdf 630376
+ok census23_table_23_kp_districts.xlsx 60543
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_23_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_23_kp_districts.pdf 613604
+ok census23_table_23_sindh_districts.xlsx 56670
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_23_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_23_sindh_districts.pdf 574760
+ok census23_table_23_balochistan_districts.xlsx 59354
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_23_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_23_balochistan_districts.pdf 638330
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_23_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_23_islamabad.pdf 12842
+ok census23_table_24_punjab_districts.xlsx 51063
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_24_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_24_punjab_districts.pdf 529191
+ok census23_table_24_kp_districts.xlsx 51013
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_24_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_24_kp_districts.pdf 523009
+ok census23_table_24_sindh_districts.xlsx 47879
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_24_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_24_sindh_districts.pdf 483468
+ok census23_table_24_balochistan_districts.xlsx 48041
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_24_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_24_balochistan_districts.pdf 545084
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_24_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_24_islamabad.pdf 14927
+ok census23_table_25_punjab_districts.xlsx 76578
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_25_punjab_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_punjab_districts.pdf HTTP Error 404: Not Found
+ok census23_table_25_punjab_districts.pdf 862249
+ok census23_table_25_kp_districts.xlsx 75672
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_25_kp_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_kp_districts.pdf HTTP Error 404: Not Found
+ok census23_table_25_kp_districts.pdf 839203
+ok census23_table_25_sindh_districts.xlsx 68475
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_25_sindh_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_sindh_districts.pdf HTTP Error 404: Not Found
+ok census23_table_25_sindh_districts.pdf 789492
+ok census23_table_25_balochistan_districts.xlsx 71222
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_25_balochistan_districts.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_balochistan_districts.pdf HTTP Error 404: Not Found
+ok census23_table_25_balochistan_districts.pdf 882556
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_25_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_islamabad.pdf HTTP Error 404: Not Found
+ok census23_table_25_islamabad.pdf 20296
+crawl https://www.pbs.gov.pk/agriculture-census/: 790 files
+fail https://www.pbs.gov.pk/agriculture-census/Material/Form-1_Urdu_Listing_Agri_Census_2024%20.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/agriculture-census/Material/Form-2_Urdu_Agri_Census_2024%20.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/agriculture-census/Material/Form-3%20Urdu%20Agri%20Census%202024%20-%20Final.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/agri_census_2024/material/punjab.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/agri_census_2024/tables/Table_5_National.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/agri_census_2024/tables/Table_6_National.xls HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table04a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table04h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table05a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table05h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table06a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table06h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table07a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table07h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table08a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table08h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table09a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table09h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table10a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table10h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table11a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table11h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table12a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table12h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table13a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table13h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab1.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab10.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab11.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab12.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab13.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab14.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab15.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab16.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab17.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab18.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab19.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab2.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab20.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab21.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab22.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab23.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab24.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab25.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab26.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab27.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab28.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab29.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab3.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab30.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab31.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab32.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab33.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab34.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab35.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab36.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab37.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab38.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab39.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab4.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab40.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab41.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab42.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab43.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab44.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab45.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab46.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab47.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab48.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab49.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab5.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab50.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab51.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab52.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab53.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab54.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab55.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab56.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab57.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab58.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab59.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab6.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab60.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab61.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab62.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab63.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab64.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab65.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab66.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab67.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab68.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab69.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab7.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab70.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab71.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab72.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab73.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab74.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab75.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab76.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab77.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab78.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab79.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab8.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab80.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab9.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/contents.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/findings.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistab-tab18-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab1-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab10-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab11-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab12-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab13-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab14-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab15-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab16-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab17-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab19-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab2-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab20-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab21-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab22-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab23-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab24-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab25-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab26-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab27-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab28-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab29-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab3-B.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab4-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab5-B.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab6-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab7-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab8-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab9-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/preface.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/report.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/title.pdf HTTP Error 404: Not Found
+ok data_raw/agcensus24/ALL-PAKISTAN-REPORT.pdf 380416
+ok data_raw/agcensus24/Agricultural_Census_Main_Findings_Report-1.pdf 11111901
+ok data_raw/agcensus24/All-Pakistan-Report-Introduction.pdf 291354
+ok data_raw/agcensus24/All-Pakistan-Report-Livestock-Census-2006-PDF.pdf 151455
+ok data_raw/agcensus24/BALOCHISTAN-Province.pdf 2431471
+ok data_raw/agcensus24/Balochistan-Province-Livestock-Census-2006-PDF.pdf 520747
+ok data_raw/agcensus24/Balochistan-Report-31-08-2026-Final.pdf 6679436
+ok data_raw/agcensus24/Country-Report-on-Mouza-Census-2008-Table-1-to-29-Questionnaire-PDF.pdf 1176518
+ok data_raw/agcensus24/IAC-Country-Report-02-06-2026-2.pdf 6344155
+ok data_raw/agcensus24/IAC-Punjab-Report-25-05-2026-1-1.pdf 20808891
+ok data_raw/agcensus24/IAC-Sindh-Report-25-05-2026-1-1.pdf 5495778
+ok data_raw/agcensus24/KP-Report-31-08-2026-Final.pdf 5758605
+ok data_raw/agcensus24/NWFP-Province-Report-Livestock-Census-2006.pdf 768196
+ok data_raw/agcensus24/NWFP-Province-full.pdf 1982546
+ok data_raw/agcensus24/Punjab-Province-Agri.-Machinery-Census-2004.pdf 2256074
+ok data_raw/agcensus24/Punjab-Province-Livestock-Census-2006.pdf 838982
+ok data_raw/agcensus24/Punjab-TABLE6.8.pdf 888438
+ok data_raw/agcensus24/Punjab-TABLE6.8.xlsx 64925
+ok data_raw/agcensus24/Report-on-Mouza-Census-2008-Balochistan-Province.pdf 2257854
+ok data_raw/agcensus24/Report-on-Mouza-Census-2008-KPK-Province.pdf 1198127
+ok data_raw/agcensus24/Report-on-Mouza-Census-2008-Punjab-Province.pdf 2365300
+ok data_raw/agcensus24/Report-on-Mouza-Census-2008-Sindh-Province.pdf 1682501
+ok data_raw/agcensus24/SINDH-Province-Report-Livestock-Census-2006-PDF.pdf 484708
+ok data_raw/agcensus24/SINDH-Province-full.pdf 946758
+ok data_raw/agcensus24/TABLE-1.1.pdf 540203
+ok data_raw/agcensus24/TABLE-1.1.xlsx 74678
+ok data_raw/agcensus24/TABLE-1.2.pdf 528604
+ok data_raw/agcensus24/TABLE-1.2.xlsx 54187
+ok data_raw/agcensus24/TABLE-1.3.pdf 1031124
+ok data_raw/agcensus24/TABLE-1.3.xlsx 106648
+ok data_raw/agcensus24/TABLE-1.4.pdf 543401
+ok data_raw/agcensus24/TABLE-1.4.xlsx 79480
+ok data_raw/agcensus24/TABLE-1.5.pdf 670806
+ok data_raw/agcensus24/TABLE-1.5.xlsx 86858
+ok data_raw/agcensus24/TABLE-1.6.pdf 590249
+ok data_raw/agcensus24/TABLE-1.6.xlsx 78825
+ok data_raw/agcensus24/TABLE-1.7.pdf 495171
+ok data_raw/agcensus24/TABLE-1.7.xlsx 79505
+ok data_raw/agcensus24/TABLE-1.8.pdf 755215
+ok data_raw/agcensus24/TABLE-1.8.xlsx 103555
+ok data_raw/agcensus24/TABLE-1.9.pdf 630896
+ok data_raw/agcensus24/TABLE-1.9.xlsx 86558
+ok data_raw/agcensus24/TABLE-2.1.pdf 608079
+ok data_raw/agcensus24/TABLE-2.1.xlsx 66704
+ok data_raw/agcensus24/TABLE-2.2.pdf 569546
+ok data_raw/agcensus24/TABLE-2.2.xlsx 60712
+ok data_raw/agcensus24/TABLE-2.3.pdf 699707
+ok data_raw/agcensus24/TABLE-2.3.xlsx 70872
+ok data_raw/agcensus24/TABLE-3.1.pdf 598979
+ok data_raw/agcensus24/TABLE-3.1.xlsx 77969
+ok data_raw/agcensus24/TABLE-3.2.pdf 425171
+ok data_raw/agcensus24/TABLE-3.2.xlsx 39999
+ok data_raw/agcensus24/TABLE-3.3.pdf 640405
+ok data_raw/agcensus24/TABLE-3.3.xlsx 72916
+ok data_raw/agcensus24/TABLE-3.4.pdf 786186
+ok data_raw/agcensus24/TABLE-3.4.xlsx 99499
+ok data_raw/agcensus24/TABLE-4.1.pdf 630814
+ok data_raw/agcensus24/TABLE-4.1.xlsx 90322
+ok data_raw/agcensus24/TABLE-4.2.pdf 778429
+ok data_raw/agcensus24/TABLE-4.2.xlsx 100934
+ok data_raw/agcensus24/TABLE-4.3.pdf 717734
+ok data_raw/agcensus24/TABLE-4.3.xlsx 98119
+ok data_raw/agcensus24/TABLE-5.1.pdf 638637
+ok data_raw/agcensus24/TABLE-5.1.xlsx 63605
+ok data_raw/agcensus24/TABLE-5.2.pdf 418358
+ok data_raw/agcensus24/TABLE-5.2.xlsx 28619
+ok data_raw/agcensus24/TABLE-5.3.pdf 412929
+ok data_raw/agcensus24/TABLE-5.3.xlsx 29823
+ok data_raw/agcensus24/TABLE-5.4.pdf 567854
+ok data_raw/agcensus24/TABLE-5.4.xlsx 42627
+ok data_raw/agcensus24/TABLE-6.1.pdf 531226
+ok data_raw/agcensus24/TABLE-6.1.xlsx 53965
+ok data_raw/agcensus24/TABLE-6.10.pdf 750917
+ok data_raw/agcensus24/TABLE-6.10.xlsx 62461
+ok data_raw/agcensus24/TABLE-6.11.pdf 483908
+ok data_raw/agcensus24/TABLE-6.11.xlsx 36821
+ok data_raw/agcensus24/TABLE-6.12.pdf 589721
+ok data_raw/agcensus24/TABLE-6.12.xlsx 59119
+ok data_raw/agcensus24/TABLE-6.13.pdf 488547
+ok data_raw/agcensus24/TABLE-6.13.xlsx 43206
+ok data_raw/agcensus24/TABLE-6.14.pdf 589238
+ok data_raw/agcensus24/TABLE-6.14.xlsx 50920
+ok data_raw/agcensus24/TABLE-6.15.pdf 579154
+ok data_raw/agcensus24/TABLE-6.15.xlsx 54193
+ok data_raw/agcensus24/TABLE-6.16.pdf 583794
+ok data_raw/agcensus24/TABLE-6.16.xlsx 61577
+ok data_raw/agcensus24/TABLE-6.17.pdf 582507
+ok data_raw/agcensus24/TABLE-6.17.xlsx 59655
+ok data_raw/agcensus24/TABLE-6.18.pdf 665651
+ok data_raw/agcensus24/TABLE-6.18.xlsx 76766
+ok data_raw/agcensus24/TABLE-6.19.pdf 628343
+ok data_raw/agcensus24/TABLE-6.19.xlsx 48365
+ok data_raw/agcensus24/TABLE-6.2.pdf 679736
+ok data_raw/agcensus24/TABLE-6.2.xlsx 84126
+ok data_raw/agcensus24/TABLE-6.3.pdf 709498
+ok data_raw/agcensus24/TABLE-6.3.xlsx 74661
+ok data_raw/agcensus24/TABLE-6.4.pdf 1346091
+ok data_raw/agcensus24/TABLE-6.4.xlsx 111888
+ok data_raw/agcensus24/TABLE-6.5.pdf 829818
+ok data_raw/agcensus24/TABLE-6.5.xlsx 62842
+ok data_raw/agcensus24/TABLE-6.6.pdf 461205
+ok data_raw/agcensus24/TABLE-6.6.xlsx 42002
+ok data_raw/agcensus24/TABLE-6.7.pdf 700393
+ok data_raw/agcensus24/TABLE-6.7.xlsx 53049
+ok data_raw/agcensus24/TABLE-6.8.pdf 825295
+ok data_raw/agcensus24/TABLE-6.8.xlsx 57729
+ok data_raw/agcensus24/TABLE-6.9.pdf 626654
+ok data_raw/agcensus24/TABLE-6.9.xlsx 64773
+ok data_raw/agcensus24/TABLE-7.1.pdf 232346
+ok data_raw/agcensus24/TABLE-7.1.xlsx 20243
+ok data_raw/agcensus24/TABLE-7.10.pdf 1041720
+ok data_raw/agcensus24/TABLE-7.10.xlsx 120595
+ok data_raw/agcensus24/TABLE-7.11.pdf 438261
+ok data_raw/agcensus24/TABLE-7.11.xlsx 55607
+ok data_raw/agcensus24/TABLE-7.12.pdf 1127611
+ok data_raw/agcensus24/TABLE-7.12.xlsx 162380
+ok data_raw/agcensus24/TABLE-7.13.pdf 998659
+ok data_raw/agcensus24/TABLE-7.13.xlsx 150181
+ok data_raw/agcensus24/TABLE-7.2.pdf 708400
+ok data_raw/agcensus24/TABLE-7.2.xlsx 97215
+ok data_raw/agcensus24/TABLE-7.3.pdf 688620
+ok data_raw/agcensus24/TABLE-7.3.xlsx 78155
+ok data_raw/agcensus24/TABLE-7.4.pdf 689239
+ok data_raw/agcensus24/TABLE-7.4.xlsx 58979
+ok data_raw/agcensus24/TABLE-7.5.pdf 688077
+ok data_raw/agcensus24/TABLE-7.5.xlsx 94962
+ok data_raw/agcensus24/TABLE-7.6.pdf 238756
+ok data_raw/agcensus24/TABLE-7.6.xlsx 19475
+ok data_raw/agcensus24/TABLE-7.7.pdf 221058
+ok data_raw/agcensus24/TABLE-7.7.xlsx 19141
+ok data_raw/agcensus24/TABLE-7.8.pdf 243573
+ok data_raw/agcensus24/TABLE-7.8.xlsx 22386
+ok data_raw/agcensus24/TABLE-7.9.pdf 449966
+ok data_raw/agcensus24/TABLE-7.9.xlsx 47083
+ok data_raw/agcensus24/TABLE-8.1.pdf 213891
+ok data_raw/agcensus24/TABLE-8.1.xlsx 15882
+ok data_raw/agcensus24/TABLE-8.10.pdf 236871
+ok data_raw/agcensus24/TABLE-8.10.xlsx 16092
+ok data_raw/agcensus24/TABLE-8.11.pdf 252128
+ok data_raw/agcensus24/TABLE-8.11.xlsx 24404
+ok data_raw/agcensus24/TABLE-8.12.pdf 234103
+ok data_raw/agcensus24/TABLE-8.12.xlsx 32487
+ok data_raw/agcensus24/TABLE-8.13.pdf 227309
+ok data_raw/agcensus24/TABLE-8.13.xlsx 17016
+ok data_raw/agcensus24/TABLE-8.14.pdf 241733
+ok data_raw/agcensus24/TABLE-8.14.xlsx 19137
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/TABLE-8.15.pdf HTTP Error 404: Not Found
+ok data_raw/agcensus24/TABLE-8.15.xlsx 3375456
+ok data_raw/agcensus24/TABLE-8.16.pdf 328564
+ok data_raw/agcensus24/TABLE-8.16.xlsx 48990
+ok data_raw/agcensus24/TABLE-8.2.pdf 583976
+ok data_raw/agcensus24/TABLE-8.2.xlsx 58620
+ok data_raw/agcensus24/TABLE-8.3.pdf 257371
+ok data_raw/agcensus24/TABLE-8.3.xlsx 3400242
+ok data_raw/agcensus24/TABLE-8.4.pdf 248396
+ok data_raw/agcensus24/TABLE-8.4.xlsx 19418
+ok data_raw/agcensus24/TABLE-8.5.pdf 235827
+ok data_raw/agcensus24/TABLE-8.5.xlsx 16056
+ok data_raw/agcensus24/TABLE-8.6.pdf 229231
+ok data_raw/agcensus24/TABLE-8.6.xlsx 15943
+ok data_raw/agcensus24/TABLE-8.7.pdf 226523
+ok data_raw/agcensus24/TABLE-8.7.xlsx 16520
+ok data_raw/agcensus24/TABLE-8.8.pdf 229451
+ok data_raw/agcensus24/TABLE-8.8.xlsx 15832
+ok data_raw/agcensus24/TABLE-8.9.pdf 239610
+ok data_raw/agcensus24/TABLE-8.9.xlsx 15584
+ok data_raw/agcensus24/TABLE-NO-8.10-2.pdf 18905
+ok data_raw/agcensus24/TABLE-NO-8.10-3.pdf 18905
+ok data_raw/agcensus24/Table-1.1.pdf 355347
+ok data_raw/agcensus24/Table-1.1.xlsx 126064
+ok data_raw/agcensus24/Table-1.2.pdf 532611
+ok data_raw/agcensus24/Table-1.2.xlsx 59148
+ok data_raw/agcensus24/Table-1.3.pdf 1031585
+ok data_raw/agcensus24/Table-1.3.xlsx 161296
+ok data_raw/agcensus24/Table-1.4.pdf 341009
+ok data_raw/agcensus24/Table-1.4.xlsx 135265
+ok data_raw/agcensus24/Table-1.5.pdf 468264
+ok data_raw/agcensus24/Table-1.5.xlsx 135084
+ok data_raw/agcensus24/Table-1.6.pdf 400979
+ok data_raw/agcensus24/Table-1.6.xlsx 131179
+ok data_raw/agcensus24/Table-1.7.pdf 302957
+ok data_raw/agcensus24/Table-1.7.xlsx 131259
+ok data_raw/agcensus24/Table-1.8.pdf 544963
+ok data_raw/agcensus24/Table-1.8.xlsx 153036
+ok data_raw/agcensus24/Table-1.9.pdf 447395
+ok data_raw/agcensus24/Table-1.9.xlsx 138400
+ok data_raw/agcensus24/Table-2.1.pdf 605262
+ok data_raw/agcensus24/Table-2.1.xlsx 65140
+ok data_raw/agcensus24/Table-2.2.pdf 565277
+ok data_raw/agcensus24/Table-2.2.xlsx 58961
+ok data_raw/agcensus24/Table-2.3.pdf 698499
+ok data_raw/agcensus24/Table-2.3.xlsx 64259
+ok data_raw/agcensus24/Table-3.1.pdf 496851
+ok data_raw/agcensus24/Table-3.1.xlsx 74014
+ok data_raw/agcensus24/Table-3.2.pdf 417478
+ok data_raw/agcensus24/Table-3.2.xlsx 39372
+ok data_raw/agcensus24/Table-3.3.pdf 634059
+ok data_raw/agcensus24/Table-3.3.xlsx 71589
+ok data_raw/agcensus24/Table-3.4.pdf 782704
+ok data_raw/agcensus24/Table-3.4.xlsx 96240
+ok data_raw/agcensus24/Table-4.1.pdf 451704
+ok data_raw/agcensus24/Table-4.1.xlsx 137831
+ok data_raw/agcensus24/Table-4.2.pdf 588494
+ok data_raw/agcensus24/Table-4.2.xlsx 155908
+ok data_raw/agcensus24/Table-4.3.pdf 526555
+ok data_raw/agcensus24/Table-4.3.xlsx 149670
+ok data_raw/agcensus24/Table-5.1.pdf 632814
+ok data_raw/agcensus24/Table-5.1.xlsx 62399
+ok data_raw/agcensus24/Table-5.2.pdf 410665
+ok data_raw/agcensus24/Table-5.2.xlsx 26401
+ok data_raw/agcensus24/Table-5.3.pdf 409267
+ok data_raw/agcensus24/Table-5.3.xlsx 27654
+ok data_raw/agcensus24/Table-5.4.pdf 561008
+ok data_raw/agcensus24/Table-5.4.xlsx 47167
+ok data_raw/agcensus24/Table-6.1.pdf 518647
+ok data_raw/agcensus24/Table-6.1.xlsx 51065
+ok data_raw/agcensus24/Table-6.10.pdf 743562
+ok data_raw/agcensus24/Table-6.10.xlsx 49486
+ok data_raw/agcensus24/Table-6.11.pdf 488098
+ok data_raw/agcensus24/Table-6.11.xlsx 40141
+ok data_raw/agcensus24/Table-6.12.pdf 575919
+ok data_raw/agcensus24/Table-6.12.xlsx 44066
+ok data_raw/agcensus24/Table-6.13.pdf 488132
+ok data_raw/agcensus24/Table-6.13.xlsx 36975
+ok data_raw/agcensus24/Table-6.14.pdf 576783
+ok data_raw/agcensus24/Table-6.14.xlsx 45691
+ok data_raw/agcensus24/Table-6.15.pdf 589921
+ok data_raw/agcensus24/Table-6.15.xlsx 48601
+ok data_raw/agcensus24/Table-6.16.pdf 597085
+ok data_raw/agcensus24/Table-6.16.xlsx 51682
+ok data_raw/agcensus24/Table-6.17.pdf 592793
+ok data_raw/agcensus24/Table-6.17.xlsx 60163
+ok data_raw/agcensus24/Table-6.18.pdf 668567
+ok data_raw/agcensus24/Table-6.18.xlsx 66574
+ok data_raw/agcensus24/Table-6.19.pdf 628568
+ok data_raw/agcensus24/Table-6.19.xlsx 46205
+ok data_raw/agcensus24/Table-6.2.pdf 681250
+ok data_raw/agcensus24/Table-6.2.xlsx 90887
+ok data_raw/agcensus24/Table-6.3.pdf 696381
+ok data_raw/agcensus24/Table-6.3.xlsx 68022
+ok data_raw/agcensus24/Table-6.4.pdf 1328330
+ok data_raw/agcensus24/Table-6.4.xlsx 85903
+ok data_raw/agcensus24/Table-6.5.pdf 829821
+ok data_raw/agcensus24/Table-6.5.xlsx 60898
+ok data_raw/agcensus24/Table-6.6.pdf 455101
+ok data_raw/agcensus24/Table-6.6.xlsx 35134
+ok data_raw/agcensus24/Table-6.7.pdf 696277
+ok data_raw/agcensus24/Table-6.7.xlsx 50953
+ok data_raw/agcensus24/Table-6.8.pdf 730106
+ok data_raw/agcensus24/Table-6.8.xlsx 55812
+ok data_raw/agcensus24/Table-6.9.pdf 624013
+ok data_raw/agcensus24/Table-6.9.xlsx 63429
+ok data_raw/agcensus24/Table-7.1.pdf 226434
+ok data_raw/agcensus24/Table-7.1.xlsx 19426
+ok data_raw/agcensus24/Table-7.10.pdf 1037851
+ok data_raw/agcensus24/Table-7.10.xlsx 103317
+ok data_raw/agcensus24/Table-7.11.pdf 438041
+ok data_raw/agcensus24/Table-7.11.xlsx 64659
+ok data_raw/agcensus24/Table-7.12.pdf 1198137
+ok data_raw/agcensus24/Table-7.12.xlsx 117664
+ok data_raw/agcensus24/Table-7.13.pdf 1003105
+ok data_raw/agcensus24/Table-7.13.xlsx 123539
+ok data_raw/agcensus24/Table-7.2.pdf 684473
+ok data_raw/agcensus24/Table-7.2.xlsx 107066
+ok data_raw/agcensus24/Table-7.3.pdf 671794
+ok data_raw/agcensus24/Table-7.3.xlsx 81376
+ok data_raw/agcensus24/Table-7.4.pdf 502641
+ok data_raw/agcensus24/Table-7.4.xlsx 64255
+ok data_raw/agcensus24/Table-7.5.pdf 682987
+ok data_raw/agcensus24/Table-7.5.xlsx 97856
+ok data_raw/agcensus24/Table-7.6.pdf 239418
+ok data_raw/agcensus24/Table-7.6.xlsx 84365
+ok data_raw/agcensus24/Table-7.7.pdf 220887
+ok data_raw/agcensus24/Table-7.7.xlsx 82792
+ok data_raw/agcensus24/Table-7.8.pdf 243556
+ok data_raw/agcensus24/Table-7.8.xlsx 85061
+ok data_raw/agcensus24/Table-7.9.pdf 466935
+ok data_raw/agcensus24/Table-7.9.xlsx 43707
+ok data_raw/agcensus24/Table-8.1.pdf 213587
+ok data_raw/agcensus24/Table-8.1.xlsx 13731
+ok data_raw/agcensus24/Table-8.10.pdf 236709
+ok data_raw/agcensus24/Table-8.10.xlsx 26879
+ok data_raw/agcensus24/Table-8.11.pdf 248934
+ok data_raw/agcensus24/Table-8.11.xlsx 22862
+ok data_raw/agcensus24/Table-8.12.pdf 230974
+ok data_raw/agcensus24/Table-8.12.xlsx 18491
+ok data_raw/agcensus24/Table-8.13.pdf 227542
+ok data_raw/agcensus24/Table-8.13.xlsx 15233
+ok data_raw/agcensus24/Table-8.14.pdf 242220
+ok data_raw/agcensus24/Table-8.14.xlsx 29557
+ok data_raw/agcensus24/Table-8.15.pdf 240035
+ok data_raw/agcensus24/Table-8.15.xlsx 18794
+ok data_raw/agcensus24/Table-8.16.pdf 328843
+ok data_raw/agcensus24/Table-8.16.xlsx 47636
+ok data_raw/agcensus24/Table-8.2.pdf 592187
+ok data_raw/agcensus24/Table-8.2.xlsx 40351
+ok data_raw/agcensus24/Table-8.3.pdf 257299
+ok data_raw/agcensus24/Table-8.3.xlsx 22284
+ok data_raw/agcensus24/Table-8.4.pdf 246880
+ok data_raw/agcensus24/Table-8.4.xlsx 14726
+ok data_raw/agcensus24/Table-8.5.pdf 235594
+ok data_raw/agcensus24/Table-8.5.xlsx 13549
+ok data_raw/agcensus24/Table-8.6.pdf 229162
+ok data_raw/agcensus24/Table-8.6.xlsx 13508
+ok data_raw/agcensus24/Table-8.7.pdf 226665
+ok data_raw/agcensus24/Table-8.7.xlsx 14186
+ok data_raw/agcensus24/Table-8.8.pdf 229048
+ok data_raw/agcensus24/Table-8.8.xlsx 13488
+ok data_raw/agcensus24/Table-8.9.pdf 239753
+ok data_raw/agcensus24/Table-8.9.xlsx 13675
+ok data_raw/agcensus24/Table_1_District-1.pdf 1267601
+ok data_raw/agcensus24/Table_1_District.xls 261632
+ok data_raw/agcensus24/Table_1_National.pdf 146247
+ok data_raw/agcensus24/Table_1_National.xls 39936
+ok data_raw/agcensus24/Table_2_District-1.pdf 244697
+ok data_raw/agcensus24/Table_2_District.xls 50176
+ok data_raw/agcensus24/Table_2_National.pdf 114056
+ok data_raw/agcensus24/Table_2_National.xls 33280
+ok data_raw/agcensus24/Table_3_District-1.pdf 2182902
+ok data_raw/agcensus24/Table_3_District.xls 438784
+ok data_raw/agcensus24/Table_3_National.pdf 198814
+ok data_raw/agcensus24/Table_3_National.xls 49152
+ok data_raw/agcensus24/Table_4_District-1.pdf 2591447
+ok data_raw/agcensus24/Table_4_District.xls 580608
+ok data_raw/agcensus24/Table_4_National.pdf 243269
+ok data_raw/agcensus24/Table_4_National.xls 55808
+ok data_raw/agcensus24/Table_5_District-1.pdf 2416840
+ok data_raw/agcensus24/Table_5_District.xls 419840
+ok data_raw/agcensus24/Table_5_National.xls 47616
+ok data_raw/agcensus24/Table_6_District-1.pdf 386916
+ok data_raw/agcensus24/Table_6_District.xls 74240
+ok data_raw/agcensus24/Table_6_National.pdf 119637
+ok data_raw/agcensus24/Table_9_District-1.pdf 611525
+ok data_raw/agcensus24/Table_9_District.xls 179200
+ok data_raw/agcensus24/Table_9_National.pdf 123896
+ok data_raw/agcensus24/Table_9_National.xls 37376
+ok data_raw/agcensus24/Tables-Pakistan-In-Hectares.pdf 765690
+ok data_raw/agcensus24/Tabulation-Sindh-Province.pdf 1741604
+ok data_raw/agcensus24/Tabulation-TABLES-of-Punjab-Province.pdf 3145261
+ok data_raw/agcensus24/Tabulation-of-KPK-Province.pdf 2351021
+ok data_raw/agcensus24/WRITE-UP-AGRI.-CENSUS-2010-1.pdf 797686
+ok data_raw/agcensus24/Write-up-of-Agri.-Mach.-Census-2004-New.pdf 267469
+ok data_raw/agcensus24/Write-up-on-Mouza-Census-2008-report.pdf 879420
+ok data_raw/agcensus24/agricultural_census2010.pdf 849053
+ok data_raw/agcensus24/balochistan.pdf 7525318
+ok data_raw/agcensus24/kp.pdf 7354500
+ok data_raw/agcensus24/mouza_census_2020_country_report.pdf 5879586
+ok data_raw/agcensus24/mouza_census_2020_kpreport.pdf 14752045
+ok data_raw/agcensus24/mouza_census_2020_punjab_report.pdf 9033713
+ok data_raw/agcensus24/mouza_census_2020_sindh_report.pdf 19225285
+ok data_raw/agcensus24/mouza_census_key_findings_report.pdf 4501863
+ok data_raw/agcensus24/p3_pak_tbl_01.pdf 81757
+ok data_raw/agcensus24/p3_pak_tbl_01.xls 31744
+ok data_raw/agcensus24/p3_pak_tbl_02.pdf 152439
+ok data_raw/agcensus24/p3_pak_tbl_02.xls 42496
+ok data_raw/agcensus24/p3_pak_tbl_3.pdf 151365
+ok data_raw/agcensus24/p3_pak_tbl_3.xlsx 14212
+ok data_raw/agcensus24/p3_prv_tbl_01.pdf 178374
+ok data_raw/agcensus24/p3_prv_tbl_01.xlsx 24859
+ok data_raw/agcensus24/p3_prv_tbl_02.pdf 1750871
+ok data_raw/agcensus24/p3_prv_tbl_02.xlsx 131965
+ok data_raw/agcensus24/p3_prv_tbl_3.pdf 366257
+ok data_raw/agcensus24/p3_prv_tbl_3.xlsx 45367
+ok data_raw/agcensus24/pakistan.pdf 7910250
+ok data_raw/agcensus24/sindh-2.pdf 6287098
+ok data_raw/agcensus24/table01a.pdf 174689
+ok data_raw/agcensus24/table01h.pdf 489962
+ok data_raw/agcensus24/table02a.pdf 156453
+ok data_raw/agcensus24/table02h.pdf 398749
+ok data_raw/agcensus24/table03a.pdf 151140
+ok data_raw/agcensus24/table03h.pdf 287572
+ok data_raw/agcensus24/TABLE1.1.xlsx 134680
+ok data_raw/agcensus24/TABLE1.2.xlsx 64695
+ok data_raw/agcensus24/TABLE1.3.xlsx 180895
+ok data_raw/agcensus24/TABLE1.4.xlsx 140230
+ok data_raw/agcensus24/TABLE1.5.xlsx 163117
+ok data_raw/agcensus24/TABLE1.6.xlsx 151166
+ok data_raw/agcensus24/TABLE1.7.xlsx 148591
+ok data_raw/agcensus24/TABLE1.8.xlsx 179502
+ok data_raw/agcensus24/TABLE1.9.xlsx 157065
+ok data_raw/agcensus24/TABLE2.1.xlsx 77464
+ok data_raw/agcensus24/TABLE2.2.xlsx 69528
+ok data_raw/agcensus24/TABLE2.3.xlsx 85002
+ok data_raw/agcensus24/TABLE3.1.xlsx 90028
+ok data_raw/agcensus24/TABLE3.2.xlsx 41083
+ok data_raw/agcensus24/TABLE3.3.xlsx 82944
+ok data_raw/agcensus24/TABLE3.4.xlsx 114909
+ok data_raw/agcensus24/TABLE4.1.xlsx 148042
+ok data_raw/agcensus24/TABLE4.2.xlsx 167042
+ok data_raw/agcensus24/TABLE4.3.xlsx 166311
+ok data_raw/agcensus24/TABLE5.1.xlsx 70126
+ok data_raw/agcensus24/TABLE5.2.xlsx 27869
+ok data_raw/agcensus24/TABLE5.3.xlsx 29970
+ok data_raw/agcensus24/TABLE5.4.xlsx 51421
+ok data_raw/agcensus24/TABLE6.1.xlsx 59310
+ok data_raw/agcensus24/TABLE6.10.xlsx 103014
+ok data_raw/agcensus24/TABLE6.11.xlsx 47961
+ok data_raw/agcensus24/TABLE6.12.xlsx 64809
+ok data_raw/agcensus24/TABLE6.13.xlsx 51620
+ok data_raw/agcensus24/TABLE6.14.xlsx 61218
+ok data_raw/agcensus24/TABLE6.15.xlsx 75047
+ok data_raw/agcensus24/TABLE6.16.xlsx 78243
+ok data_raw/agcensus24/TABLE6.17.xlsx 70544
+ok data_raw/agcensus24/TABLE6.18.xlsx 95509
+ok data_raw/agcensus24/TABLE6.19.xlsx 61131
+ok data_raw/agcensus24/TABLE6.2.xlsx 108574
+ok data_raw/agcensus24/TABLE6.3.xlsx 92335
+ok data_raw/agcensus24/TABLE6.4.xlsx 129081
+ok data_raw/agcensus24/TABLE6.5.xlsx 71986
+ok data_raw/agcensus24/TABLE6.6.xlsx 40175
+ok data_raw/agcensus24/TABLE6.7.xlsx 61018
+ok data_raw/agcensus24/TABLE6.9.xlsx 73739
+ok data_raw/agcensus24/TABLE7.1.xlsx 21102
+ok data_raw/agcensus24/TABLE7.10.xlsx 150198
+ok data_raw/agcensus24/TABLE7.11.xlsx 84388
+ok data_raw/agcensus24/TABLE7.12.xlsx 131519
+ok data_raw/agcensus24/TABLE7.13.xlsx 153291
+ok data_raw/agcensus24/TABLE7.2.xlsx 130326
+ok data_raw/agcensus24/TABLE7.3.xlsx 125667
+ok data_raw/agcensus24/TABLE7.4.xlsx 65419
+ok data_raw/agcensus24/TABLE7.5.xlsx 100450
+ok data_raw/agcensus24/TABLE7.6.xlsx 85913
+ok data_raw/agcensus24/TABLE7.7.xlsx 85122
+ok data_raw/agcensus24/TABLE7.8.xlsx 87455
+ok data_raw/agcensus24/TABLE7.9.xlsx 58362
+ok data_raw/agcensus24/TABLE8.1.xlsx 14595
+ok data_raw/agcensus24/TABLE8.10.xlsx 27433
+ok data_raw/agcensus24/TABLE8.11.xlsx 26695
+ok data_raw/agcensus24/TABLE8.12.xlsx 19789
+ok data_raw/agcensus24/TABLE8.13.xlsx 17504
+ok data_raw/agcensus24/TABLE8.14.xlsx 30991
+ok data_raw/agcensus24/TABLE8.15.xlsx 20574
+ok data_raw/agcensus24/TABLE8.16.xlsx 55940
+ok data_raw/agcensus24/TABLE8.2.xlsx 53476
+ok data_raw/agcensus24/TABLE8.3.xlsx 25853
+ok data_raw/agcensus24/TABLE8.4.xlsx 21307
+ok data_raw/agcensus24/TABLE8.5.xlsx 16786
+ok data_raw/agcensus24/TABLE8.6.xlsx 14923
+ok data_raw/agcensus24/TABLE8.7.xlsx 15888
+ok data_raw/agcensus24/TABLE8.8.xlsx 15256
+ok data_raw/agcensus24/TABLE8.9.xlsx 14054
+ok data_raw/agcensus24/Table1.1.pdf 394091
+ok data_raw/agcensus24/Table1.2.pdf 573959
+ok data_raw/agcensus24/Table1.3.pdf 1115886
+ok data_raw/agcensus24/Table1.4.pdf 387077
+ok data_raw/agcensus24/Table1.5.pdf 533959
+ok data_raw/agcensus24/Table1.6.pdf 457108
+ok data_raw/agcensus24/Table1.7.pdf 339428
+ok data_raw/agcensus24/Table1.8.pdf 617219
+ok data_raw/agcensus24/Table1.9.pdf 492622
+ok data_raw/agcensus24/Table2.1.pdf 649830
+ok data_raw/agcensus24/Table2.2.pdf 608049
+ok data_raw/agcensus24/Table2.3.pdf 763151
+ok data_raw/agcensus24/Table3.1.pdf 543682
+ok data_raw/agcensus24/Table3.2.pdf 442289
+ok data_raw/agcensus24/Table3.3.pdf 684095
+ok data_raw/agcensus24/Table3.4.pdf 855599
+ok data_raw/agcensus24/Table4.1.pdf 494230
+ok data_raw/agcensus24/Table4.2.pdf 656797
+ok data_raw/agcensus24/Table4.3.pdf 579694
+ok data_raw/agcensus24/Table5.1.pdf 680066
+ok data_raw/agcensus24/Table5.2.pdf 434506
+ok data_raw/agcensus24/Table5.3.pdf 432933
+ok data_raw/agcensus24/Table5.4.pdf 595357
+ok data_raw/agcensus24/Table6.1.pdf 555260
+ok data_raw/agcensus24/Table6.10.pdf 837396
+ok data_raw/agcensus24/Table6.11.pdf 521722
+ok data_raw/agcensus24/Table6.12.pdf 632017
+ok data_raw/agcensus24/Table6.13.pdf 522780
+ok data_raw/agcensus24/Table6.14.pdf 625699
+ok data_raw/agcensus24/Table6.15.pdf 642516
+ok data_raw/agcensus24/Table6.16.pdf 650728
+ok data_raw/agcensus24/Table6.17.pdf 638801
+ok data_raw/agcensus24/Table6.18.pdf 730565
+ok data_raw/agcensus24/Table6.19.pdf 681296
+ok data_raw/agcensus24/Table6.2.pdf 735438
+ok data_raw/agcensus24/Table6.3.pdf 763392
+ok data_raw/agcensus24/Table6.4.pdf 1475565
+ok data_raw/agcensus24/Table6.5.pdf 898941
+ok data_raw/agcensus24/Table6.6.pdf 485806
+ok data_raw/agcensus24/Table6.7.pdf 756441
+ok data_raw/agcensus24/Table6.9.pdf 671894
+ok data_raw/agcensus24/Table7.1.pdf 231032
+ok data_raw/agcensus24/Table7.10.pdf 1343927
+ok data_raw/agcensus24/Table7.11.pdf 470316
+ok data_raw/agcensus24/Table7.12.pdf 1314777
+ok data_raw/agcensus24/Table7.13.pdf 1101244
+ok data_raw/agcensus24/Table7.2.pdf 761735
+ok data_raw/agcensus24/Table7.3.pdf 747011
+ok data_raw/agcensus24/Table7.4.pdf 728436
+ok data_raw/agcensus24/Table7.5.pdf 694371
+ok data_raw/agcensus24/Table7.6.pdf 244436
+ok data_raw/agcensus24/Table7.7.pdf 224775
+ok data_raw/agcensus24/Table7.8.pdf 244228
+ok data_raw/agcensus24/Table7.9.pdf 498643
+ok data_raw/agcensus24/Table8.1.pdf 211558
+ok data_raw/agcensus24/Table8.11.pdf 284488
+ok data_raw/agcensus24/Table8.12.pdf 230061
+ok data_raw/agcensus24/Table8.13.pdf 227079
+ok data_raw/agcensus24/Table8.14.pdf 243762
+ok data_raw/agcensus24/Table8.15.pdf 240796
+ok data_raw/agcensus24/Table8.16.pdf 341910
+ok data_raw/agcensus24/Table8.2.pdf 638162
+ok data_raw/agcensus24/Table8.3.pdf 260454
+ok data_raw/agcensus24/Table8.4.pdf 251108
+ok data_raw/agcensus24/Table8.5.pdf 237386
+ok data_raw/agcensus24/Table8.6.pdf 228995
+ok data_raw/agcensus24/Table8.7.pdf 226317
+ok data_raw/agcensus24/Table8.8.pdf 229067
+ok data_raw/agcensus24/Table8.9.pdf 240457
+ok data_raw/agcensus24/Table_1.1.pdf 325874
+ok data_raw/agcensus24/Table_1.2.pdf 346828
+ok data_raw/agcensus24/Table_1.3.pdf 657646
+ok data_raw/agcensus24/Table_1.4.pdf 324462
+ok data_raw/agcensus24/Table_1.5.pdf 448736
+ok data_raw/agcensus24/Table_1.6.pdf 365069
+ok data_raw/agcensus24/Table_1.7.pdf 286630
+ok data_raw/agcensus24/Table_1.8.pdf 495094
+ok data_raw/agcensus24/Table_1.9.pdf 406343
+ok data_raw/agcensus24/Table_2.1.pdf 405014
+ok data_raw/agcensus24/Table_2.2.pdf 373761
+ok data_raw/agcensus24/Table_2.3.pdf 492941
+ok data_raw/agcensus24/Table_3.1.pdf 396657
+ok data_raw/agcensus24/Table_3.2.pdf 239659
+ok data_raw/agcensus24/Table_3.3.pdf 432774
+ok data_raw/agcensus24/Table_3.4.pdf 567221
+ok data_raw/agcensus24/Table_4.1.pdf 401815
+ok data_raw/agcensus24/Table_4.2.pdf 531671
+ok data_raw/agcensus24/Table_4.3.pdf 481237
+ok data_raw/agcensus24/Table_5.1.pdf 434055
+ok data_raw/agcensus24/Table_5.2.pdf 234831
+ok data_raw/agcensus24/Table_5.3.pdf 230380
+ok data_raw/agcensus24/Table_5.4.pdf 366728
+ok data_raw/agcensus24/Table_6.1.pdf 329005
+ok data_raw/agcensus24/Table_6.10.pdf 549043
+ok data_raw/agcensus24/Table_6.11.pdf 305374
+ok data_raw/agcensus24/Table_6.12.pdf 397876
+ok data_raw/agcensus24/Table_6.13.pdf 300250
+ok data_raw/agcensus24/Table_6.14.pdf 382360
+ok data_raw/agcensus24/Table_6.15.pdf 398728
+ok data_raw/agcensus24/Table_6.16.pdf 401619
+ok data_raw/agcensus24/Table_6.17.pdf 396777
+ok data_raw/agcensus24/Table_6.18.pdf 469836
+ok data_raw/agcensus24/Table_6.19.pdf 420867
+ok data_raw/agcensus24/Table_6.2.pdf 473626
+ok data_raw/agcensus24/Table_6.3.pdf 497949
+ok data_raw/agcensus24/Table_6.4.pdf 1006119
+ok data_raw/agcensus24/Table_6.5.pdf 739284
+ok data_raw/agcensus24/Table_6.6.pdf 284218
+ok data_raw/agcensus24/Table_6.7.pdf 495147
+ok data_raw/agcensus24/Table_6.9.pdf 425361
+ok data_raw/agcensus24/Table_7.1.pdf 67343
+ok data_raw/agcensus24/Table_7.10.pdf 926501
+ok data_raw/agcensus24/Table_7.11.pdf 414580
+ok data_raw/agcensus24/Table_7.12.pdf 1056709
+ok data_raw/agcensus24/Table_7.13.pdf 888332
+ok data_raw/agcensus24/Table_7.2.pdf 630025
+ok data_raw/agcensus24/Table_7.3.pdf 620162
+ok data_raw/agcensus24/Table_7.4.pdf 450914
+ok data_raw/agcensus24/Table_7.5.pdf 610912
+ok data_raw/agcensus24/Table_7.6.pdf 232896
+ok data_raw/agcensus24/Table_7.7.pdf 217284
+ok data_raw/agcensus24/Table_7.8.pdf 237069
+ok data_raw/agcensus24/Table_7.9.pdf 432524
+ok data_raw/agcensus24/Table_8.1.pdf 210903
+ok data_raw/agcensus24/Table_8.11.pdf 241410
+ok data_raw/agcensus24/Table_8.12.pdf 226308
+ok data_raw/agcensus24/Table_8.13.pdf 223002
+ok data_raw/agcensus24/Table_8.14.pdf 235538
+ok data_raw/agcensus24/Table_8.15.pdf 233193
+ok data_raw/agcensus24/Table_8.16.pdf 307904
+ok data_raw/agcensus24/Table_8.2.pdf 542493
+ok data_raw/agcensus24/Table_8.3.pdf 248312
+ok data_raw/agcensus24/Table_8.4.pdf 240600
+ok data_raw/agcensus24/Table_8.5.pdf 230518
+ok data_raw/agcensus24/Table_8.6.pdf 224555
+ok data_raw/agcensus24/Table_8.7.pdf 222794
+ok data_raw/agcensus24/Table_8.8.pdf 224528
+ok data_raw/agcensus24/Table_8.9.pdf 233657
+ok data_raw/agcensus24/sind_tab_1.1.xlsx 103904
+ok data_raw/agcensus24/sind_tab_1.2.xlsx 51883
+ok data_raw/agcensus24/sind_tab_1.3.xlsx 125968
+ok data_raw/agcensus24/sind_tab_1.4.xlsx 120565
+ok data_raw/agcensus24/sind_tab_1.5.xlsx 127294
+ok data_raw/agcensus24/sind_tab_1.6.xlsx 121677
+ok data_raw/agcensus24/sind_tab_1.7.xlsx 111935
+ok data_raw/agcensus24/sind_tab_1.8.xlsx 140258
+ok data_raw/agcensus24/sind_tab_1.9.xlsx 127231
+ok data_raw/agcensus24/sind_tab_2.1.xlsx 55856
+ok data_raw/agcensus24/sind_tab_2.2.xlsx 50719
+ok data_raw/agcensus24/sind_tab_2.3.xlsx 57612
+ok data_raw/agcensus24/sind_tab_3.1.xlsx 63418
+ok data_raw/agcensus24/sind_tab_3.2.xlsx 33321
+ok data_raw/agcensus24/sind_tab_3.3.xlsx 59982
+ok data_raw/agcensus24/sind_tab_3.4.xlsx 78583
+ok data_raw/agcensus24/sind_tab_4.1.xlsx 112211
+ok data_raw/agcensus24/sind_tab_4.2.xlsx 132831
+ok data_raw/agcensus24/sind_tab_4.3.xlsx 131361
+ok data_raw/agcensus24/sind_tab_5.1.xlsx 52113
+ok data_raw/agcensus24/sind_tab_5.2.xlsx 24033
+ok data_raw/agcensus24/sind_tab_5.3.xlsx 24976
+ok data_raw/agcensus24/sind_tab_6.1.xlsx 44386
+ok data_raw/agcensus24/sind_tab_6.10.xlsx 67448
+ok data_raw/agcensus24/sind_tab_6.11.xlsx 37526
+ok data_raw/agcensus24/sind_tab_6.12.xlsx 42293
+ok data_raw/agcensus24/sind_tab_6.13.xlsx 37585
+ok data_raw/agcensus24/sind_tab_6.14.xlsx 37226
+ok data_raw/agcensus24/sind_tab_6.15.xlsx 49259
+ok data_raw/agcensus24/sind_tab_6.16.xlsx 50764
+ok data_raw/agcensus24/sind_tab_6.17.xlsx 50288
+ok data_raw/agcensus24/sind_tab_6.18.xlsx 63789
+ok data_raw/agcensus24/sind_tab_6.19.xlsx 40611
+ok data_raw/agcensus24/sind_tab_6.2.xlsx 72567
+ok data_raw/agcensus24/sind_tab_6.3.xlsx 58253
+ok data_raw/agcensus24/sind_tab_6.4.xlsx 74194
+ok data_raw/agcensus24/sind_tab_6.5.xlsx 54888
+ok data_raw/agcensus24/sind_tab_6.6.xlsx 32301
+ok data_raw/agcensus24/sind_tab_6.7.xlsx 46154
+ok data_raw/agcensus24/sind_tab_6.8.xlsx 49818
+ok data_raw/agcensus24/sind_tab_6.9.xlsx 54775
+ok data_raw/agcensus24/sind_tab_7.1.xlsx 16974
+ok data_raw/agcensus24/sind_tab_7.10.xlsx 87319
+ok data_raw/agcensus24/sind_tab_7.11.xlsx 62233
+ok data_raw/agcensus24/sind_tab_7.12.xlsx 90456
+ok data_raw/agcensus24/sind_tab_7.13.xlsx 104717
+ok data_raw/agcensus24/sind_tab_7.2.xlsx 96130
+ok data_raw/agcensus24/sind_tab_7.3.xlsx 93635
+ok data_raw/agcensus24/sind_tab_7.4.xlsx 48231
+ok data_raw/agcensus24/sind_tab_7.5.xlsx 78977
+ok data_raw/agcensus24/sind_tab_7.6.xlsx 80114
+ok data_raw/agcensus24/sind_tab_7.7.xlsx 82277
+ok data_raw/agcensus24/sind_tab_7.8.xlsx 81653
+ok data_raw/agcensus24/sind_tab_7.9.xlsx 43601
+ok data_raw/agcensus24/sind_tab_8.1.xlsx 13442
+ok data_raw/agcensus24/sind_tab_8.10.xlsx 25774
+ok data_raw/agcensus24/sind_tab_8.11.xlsx 21364
+ok data_raw/agcensus24/sind_tab_8.12.xlsx 17399
+ok data_raw/agcensus24/sind_tab_8.13.xlsx 14954
+ok data_raw/agcensus24/sind_tab_8.14.xlsx 27442
+ok data_raw/agcensus24/sind_tab_8.15.xlsx 16216
+ok data_raw/agcensus24/sind_tab_8.16.xlsx 45464
+ok data_raw/agcensus24/sind_tab_8.2.xlsx 37728
+ok data_raw/agcensus24/sind_tab_8.3.xlsx 20190
+ok data_raw/agcensus24/sind_tab_8.4.xlsx 16067
+ok data_raw/agcensus24/sind_tab_8.5.xlsx 14079
+ok data_raw/agcensus24/sind_tab_8.6.xlsx 13398
+ok data_raw/agcensus24/sind_tab_8.7.xlsx 14627
+ok data_raw/agcensus24/sind_tab_8.8.xlsx 13372
+ok data_raw/agcensus24/sind_tab_8.9.xlsx 13411
+ok data_raw/agcensus24/sind_tab5.4.xlsx 42119
+crawl https://www.sbp.org.pk/economic-data/agriculture-credit-data-district-wise: 0 files
+crawl https://data.humdata.org/dataset/cod-ab-pak: 0 files
+crawl fail https://www.pbs.gov.pk/trade-detail/ HTTP Error 404: Not Found
+crawl https://www.pbs.gov.pk/external-trade-statistics/: 528 files
+ok data_raw/pbs_trade/www.pbs.gov.pk 212144
+fail https://www.pbs.gov.pk/sites/default/files//RFT-November-2016.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files//RFT-October-2016.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2023/Services_Summary_May_2023_Revised.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/August/Export_August_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/August/Import_August_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/August/Release_Statement_August_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/August/Services_Data_Detail_Statement_JuLy_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/August/Services_Summary_July_2024_Updated.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/August/Summary_August_2024_Updated.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/May/Services_Summary_April_2024_Revised.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/November/Services_Summary_October_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/November/Summary_November_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/October/Export_October_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/October/Import_October_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/October/Release_Statement_October_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/October/Services_Data_Detail_Statement_September_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/October/Services_Summary_September_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/October/Summary_October_2024_0.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/September/Export_September_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/September/Import_September_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/September/Release_Statement_September_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/September/Services_Data_DetailAugust_2024.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/September/Services_Summary_August_2024_Revised.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/external_trade/monthly_external_trade/2024/September/Summary_September_2024_Revised.pdf HTTP Error 404: Not Found
+ok data_raw/pbs_trade/14.01-16.pdf 113149
+ok data_raw/pbs_trade/14.02-16.pdf 128141
+ok data_raw/pbs_trade/14.03-16.pdf 117707
+ok data_raw/pbs_trade/14.04-16.pdf 108694
+ok data_raw/pbs_trade/14.05-15.pdf 81528
+ok data_raw/pbs_trade/14.06-16.pdf 129212
+ok data_raw/pbs_trade/14.07-16.pdf 136677
+ok data_raw/pbs_trade/14.08-16.pdf 22655
+ok data_raw/pbs_trade/14.09-1-2.pdf 70350
+ok data_raw/pbs_trade/14.10-1-2.pdf 123120
+ok data_raw/pbs_trade/14.11-1-1.pdf 125093
+ok data_raw/pbs_trade/14.12-1-2.pdf 124937
+ok data_raw/pbs_trade/14.13-12.pdf 125233
+ok data_raw/pbs_trade/1_exp_-1990-91_to_1993-94.pdf 5977858
+ok data_raw/pbs_trade/1_imp_1990-91_to_1993-94-1.pdf 10816552
+ok data_raw/pbs_trade/2_imp_1994-95_to_1997-98.pdf 12408819
+ok data_raw/pbs_trade/3_exp_1998-99_to_2001-2002.pdf 8071083
+ok data_raw/pbs_trade/3_imp_1998-99_to_2001-2002.pdf 13311492
+ok data_raw/pbs_trade/4_exp_-2002-03_to_2007-08.pdf 22919932
+ok data_raw/pbs_trade/4_imp_2002-03_to_2007-08.pdf 34643876
+ok data_raw/pbs_trade/5_exp_2008-09_to_2012-13.pdf 22347435
+ok data_raw/pbs_trade/5_imp_2008-09_to_2012-13.pdf 27345368
+ok data_raw/pbs_trade/6_exp_2013_to_2014-1.pdf 13250417
+ok data_raw/pbs_trade/Annexures-.pdf 4341344
+ok data_raw/pbs_trade/Annual-Analytical-Report-on-Trade-Statistics-of-Pakistan-FY2023-24.pdf 31059129
+ok data_raw/pbs_trade/Annual_Analytical_Report_On_External_Trade_Statistics_Of_Pakistan_2021-22.pdf 1286904
+ok data_raw/pbs_trade/Annual_Analytical_Report_on_External_Trade_Statistics_of_Pakistan_FY2023-1-1.pdf 5128142
+ok data_raw/pbs_trade/Classifiacation-of-Imports-by-Broad-Economic-Category-Rev.5.pdf 4892470
+ok data_raw/pbs_trade/D-10_Export-06-2022.pdf 3110433
+ok data_raw/pbs_trade/D-10_Export-06-2023.pdf 3906341
+ok data_raw/pbs_trade/D-10_Export-0625.xlsx 3439641
+ok data_raw/pbs_trade/D-10_Export0624.pdf 3256064
+ok data_raw/pbs_trade/D-10_Import-06-2022.pdf 4934020
+ok data_raw/pbs_trade/D-10_Import-06-2023.pdf 7641992
+ok data_raw/pbs_trade/D-10_Import-0625-1.xlsx 4733126
+ok data_raw/pbs_trade/D-10_Import0624.pdf 4413358
+ok data_raw/pbs_trade/Detail_Services_April_2023.pdf 536557
+ok data_raw/pbs_trade/Detail_Services_July_2023.pdf 651073
+ok data_raw/pbs_trade/Detail_Services_June_2023.pdf 536228
+ok data_raw/pbs_trade/Detail_Services_March_2023.pdf 794114
+ok data_raw/pbs_trade/Detail_Services_May_2023.pdf 536149
+ok data_raw/pbs_trade/EXPORT_July_2024.pdf 190644
+ok data_raw/pbs_trade/Export-April-2025.xlsx 54006
+ok data_raw/pbs_trade/Export-June-2025.xlsx 53540
+ok data_raw/pbs_trade/Export-October-2025.xlsx 52126
+ok data_raw/pbs_trade/Export-by-commodities-and-countries-2014-15-2013-14.P6X-1.pdf 2965825
+ok data_raw/pbs_trade/Export_April-2026.xlsx 51744
+ok data_raw/pbs_trade/Export_April_2023.pdf 409698
+ok data_raw/pbs_trade/Export_April_2024.pdf 278989
+ok data_raw/pbs_trade/Export_August-2026-1.xlsx 52021
+ok data_raw/pbs_trade/Export_August_2023.pdf 409524
+ok data_raw/pbs_trade/Export_August_2025.xlsx 52804
+ok data_raw/pbs_trade/Export_Dec_2023.pdf 279292
+ok data_raw/pbs_trade/Export_December-2025.xlsx 51894
+ok data_raw/pbs_trade/Export_December_2024.pdf 281610
+ok data_raw/pbs_trade/Export_Feb_2023.pdf 275025
+ok data_raw/pbs_trade/Export_February-2026.xlsx 50194
+ok data_raw/pbs_trade/Export_February_2024.pdf 279244
+ok data_raw/pbs_trade/Export_February_2025.pdf 282718
+ok data_raw/pbs_trade/Export_Jan_2024.pdf 279343
+ok data_raw/pbs_trade/Export_Jan_2025.pdf 282312
+ok data_raw/pbs_trade/Export_January-2026.xlsx 93069
+ok data_raw/pbs_trade/Export_January_2023.pdf 275972
+ok data_raw/pbs_trade/Export_July-2026.xlsx 38738
+ok data_raw/pbs_trade/Export_July_2023.pdf 188536
+ok data_raw/pbs_trade/Export_July_2025.xlsx 30690
+ok data_raw/pbs_trade/Export_June-2026.xlsx 51933
+ok data_raw/pbs_trade/Export_June_2023.pdf 275849
+ok data_raw/pbs_trade/Export_June_2024.pdf 278809
+ok data_raw/pbs_trade/Export_March-2026.xlsx 51667
+ok data_raw/pbs_trade/Export_March_2023.pdf 276100
+ok data_raw/pbs_trade/Export_March_2024.pdf 279089
+ok data_raw/pbs_trade/Export_March_2025-1.pdf 282559
+ok data_raw/pbs_trade/Export_May-2026.xlsx 51746
+ok data_raw/pbs_trade/Export_May_2023.pdf 275601
+ok data_raw/pbs_trade/Export_May_2024.pdf 278747
+ok data_raw/pbs_trade/Export_November-2025.xlsx 52242
+ok data_raw/pbs_trade/Export_November-2026.xlsx 51254
+ok data_raw/pbs_trade/Export_November_2023.pdf 279199
+ok data_raw/pbs_trade/Export_October-2026.xlsx 51866
+ok data_raw/pbs_trade/Export_October_2023.pdf 279373
+ok data_raw/pbs_trade/Export_Sep_2023.pdf 275693
+ok data_raw/pbs_trade/Export_September-2026-1.xlsx 52165
+ok data_raw/pbs_trade/Export_September_2025.xlsx 52271
+ok data_raw/pbs_trade/Final_POL_Data_2014-15_to_2016-17.pdf 319645
+ok data_raw/pbs_trade/Import-April-2025.xlsx 45928
+ok data_raw/pbs_trade/Import-June-2025.xlsx 45296
+ok data_raw/pbs_trade/Import-October-2025.xlsx 45808
+ok data_raw/pbs_trade/Import-by-commodities-and-countries-204-15-2013-14.P6M.pdf 3746324
+ok data_raw/pbs_trade/Import_April-2026.xlsx 44467
+ok data_raw/pbs_trade/Import_April_2023.pdf 390358
+ok data_raw/pbs_trade/Import_April_2024.pdf 255506
+ok data_raw/pbs_trade/Import_August-2026-1.xlsx 44273
+ok data_raw/pbs_trade/Import_August_2023.pdf 390236
+ok data_raw/pbs_trade/Import_August_2025.xlsx 48140
+ok data_raw/pbs_trade/Import_Dec_2023.pdf 255528
+ok data_raw/pbs_trade/Import_December-2025.xlsx 44166
+ok data_raw/pbs_trade/Import_December_2024.pdf 259944
+ok data_raw/pbs_trade/Import_Feb_2023.pdf 255383
+ok data_raw/pbs_trade/Import_February-2026.xlsx 44280
+ok data_raw/pbs_trade/Import_February_2024.pdf 255622
+ok data_raw/pbs_trade/Import_February_2025.pdf 261467
+ok data_raw/pbs_trade/Import_Jan_2024.pdf 255425
+ok data_raw/pbs_trade/Import_January-2026.xlsx 76147
+ok data_raw/pbs_trade/Import_January_2023.pdf 255641
+ok data_raw/pbs_trade/Import_January_2025.pdf 261402
+ok data_raw/pbs_trade/Import_July-2026.xlsx 30671
+ok data_raw/pbs_trade/Import_July_2023.pdf 175945
+ok data_raw/pbs_trade/Import_July_2024.pdf 177345
+ok data_raw/pbs_trade/Import_July_2025.xlsx 32412
+ok data_raw/pbs_trade/Import_June-2026.xlsx 44871
+ok data_raw/pbs_trade/Import_June_2023.pdf 255281
+ok data_raw/pbs_trade/Import_June_2024.pdf 255694
+ok data_raw/pbs_trade/Import_March-2026.xlsx 44648
+ok data_raw/pbs_trade/Import_March_2023.pdf 255722
+ok data_raw/pbs_trade/Import_March_2024.pdf 255780
+ok data_raw/pbs_trade/Import_March_2025-1.pdf 261030
+ok data_raw/pbs_trade/Import_May-2026.xlsx 44564
+ok data_raw/pbs_trade/Import_May_2023.pdf 255324
+ok data_raw/pbs_trade/Import_May_2024.pdf 255821
+ok data_raw/pbs_trade/Import_November-2026.xlsx 44731
+ok data_raw/pbs_trade/Import_November2025.xlsx 43854
+ok data_raw/pbs_trade/Import_November_2023.pdf 255526
+ok data_raw/pbs_trade/Import_October-2026.xlsx 44490
+ok data_raw/pbs_trade/Import_October_2023.pdf 255592
+ok data_raw/pbs_trade/Import_Sep_2023.pdf 255370
+ok data_raw/pbs_trade/Import_September-2026-1.xlsx 44903
+ok data_raw/pbs_trade/Import_September_2025.xlsx 46339
+ok data_raw/pbs_trade/Methodology_of_Trade_Indices_Base_Year_2017-18-1.pdf 2187733
+ok data_raw/pbs_trade/Methodology_of_Trade_Indices_Base_Year_2017-18.pdf 2187733
+ok data_raw/pbs_trade/November-2014-.pdf 274651
+ok data_raw/pbs_trade/October-2014-.pdf 271555
+ok data_raw/pbs_trade/Q1RFT-JUL-SEP-2023-1.pdf 714197
+ok data_raw/pbs_trade/Q2RFT-OCT-DEC-2023-1.pdf 951975
+ok data_raw/pbs_trade/Q3RFT-JAN-MAR-2023Final.pdf 670163
+ok data_raw/pbs_trade/Q3RFT-JAN-MAR-2024-1.pdf 735701
+ok data_raw/pbs_trade/Q3RFT-JAN-MAR-2025.pdf 817944
+ok data_raw/pbs_trade/Q4RFT-APR-JUN-2023-UPDATED-Final.pdf 651924
+ok data_raw/pbs_trade/Q4RFT_APR-JUN_2024-1-1.pdf 848066
+ok data_raw/pbs_trade/QRFT-Oct-Dec-2022.pdf 500296
+ok data_raw/pbs_trade/QTR_RFT_Jan-Mar_2022.pdf 466255
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_April_June_2019.pdf 904907
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_April_June_2020.pdf 1026724
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_January_March_2019.pdf 904550
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_January_March_2020.pdf 985631
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_January_March_2021.pdf 630467
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_July-September2024-2025-1.pdf 717517
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_July_Sep_2022.pdf 540209
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_July_September_2021.pdf 453748
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_October_December_2019.pdf 1041866
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_October_December_2020.pdf 1019223
+ok data_raw/pbs_trade/Quarterly_Review_of_Foreign_Trade_October_December_2021.pdf 470166
+ok data_raw/pbs_trade/REVISION-OF-MONTHLY-IMPORT-TRADE-STATISTICS-2021-to-2025.pdf 1491436
+ok data_raw/pbs_trade/RFT-AUGUST-2012.pdf 90097
+ok data_raw/pbs_trade/RFT-AUGUST-2014.pdf 420138
+ok data_raw/pbs_trade/RFT-April2016.pdf 329485
+ok data_raw/pbs_trade/RFT-August-2016.pdf 440861
+ok data_raw/pbs_trade/RFT-January-2014.pdf 422823
+ok data_raw/pbs_trade/RFT-July-2011.pdf 93623
+ok data_raw/pbs_trade/RFT-July-2016.pdf 282610
+ok data_raw/pbs_trade/RFT-June2016-July2015-June2016.pdf 946781
+ok data_raw/pbs_trade/RFT-March-2011.pdf 131261
+ok data_raw/pbs_trade/RFT-May2016.pdf 332822
+ok data_raw/pbs_trade/RFT-NOVEMBER-2010.pdf 130276
+ok data_raw/pbs_trade/RFT-SEPTEMBER-2012.pdf 135957
+ok data_raw/pbs_trade/RFT-September2014.pdf 344150
+ok data_raw/pbs_trade/RFTApril_2011.pdf 129929
+ok data_raw/pbs_trade/RFT_Dec-16.pdf 447909
+ok data_raw/pbs_trade/RFT_December2015.pdf 220610
+ok data_raw/pbs_trade/RFT_Feb_17.pdf 451989
+ok data_raw/pbs_trade/RFT_Jan-17.pdf 441006
+ok data_raw/pbs_trade/RFT_January_2011.pdf 131349
+ok data_raw/pbs_trade/RFT_May_2011.pdf 129747
+ok data_raw/pbs_trade/RFT_april_2014.pdf 453031
+ok data_raw/pbs_trade/RFT_june_2011.pdf 248452
+ok data_raw/pbs_trade/RFT_march_2014.pdf 249912
+ok data_raw/pbs_trade/Release-Statement-April-2025.pdf 145993
+ok data_raw/pbs_trade/Release-Statement-June-2025.pdf 158480
+ok data_raw/pbs_trade/Release_Statement_April-2026.pdf 231866
+ok data_raw/pbs_trade/Release_Statement_April_2023.pdf 458793
+ok data_raw/pbs_trade/Release_Statement_April_2024.pdf 146389
+ok data_raw/pbs_trade/Release_Statement_August_2023.pdf 459750
+ok data_raw/pbs_trade/Release_Statement_August_2025.pdf 147113
+ok data_raw/pbs_trade/Release_Statement_Dec_2023.pdf 143874
+ok data_raw/pbs_trade/Release_Statement_December-2025.pdf 147553
+ok data_raw/pbs_trade/Release_Statement_December_2024.pdf 158514
+ok data_raw/pbs_trade/Release_Statement_Feb_2023.pdf 144737
+ok data_raw/pbs_trade/Release_Statement_February-2026.pdf 235535
+ok data_raw/pbs_trade/Release_Statement_February_2024.pdf 147204
+ok data_raw/pbs_trade/Release_Statement_February_2025.pdf 159184
+ok data_raw/pbs_trade/Release_Statement_Jan_2024.pdf 147808
+ok data_raw/pbs_trade/Release_Statement_January_2023.pdf 145323
+ok data_raw/pbs_trade/Release_Statement_January_2025.pdf 159094
+ok data_raw/pbs_trade/Release_Statement_July-2026.pdf 228872
+ok data_raw/pbs_trade/Release_Statement_July_2023.pdf 139750
+ok data_raw/pbs_trade/Release_Statement_July_2024.pdf 142248
+ok data_raw/pbs_trade/Release_Statement_July_2025.pdf 154244
+ok data_raw/pbs_trade/Release_Statement_June-2026.pdf 233337
+ok data_raw/pbs_trade/Release_Statement_June_2023.pdf 143465
+ok data_raw/pbs_trade/Release_Statement_June_2024.pdf 147128
+ok data_raw/pbs_trade/Release_Statement_March-2026.pdf 233354
+ok data_raw/pbs_trade/Release_Statement_March_2023.pdf 143859
+ok data_raw/pbs_trade/Release_Statement_March_2024.pdf 148082
+ok data_raw/pbs_trade/Release_Statement_March_2025-1.pdf 158909
+ok data_raw/pbs_trade/Release_Statement_May-2026.pdf 233329
+ok data_raw/pbs_trade/Release_Statement_May_2023.pdf 143519
+ok data_raw/pbs_trade/Release_Statement_May_2024.pdf 147214
+ok data_raw/pbs_trade/Release_Statement_November-2025.pdf 158231
+ok data_raw/pbs_trade/Release_Statement_November-2026.pdf 229237
+ok data_raw/pbs_trade/Release_Statement_November_2023.pdf 144043
+ok data_raw/pbs_trade/Release_Statement_Oct_2023.pdf 144340
+ok data_raw/pbs_trade/Release_Statement_October-2025.pdf 158328
+ok data_raw/pbs_trade/Release_Statement_October-2026.pdf 230212
+ok data_raw/pbs_trade/Release_Statement_Sep_2023.pdf 143418
+ok data_raw/pbs_trade/Release_Statement_September-2026-1.pdf 216929
+ok data_raw/pbs_trade/Revised-Summary-April-2025.xlsx 19848
+ok data_raw/pbs_trade/Revised-Summary-August-2025.xlsx 22912
+ok data_raw/pbs_trade/Revised_Services_Summary_August_2025-1.xlsx 14933
+ok data_raw/pbs_trade/Revised_Services_Summary_August_2025.xlsx 14933
+ok data_raw/pbs_trade/Revised_Services_Summary_July_2025-1.xlsx 13925
+ok data_raw/pbs_trade/Revised_Services_Summary_July_2025.xlsx 13925
+ok data_raw/pbs_trade/Revised_Summary-_June_2025.xlsx 20744
+ok data_raw/pbs_trade/Revised_Summary_April-2026.xlsx 22277
+ok data_raw/pbs_trade/Revised_Summary_August-2026-1.xlsx 23023
+ok data_raw/pbs_trade/Revised_Summary_August_2025-1.xlsx 22923
+ok data_raw/pbs_trade/Revised_Summary_December-2025.xlsx 24296
+ok data_raw/pbs_trade/Revised_Summary_February-2026.xlsx 23001
+ok data_raw/pbs_trade/Revised_Summary_February_2025-1.pdf 145674
+ok data_raw/pbs_trade/Revised_Summary_February_2025.pdf 145674
+ok data_raw/pbs_trade/Revised_Summary_January-2026.xlsx 22229
+ok data_raw/pbs_trade/Revised_Summary_January_2025.pdf 143982
+ok data_raw/pbs_trade/Revised_Summary_July-2026.xlsx 22607
+ok data_raw/pbs_trade/Revised_Summary_July_2025-2.xlsx 19387
+ok data_raw/pbs_trade/Revised_Summary_June-2026.xlsx 22927
+ok data_raw/pbs_trade/Revised_Summary_March-2026.xlsx 22236
+ok data_raw/pbs_trade/Revised_Summary_May-2026.xlsx 22236
+ok data_raw/pbs_trade/Revised_Summary_November-2025.xlsx 22902
+ok data_raw/pbs_trade/Revised_Summary_November-2026.xlsx 23038
+ok data_raw/pbs_trade/Revised_Summary_October-2025.xlsx 22932
+ok data_raw/pbs_trade/Revised_Summary_October-2026.xlsx 23177
+ok data_raw/pbs_trade/Revised_Summary_September-2026-1.xlsx 23007
+ok data_raw/pbs_trade/Revised_Summary_September_2025-1.xlsx 22393
+ok data_raw/pbs_trade/Revised_Summary_September_2025.xlsx 22393
+ok data_raw/pbs_trade/September2013.pdf 297367
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-April-2026.xlsx 85644
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-August-2026.xlsx 85077
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-December-2025.xlsx 85918
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-July-2026.xlsx 59133
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-June-2026.xlsx 81537
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-March-2026.xlsx 85291
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-May-2025.xlsx 80179
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-October-2026.xlsx 84522
+ok data_raw/pbs_trade/Services-Data-Detail-Statement-September-2026.xlsx 83770
+ok data_raw/pbs_trade/Services-Summary-April-2026-1.xlsx 14910
+ok data_raw/pbs_trade/Services-Summary-April-2026.xlsx 14910
+ok data_raw/pbs_trade/Services-Summary-August-2026.xlsx 14670
+ok data_raw/pbs_trade/Services-Summary-December-2024.pdf 138801
+ok data_raw/pbs_trade/Services-Summary-December-2025.xlsx 14805
+ok data_raw/pbs_trade/Services-Summary-June-2026-1.xlsx 14728
+ok data_raw/pbs_trade/Services-Summary-June-2026.xlsx 14686
+ok data_raw/pbs_trade/Services-Summary-March-2025.xlsx 14240
+ok data_raw/pbs_trade/Services-Summary-March-2026-1.xlsx 14868
+ok data_raw/pbs_trade/Services-Summary-March-2026.xlsx 14868
+ok data_raw/pbs_trade/Services-Summary-May-2025.xlsx 14794
+ok data_raw/pbs_trade/Services-Summary-May-2026-1.xlsx 14623
+ok data_raw/pbs_trade/Services-Summary-October-2026.xlsx 14805
+ok data_raw/pbs_trade/Services-Summary-September-2025.xlsx 14942
+ok data_raw/pbs_trade/Services-Summary-September-2026-1.xlsx 14718
+ok data_raw/pbs_trade/Services-Summary-September-2026.xlsx 14718
+ok data_raw/pbs_trade/Services_-Summary_-December-2025-1.xlsx 14805
+ok data_raw/pbs_trade/Services_Data_Detail_December_2024-1.pdf 536252
+ok data_raw/pbs_trade/Services_Data_Detail_December_2024.pdf 536252
+ok data_raw/pbs_trade/Services_Data_Detail_February_2024.pdf 537294
+ok data_raw/pbs_trade/Services_Data_Detail_February_2025-1.pdf 538226
+ok data_raw/pbs_trade/Services_Data_Detail_November_2023.pdf 536615
+ok data_raw/pbs_trade/Services_Data_Detail_Statement-October-2025.xlsx 85429
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_Aug_2023.pdf 535784
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_August_2025.xlsx 86448
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_December_2022.pdf 536207
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_December_2024.pdf 537942
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_February-2026.xlsx 85549
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_February_2023.pdf 536861
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_January-2026.xlsx 86374
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_January_2023.pdf 537136
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_January_2025.pdf 538271
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_July_2025.xlsx 58710
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_June_2024.pdf 536727
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_June_2025.xlsx 79975
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_March_2024.pdf 537203
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_May2026.xlsx 85255
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_November-2025.xlsx 81496
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_Sep_2023.pdf 536590
+ok data_raw/pbs_trade/Services_Data_Detail_Statement_September-2025.xlsx 86063
+ok data_raw/pbs_trade/Services_Detail_May_2024.pdf 536305
+ok data_raw/pbs_trade/Services_Detail_Statement_November_2024.pdf 537629
+ok data_raw/pbs_trade/Services_Summary_-October2025.xlsx 14883
+ok data_raw/pbs_trade/Services_Summary_April_2022.pdf 138883
+ok data_raw/pbs_trade/Services_Summary_April_2023_Revised-1.pdf 139450
+ok data_raw/pbs_trade/Services_Summary_April_2023_Revised.pdf 139450
+ok data_raw/pbs_trade/Services_Summary_April_2024_Revised-1.pdf 140394
+ok data_raw/pbs_trade/Services_Summary_April_2024_Revised-2.pdf 140394
+ok data_raw/pbs_trade/Services_Summary_April_2024_Revised.pdf 140394
+ok data_raw/pbs_trade/Services_Summary_April_2025-1.xlsx 15110
+ok data_raw/pbs_trade/Services_Summary_April_2025_Revised.xlsx 15110
+ok data_raw/pbs_trade/Services_Summary_Aug_2023-1.pdf 138471
+ok data_raw/pbs_trade/Services_Summary_Aug_2023-2.pdf 138471
+ok data_raw/pbs_trade/Services_Summary_Aug_2023.pdf 138471
+ok data_raw/pbs_trade/Services_Summary_August_2022_revised.pdf 139744
+ok data_raw/pbs_trade/Services_Summary_August_2024_Revised.pdf 140776
+ok data_raw/pbs_trade/Services_Summary_Dec_2023.pdf 138837
+ok data_raw/pbs_trade/Services_Summary_December_2022_Revised-1.pdf 135919
+ok data_raw/pbs_trade/Services_Summary_December_2022_Revised.pdf 135919
+ok data_raw/pbs_trade/Services_Summary_December_2024.pdf 138801
+ok data_raw/pbs_trade/Services_Summary_February-2026-1.xlsx 14603
+ok data_raw/pbs_trade/Services_Summary_February-2026.xlsx 14603
+ok data_raw/pbs_trade/Services_Summary_February_2023_Revised-1.pdf 139822
+ok data_raw/pbs_trade/Services_Summary_February_2023_Revised.pdf 139822
+ok data_raw/pbs_trade/Services_Summary_February_2024-1.pdf 139399
+ok data_raw/pbs_trade/Services_Summary_February_2024.pdf 139399
+ok data_raw/pbs_trade/Services_Summary_February_2025_Revised-1.pdf 140818
+ok data_raw/pbs_trade/Services_Summary_February_2025_Revised-2.pdf 140818
+ok data_raw/pbs_trade/Services_Summary_January-2026-1.xlsx 14704
+ok data_raw/pbs_trade/Services_Summary_January-2026.xlsx 14704
+ok data_raw/pbs_trade/Services_Summary_January_2023-1.pdf 139816
+ok data_raw/pbs_trade/Services_Summary_January_2023.pdf 139816
+ok data_raw/pbs_trade/Services_Summary_January_2024-1.pdf 139304
+ok data_raw/pbs_trade/Services_Summary_January_2024.pdf 139304
+ok data_raw/pbs_trade/Services_Summary_January_2025-1.pdf 138960
+ok data_raw/pbs_trade/Services_Summary_January_2025.pdf 138960
+ok data_raw/pbs_trade/Services_Summary_July-2026-1.xlsx 13930
+ok data_raw/pbs_trade/Services_Summary_July-2026.xlsx 13930
+ok data_raw/pbs_trade/Services_Summary_July_2022_revised.pdf 135729
+ok data_raw/pbs_trade/Services_Summary_July_2023-1.pdf 448939
+ok data_raw/pbs_trade/Services_Summary_July_2023.pdf 448939
+ok data_raw/pbs_trade/Services_Summary_July_2024_Updated.pdf 135241
+ok data_raw/pbs_trade/Services_Summary_June_2023_Revised-1.pdf 139853
+ok data_raw/pbs_trade/Services_Summary_June_2023_Revised.pdf 139853
+ok data_raw/pbs_trade/Services_Summary_June_2024.pdf 139013
+ok data_raw/pbs_trade/Services_Summary_June_2024_Revised.pdf 139013
+ok data_raw/pbs_trade/Services_Summary_June_2025_u-1.xlsx 14774
+ok data_raw/pbs_trade/Services_Summary_June_2025_u.xlsx 14774
+ok data_raw/pbs_trade/Services_Summary_March_2022.pdf 139434
+ok data_raw/pbs_trade/Services_Summary_March_2023.pdf 137884
+ok data_raw/pbs_trade/Services_Summary_March_2024-1.pdf 138875
+ok data_raw/pbs_trade/Services_Summary_March_2024.pdf 138875
+ok data_raw/pbs_trade/Services_Summary_March_2025_Revised.xlsx 14240
+ok data_raw/pbs_trade/Services_Summary_May2026.xlsx 14622
+ok data_raw/pbs_trade/Services_Summary_May_2022_revised-1.pdf 137349
+ok data_raw/pbs_trade/Services_Summary_May_2022_revised.pdf 137349
+ok data_raw/pbs_trade/Services_Summary_May_2023_Revised-1.pdf 139416
+ok data_raw/pbs_trade/Services_Summary_May_2024_Revised-2.pdf 138922
+ok data_raw/pbs_trade/Services_Summary_May_2024_Revised.pdf 138922
+ok data_raw/pbs_trade/Services_Summary_May_2025-1.xlsx 14794
+ok data_raw/pbs_trade/Services_Summary_Nov_2023_updated.pdf 137734
+ok data_raw/pbs_trade/Services_Summary_November-2025-1.xlsx 14798
+ok data_raw/pbs_trade/Services_Summary_November-2025.xlsx 14798
+ok data_raw/pbs_trade/Services_Summary_November_2022_Revised-1.pdf 134535
+ok data_raw/pbs_trade/Services_Summary_November_2024_Updated-1.pdf 140328
+ok data_raw/pbs_trade/Services_Summary_November_2024_Updated.pdf 140328
+ok data_raw/pbs_trade/Services_Summary_October-2025.xlsx 14878
+ok data_raw/pbs_trade/Services_Summary_October2026.xlsx 14799
+ok data_raw/pbs_trade/Services_Summary_October_2022_Revised-1.pdf 139380
+ok data_raw/pbs_trade/Services_Summary_October_2023.pdf 139432
+ok data_raw/pbs_trade/Services_Summary_October_2023_updated-1.pdf 139432
+ok data_raw/pbs_trade/Services_Summary_October_2023_updated-2.pdf 139432
+ok data_raw/pbs_trade/Services_Summary_October_2024_Updated.pdf 138583
+ok data_raw/pbs_trade/Services_Summary_September-2025.xlsx 14967
+ok data_raw/pbs_trade/Services_Summary_September_2022_revised.pdf 137698
+ok data_raw/pbs_trade/Services_Summary_September_2023_updated.pdf 139444
+ok data_raw/pbs_trade/Services_Summary_September_2024.pdf 140311
+ok data_raw/pbs_trade/Summary-August-2026.xlsx 19345
+ok data_raw/pbs_trade/Summary-February-2026.xlsx 18784
+ok data_raw/pbs_trade/Summary-January-2025.pdf 145630
+ok data_raw/pbs_trade/Summary-July-2026.xlsx 17903
+ok data_raw/pbs_trade/Summary-June-2026-1.xlsx 18733
+ok data_raw/pbs_trade/Summary-October-2026.xlsx 18814
+ok data_raw/pbs_trade/Summary-_November-2025.xlsx 18289
+ok data_raw/pbs_trade/Summary-_October-2025.xlsx 22909
+ok data_raw/pbs_trade/Summary_-January-2026-1.xlsx 18809
+ok data_raw/pbs_trade/Summary_April-2026.xlsx 18699
+ok data_raw/pbs_trade/Summary_April_2022.pdf 173321
+ok data_raw/pbs_trade/Summary_April_2023-2.pdf 454912
+ok data_raw/pbs_trade/Summary_April_2023.pdf 454912
+ok data_raw/pbs_trade/Summary_April_2024-1.pdf 145272
+ok data_raw/pbs_trade/Summary_April_2024.pdf 145272
+ok data_raw/pbs_trade/Summary_April_2025_Revised.xlsx 19848
+ok data_raw/pbs_trade/Summary_August_2022_revised.pdf 144287
+ok data_raw/pbs_trade/Summary_August_2023_Revised.pdf 454347
+ok data_raw/pbs_trade/Summary_August_2024_Updated.pdf 145520
+ok data_raw/pbs_trade/Summary_Dec_2023_updated.pdf 143906
+ok data_raw/pbs_trade/Summary_December-2025.xlsx 18774
+ok data_raw/pbs_trade/Summary_December_2022_Revised-1.pdf 140492
+ok data_raw/pbs_trade/Summary_December_2023.pdf 141898
+ok data_raw/pbs_trade/Summary_December_2024_Revised-1.pdf 143632
+ok data_raw/pbs_trade/Summary_December_2024_Revised.pdf 143632
+ok data_raw/pbs_trade/Summary_Feb_2023_Revised-1.pdf 144320
+ok data_raw/pbs_trade/Summary_Feb_2023_Revised.pdf 144320
+ok data_raw/pbs_trade/Summary_February_2024-1.pdf 142375
+ok data_raw/pbs_trade/Summary_February_2024.pdf 142375
+ok data_raw/pbs_trade/Summary_Jan_2024.pdf 143947
+ok data_raw/pbs_trade/Summary_January_2023_Revised-1.pdf 144419
+ok data_raw/pbs_trade/Summary_January_2023_Revised.pdf 144419
+ok data_raw/pbs_trade/Summary_January_2024.pdf 144027
+ok data_raw/pbs_trade/Summary_July_2022_revised.pdf 138914
+ok data_raw/pbs_trade/Summary_July_2023_Revised-1.pdf 139271
+ok data_raw/pbs_trade/Summary_July_2023_Revised.pdf 139271
+ok data_raw/pbs_trade/Summary_July_2024_Revised-1.pdf 140067
+ok data_raw/pbs_trade/Summary_June_2022_revised.pdf 141173
+ok data_raw/pbs_trade/Summary_June_2023_Revised.pdf 144310
+ok data_raw/pbs_trade/Summary_June_2024_Revised-1.pdf 143916
+ok data_raw/pbs_trade/Summary_June_2024_Revised-2.pdf 143916
+ok data_raw/pbs_trade/Summary_June_2025-1.xlsx 19180
+ok data_raw/pbs_trade/Summary_March-2026.xlsx 19370
+ok data_raw/pbs_trade/Summary_March_2023_Revised-1.pdf 142401
+ok data_raw/pbs_trade/Summary_March_2023_Revised.pdf 142401
+ok data_raw/pbs_trade/Summary_March_2024-2.pdf 143769
+ok data_raw/pbs_trade/Summary_March_2024.pdf 143769
+ok data_raw/pbs_trade/Summary_March_2025_Revised-1.pdf 145250
+ok data_raw/pbs_trade/Summary_March_2025_Revised-2.pdf 145250
+ok data_raw/pbs_trade/Summary_May-2026.xlsx 18803
+ok data_raw/pbs_trade/Summary_May_2022.pdf 141078
+ok data_raw/pbs_trade/Summary_May_2023_Revised-1.pdf 143998
+ok data_raw/pbs_trade/Summary_May_2023_Revised.pdf 143998
+ok data_raw/pbs_trade/Summary_May_2024_Revised-1.pdf 143806
+ok data_raw/pbs_trade/Summary_May_2024_Revised-2.pdf 143806
+ok data_raw/pbs_trade/Summary_May_2024_Revised.pdf 143806
+ok data_raw/pbs_trade/Summary_May_2025-1.xlsx 19294
+ok data_raw/pbs_trade/Summary_May_2025_Revised.xlsx 19958
+ok data_raw/pbs_trade/Summary_November2026.xlsx 18732
+ok data_raw/pbs_trade/Summary_November_2022_Revised-1.pdf 139151
+ok data_raw/pbs_trade/Summary_November_2023_updated-1.pdf 142190
+ok data_raw/pbs_trade/Summary_November_2023_updated-2.pdf 142190
+ok data_raw/pbs_trade/Summary_November_2023_updated.pdf 142190
+ok data_raw/pbs_trade/Summary_November_2024_Updated.pdf 145161
+ok data_raw/pbs_trade/Summary_November_23.pdf 142250
+ok data_raw/pbs_trade/Summary_October_2022_revised.pdf 143959
+ok data_raw/pbs_trade/Summary_October_2023_updated-2.pdf 143896
+ok data_raw/pbs_trade/Summary_October_2023_updated.pdf 143896
+ok data_raw/pbs_trade/Summary_October_2024.pdf 145238
+ok data_raw/pbs_trade/Summary_Sep_2023_Revised-1.pdf 143914
+ok data_raw/pbs_trade/Summary_Sep_2023_Revised.pdf 143914
+ok data_raw/pbs_trade/Summary_September_2022_revised.pdf 142225
+ok data_raw/pbs_trade/Table-2-2009-10-Base-2005-06.pdf 182473
+ok data_raw/pbs_trade/Table-2-for-year-2021-22.pdf 209864
+ok data_raw/pbs_trade/monthley_review_foreign_trade_december_2010.pdf 131349
+ok data_raw/pbs_trade/monthly-review-foreign-trade-october-2013.pdf 590340
+ok data_raw/pbs_trade/rfr_april_2015.pdf 290074
+ok data_raw/pbs_trade/rft_april_17.pdf 456208
+ok data_raw/pbs_trade/rft_dec18.pdf 327778
+ok data_raw/pbs_trade/rft_dec_2014.pdf 251502
+ok data_raw/pbs_trade/rft_december_2012.pdf 126471
+ok data_raw/pbs_trade/rft_feb_2015.pdf 271722
+ok data_raw/pbs_trade/rft_february_2012.pdf 138842
+ok data_raw/pbs_trade/rft_february_2013.pdf 127306
+ok data_raw/pbs_trade/rft_jan_2015.pdf 270882
+ok data_raw/pbs_trade/rft_january_2012-1.pdf-1.pdf 135962
+ok data_raw/pbs_trade/rft_january_2013.pdf 128441
+ok data_raw/pbs_trade/rft_july_2013.pdf 78227
+ok data_raw/pbs_trade/rft_july_2015pdf.pdf 147120
+ok data_raw/pbs_trade/rft_june17.pdf 1065302
+ok data_raw/pbs_trade/rft_june_2018.pdf 494717
+ok data_raw/pbs_trade/rft_mar_17.pdf 448428
+ok data_raw/pbs_trade/rft_mar_2015.pdf 271577
+ok data_raw/pbs_trade/rft_march_2012.pdf 135265
+ok data_raw/pbs_trade/rft_march_2013.pdf 141333
+ok data_raw/pbs_trade/rft_march_2016.pdf 680730
+ok data_raw/pbs_trade/rft_may17.pdf 456705
+ok data_raw/pbs_trade/rft_may_2012.pdf 125332
+ok data_raw/pbs_trade/rft_may_2015.pdf 288815
+ok data_raw/pbs_trade/rft_november_2011.pdf 130077
+ok data_raw/pbs_trade/rft_november_2012.pdf 148246
+ok data_raw/pbs_trade/rft_october_2012.pdf 135315
+ok data_raw/pbs_trade/rft_sep2018.pdf 620443
+ok data_raw/pbs_trade/services_summary_april_2021.pdf 246927
+ok data_raw/pbs_trade/services_summary_august_2021.pdf 138272
+ok data_raw/pbs_trade/services_summary_december_2020.pdf 245195
+ok data_raw/pbs_trade/services_summary_december_2021.pdf 138514
+ok data_raw/pbs_trade/services_summary_february_2021.pdf 247611
+ok data_raw/pbs_trade/services_summary_february_2022.pdf 140178
+ok data_raw/pbs_trade/services_summary_january_2021.pdf 247358
+ok data_raw/pbs_trade/services_summary_january_2022.pdf 50473
+ok data_raw/pbs_trade/services_summary_july_2021.pdf 132926
+ok data_raw/pbs_trade/services_summary_june_2021.pdf 140008
+ok data_raw/pbs_trade/services_summary_march_2021.pdf 248346
+ok data_raw/pbs_trade/services_summary_may_2021.pdf 246934
+ok data_raw/pbs_trade/services_summary_november_2021.pdf 539551
+ok data_raw/pbs_trade/services_summary_september_2021.pdf 138305
+ok data_raw/pbs_trade/summary_april_2021.pdf 250230
+ok data_raw/pbs_trade/summary_august_revised_2021.pdf 141777
+ok data_raw/pbs_trade/summary_december_2021_revised.pdf 141938
+ok data_raw/pbs_trade/summary_february_2021.pdf 250417
+ok data_raw/pbs_trade/summary_february_2022_revised.pdf 51541
+ok data_raw/pbs_trade/summary_january_2021.pdf 249727
+ok data_raw/pbs_trade/summary_january_2022_revised.pdf 142382
+ok data_raw/pbs_trade/summary_july_2021.pdf 135218
+ok data_raw/pbs_trade/summary_june_2021.pdf 250152
+ok data_raw/pbs_trade/summary_march_2021.pdf 250980
+ok data_raw/pbs_trade/summary_march_2022.pdf 89650
+ok data_raw/pbs_trade/summary_may_2021.pdf 249716
+ok data_raw/pbs_trade/summary_october_2021.pdf 143754
+ok data_raw/pbs_trade/summary_september_2021.pdf 51000
+ok data_raw/pbs_trade/Services_Summary_August_2026.xlsx 14670
+ok data_raw/pbs_trade/Summary_September_2026.xlsx 18217
