@@ -1,8 +1,8 @@
 """Add Census 1998 district layers, and 1998 -> 2023 change layers, to districts.json. Run after census17.py.
 
 Input: tools/data/census98_glance.csv, PBS "District at a Glance" sheets of the 1998 Population and Housing
-Census (one per district, as the districts stood in 2000-01), as read into tables by the Pakistan Data
-Atlas (atlas.adaad.org; PBS open licence). Province figures are PBS's published 1998 Demographic Indicators.
+Census (one per district, as the districts stood in 2000-01), fetched from pbs.gov.pk by tools/census17_fetch.py
+and read by tools/build/glance98.py. Province figures are PBS's published 1998 Demographic Indicators.
 
 A 1998 district is joined to a 2023 map polygon only when its boundary held from 1998 to 2023:
   1998 -> 2017: same name, and its 1998 population equals PBS's restatement of 1998 population on the 2017
@@ -54,7 +54,7 @@ def pv(col):
 P98 = {"lit": pv(1), "litf": pv(3), "litgap": {p: round(pv(2)[p] - pv(3)[p], 1) for p in pv(1)}, "urb": pv(4), "sexr": pv(5)}
 P98["hh"] = {"Pakistan": round(float((g.avg_hh_size * g.pop_1998).sum() / g.pop_1998[g.avg_hh_size.notna()].sum()), 1)}
 
-SRC = ("Pakistan Population and Housing Census 1998, District at a Glance (PBS), as tabulated by the Pakistan Data Atlas; "
+SRC = ("Pakistan Population and Housing Census 1998, District at a Glance sheets (PBS); "
        "province figures from PBS's 1998 Demographic Indicators.")
 CHK = "Only districts whose boundaries held from 1998 to 2023 are shown, so 1998 and 2023 compare like with like."
 L = [("lit", "lit", "c_lit", "Literacy, 10+", "Education", False, "% of population 10+"),
