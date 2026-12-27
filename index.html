@@ -1100,6 +1100,14 @@ form.ask{position:relative}
      <p class="note" style="margin:2px 0 10px">Structural benchmarks: reform steps the government has agreed to take by a set date.</p>
      <div class="nltab-wrap"><table class="nltab imftab" id="imfSb"></table></div>
      <p class="src-line">Source: IMF Country Report 26/101, Table 2 (structural conditionality); fourth-review count from the IMF mission chief's press briefing, December 2026.</p></div>
+<!--spend-start-->  <h3 class="subh" id="s-spend">Spending, budget by budget</h3>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">What the federal government planned to spend in each of the last four budgets, Rs billion. Budget estimates; the revised figures published a year later are in the note.</p>
+  <div class="tiles" id="sbTiles"></div>
+  <div class="panel"><p class="maptitle">Federal spending by budget, Rs billion</p>
+    <div class="nltab-wrap"><table class="nltab mvtab" id="sbTab"></table></div>
+    <p class="note" style="margin-top:8px">Revised estimates, a year on: defence Rs 1,854 bn (FY24), 2,181 bn (FY25), 2,588 bn (FY26); interest Rs 8,945 bn (FY25), 6,937 bn (FY26). Interest was budgeted lower as the State Bank cut rates. PSDP is the federal development programme.</p>
+    <p class="src-line">Source: Finance Division, Budget in Brief, FY2023-24 to FY2026-27 (tables 1 and 10), as tabulated by the Pakistan Data Atlas.</p></div>
+<!--spend-end-->
   <h3 class="subh">Fiscal deficit</h3>
   <div class="two">
     <div class="panel">
@@ -4020,7 +4028,7 @@ function renderEcon(){
   { const r=lineChart("#resMoChart",yrs.slice(RM0),[{n:"",v:e.resmo.slice(RM0),c:"--accent",w:2.5}],{unit:"",w:420,h:250,r:30,max:9,labels:false});
     r.sv.append("line").attr("x1",r.x(yrs[RM0])).attr("x2",r.x(yrs.at(-1))).attr("y1",r.y(3)).attr("y2",r.y(3)).attr("stroke",css("--bad")).attr("stroke-dasharray","5 4");
     r.sv.append("text").attr("x",r.x(yrs[RM0])+4).attr("y",r.y(3)-5).attr("text-anchor","start").style("fill",css("--bad")).text("3 months"); }
-  renderSavings(); renderClimate(); renderPoverty(); renderFood(); renderNutDist(); renderNutSex(); renderNutrition(); renderGender(); renderMobility(); renderAng(); try{ renderIMF(); }catch(e){ console.error(e); }
+  renderSavings(); renderClimate(); renderPoverty(); renderFood(); renderNutDist(); renderNutSex(); renderNutrition(); renderGender(); renderMobility(); renderAng(); try{ renderIMF(); }catch(e){ console.error(e); } try{ renderSpend(); }catch(e){ console.error(e); }
 }
 const SAVY=d3.range(1995,2026);
 const ddText=dd=>{ if(!dd) return ""; const b=dd.querySelector("b"), sm=dd.querySelector("small"); return b?(b.textContent+(sm?" ("+sm.textContent+")":"")).trim():dd.textContent.trim(); };
@@ -5060,6 +5068,17 @@ function renderProd(){ if(!$("#pdChart")) return; const P=PRD[PRDD], M=PRDM[PRDD
     .concat([...PRDM[d].up,...PRDM[d].dn].flatMap(r=>[R("Biggest changes in trade by product, $ million",(d==="export"?"Exports: ":"Imports: ")+r[0],"Pakistan",PRDM[d].base,r[1],"$ m","PBS External Trade Statistics"),R("Biggest changes in trade by product, $ million",(d==="export"?"Exports: ":"Imports: ")+r[0],"Pakistan","FY25",r[2],"$ m","PBS External Trade Statistics")])));
 }
 //prod-js-end
+//spend-js
+const SPB={fy:["FY24","FY25","FY26","FY27"],rows:[["Interest on debt",[7303,9775,8207,8054]],["Defence",[1804,2122,2550,3000]],["Grants and transfers",[1409,1777,1928,2680]],
+ ["Subsidies",[1064,1363,1186,1091]],["Pensions",[801,1014,1055,1169]],["Running the civil government",[714,839,971,1071]],["Development (federal PSDP)",[950,1400,1000,1000]]]};
+function renderSpend(){ if(!$("#sbTab")) return; const R4=SPB.rows, pc=v=>Math.round(100*(v[3]/v[0]-1));
+  const df=R4.find(r=>r[0]==="Defence")[1], it=R4.find(r=>r[0]==="Interest on debt")[1], ps=R4.find(r=>r[0].startsWith("Development"))[1];
+  tiles("#sbTiles",[["Defence, FY27 budget",`Rs ${df[3].toLocaleString()} bn`,`up ${pc(df)}% since FY24`,""],["Interest, FY27 budget",`Rs ${it[3].toLocaleString()} bn`,`down from Rs ${it[1].toLocaleString()} bn in FY25 as rates fell`,""],
+    ["Development (PSDP), FY27",`Rs ${ps[3].toLocaleString()} bn`,`defence gets ${(df[3]/ps[3]).toFixed(1)} times as much`,"bad"]]);
+  $("#sbTab").innerHTML=`<thead><tr><th>Item</th>${SPB.fy.map(f=>`<th>${f}</th>`).join("")}<th>FY24 to FY27</th></tr></thead><tbody>${R4.map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td>${x.toLocaleString()}</td>`).join("")}<td class="ns">${pc(v)>0?"+":""}${pc(v)}%</td></tr>`).join("")}</tbody>`;
+  REG.spend=()=>R4.flatMap(([n,v])=>v.map((x,i)=>R("Federal budget estimates by item, Rs billion",n,"Pakistan",SPB.fy[i]+" budget",x,"Rs bn","Finance Division, Budget in Brief")));
+}
+//spend-js-end
 function renderFarm(){ if(!D||!$("#fmSel")) return; const pk=c=>(D.prov[c]||{}).Pakistan;
   tiles("#fmTiles",[["Farms, 2024",`${(pk("ag_farms")/1e6).toFixed(1)} m`,`average ${pk("ag_size")} acres`,""],["Under 2.5 acres",`${Math.round(pk("ag_small"))}%`,"of farms",""],
     ["Run by women",`${pk("ag_female")}%`,"of farms","bad"],["Bank credit to farming",`Rs ${Math.round(pk("cr_farm")).toLocaleString()} bn`,"FY2023-24, up from Rs 160 bn in FY2007-08 (current rupees)",""]]);
