@@ -2410,12 +2410,12 @@ form.ask{position:relative}
   <p class="src-line">Source: PBS, Census 2023 district results; ERA5-Land reanalysis (hot nights); UNOSAT 2022 flood extent; Malaria Atlas Project and WorldPop (travel time to health facilities); PBS Mouza Census 2020 (brackish groundwater). Averages weight districts by 2023 population; a "fifth" is the group of districts holding about a fifth of Pakistan's people.</p>
 <!--cs-end-->
 <!--teh-start-->  <h3 class="subh" id="s-tehsils">Tehsils</h3>
-  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Census 2023 below the district: 590 tehsils, talukas and sub-divisions. Pick a measure, filter by province, or search for a tehsil.</p>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Census 2023 below the district: tehsils, talukas and sub-divisions. Pick a measure, filter by province, or search for a tehsil.</p>
   <div class="panel" id="thPanel">
     <div class="mapctl" style="margin-bottom:12px"><label for="thSel">Measure<select id="thSel"></select></label><label for="thProv">Province<select id="thProv"><option value="">All of Pakistan</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad ICT</option></select></label><label for="thQ">Find a tehsil<input id="thQ" type="search" placeholder="e.g. Jand" autocomplete="off" list="thList"></label><datalist id="thList"></datalist></div>
     <div class="thwrap"><div><p class="maptitle" id="thTitle">Loading tehsils…</p><svg id="thMap" viewBox="0 0 640 600" role="img" aria-label="Tehsil map"></svg><div class="thleg" id="thLeg"></div></div>
       <div><div id="thCard" class="note"></div><div class="thrk"><h4 id="thTopH">Highest</h4><table class="nltab" id="thTop"></table><h4 id="thBotH">Lowest</h4><table class="nltab" id="thBot"></table></div></div></div>
-    <p class="src-line">Source: PBS, Population and Housing Census 2023, tehsil tables (1, 5, 12, 20, 22, 23, 24), as tabulated by the Pakistan Data Atlas; shares computed here from counts. Boundaries: PBS Digital Census 2023 tehsil layer, simplified. Grey: no published figures (some sub-tehsils, Azad Jammu and Kashmir, Gilgit-Baltistan).</p></div>
+    <p class="src-line">Source: PBS, Population and Housing Census 2023, district tables at tehsil level (1, 5, 12, 20, 22, 23, 24); shares computed here from counts. Boundaries: OCHA common operational datasets (COD-AB, Pakistan, December 2026), simplified. Where a 2023 tehsil has no boundary of its own in OCHA's set (Karachi's sub-divisions, Peshawar, Quetta), neighbouring units are shown combined; a few new sub-tehsils are not mapped. Grey: no published figures (some sub-tehsils, Azad Jammu and Kashmir, Gilgit-Baltistan).</p></div>
 <!--teh-end-->
   <h3 class="subh">By constituency</h3>
   <div class="panel" id="s-con"><p class="maptitle">Your National Assembly constituency</p>
@@ -4991,43 +4991,6 @@ function renderBV(){
   const both=fs.filter(g=>cell[g.id][0]===2&&cell[g.id][1]===2).sort((a,b)=>(csVal(b.id,"c_pop")||0)-(csVal(a.id,"c_pop")||0));
   $("#bvBoth").innerHTML=`<b>High on both (${both.length} of ${fs.length} districts)</b><br>${both.slice(0,14).map(g=>esc(g.properties.n)).join(", ")}${both.length>14?"…":""}`;
 }
-//teh-js
-const THM=[["lit","Literacy, 10+","%",false],["litf","Women's literacy, 10+","%",false],["gap","Literacy gap, men minus women","pts",true],["old60","People aged 60 and over","%",null],
- ["kids","Children under 15","%",null],["grow","Population growth, 2017-23","% a year",null],["pop","Population, 2023","people",null],["dens","People per sq km","",null],["urb","Urban population","%",null],
- ["hh","Average household size","persons",null],["sexr","Males per 100 females","",null],["pacca","Pacca (brick or concrete) homes","% of households",false],["elec","Electricity as main lighting","% of households",false],
- ["solar","Solar panels as main lighting","% of households",null],["wood","Firewood for cooking","% of households",true],["water","Drinking water inside the home","% of households",false],["notoil","No toilet","% of households",true]];
-let TEH=null, THSEL=null, thLoading=null;
-function loadTeh(){ if(TEH) return Promise.resolve(TEH); if(!thLoading) thLoading=fetch("tehsils.json").then(r=>r.json()).then(j=>{ TEH=j; REG.tehsils=thReg; return j; }); return thLoading; }
-window.loadTeh=loadTeh;
-function thFmt(v,u){ if(v==null) return "no data"; if(u==="people") return Math.round(v).toLocaleString(); if(u==="persons") return v.toFixed(1); return (Math.abs(v)>=100?Math.round(v).toLocaleString():v.toFixed(1))+(u.startsWith("%")?"%":u==="pts"?" pts":""); }
-function renderTeh(){ const sel=$("#thSel"); if(!sel) return;
-  if(!sel.options.length){ sel.innerHTML=THM.map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join(""); sel.value="old60"; sel.onchange=renderTeh; $("#thProv").onchange=()=>{ THSEL=null; renderTeh(); };
-    $("#thQ").oninput=e=>{ const q=e.target.value.trim().toLowerCase(); if(!TEH||q.length<3) return; const f=TEH.features.find(f=>(f.properties.n+" ("+f.properties.d+")").toLowerCase()===q)||TEH.features.find(f=>f.properties.n.toLowerCase().startsWith(q)&&f.properties.lit!=null); if(f){ THSEL=f.properties.id; renderTeh(); } }; }
-  if(!TEH){ loadTeh().then(()=>{ $("#thList").innerHTML=TEH.features.filter(f=>f.properties.lit!=null).map(f=>`<option value="${esc(f.properties.n+" ("+f.properties.d+")")}">`).join(""); renderTeh(); }); return; }
-  const k=sel.value, M=THM.find(m=>m[0]===k), pv=$("#thProv").value, hb=M[3];
-  const feats=TEH.features, inP=f=>!pv||f.properties.p===pv, vals=feats.filter(f=>inP(f)&&f.properties[k]!=null);
-  const v=vals.map(f=>f.properties[k]).sort((a,b)=>a-b), q=[.2,.4,.6,.8].map(p=>d3.quantile(v,p));
-  const pal=(hb===true?["--c1","--c2","--c3","--c4","--c5"]:hb===false?["--c5","--c4","--c3","--c2","--c1"]:["--t1","--t2","--t3","--t4","--t5"]).map(css);
-  const col=x=>pal[q.filter(t=>x>t).length];
-  const sv=d3.select("#thMap"); sv.selectAll("*").remove(); const W=640,H=600;
-  const fit={type:"FeatureCollection",features:pv?feats.filter(inP):feats.filter(f=>f.properties.p!=="Azad Jammu & Kashmir"&&f.properties.p!=="Gilgit-Baltistan")};
-  const pr=d3.geoMercator().fitExtent([[6,6],[W-6,H-6]],fit), pth=d3.geoPath(pr);
-  sv.append("g").selectAll("path").data(feats).join("path").attr("d",pth).attr("stroke",css("--sheet")).attr("stroke-width",.35)
-    .attr("fill",f=>!inP(f)?css("--rule"):f.properties[k]==null?css("--nodata"):col(f.properties[k])).attr("opacity",f=>inP(f)?1:.35).classed("on",f=>f.properties.id===THSEL)
-    .on("mousemove",(e,f)=>{ const p=f.properties; tip.innerHTML=`<b>${esc(p.n)}</b> ${esc(p.t.toLowerCase())}, ${esc(p.d)}<br>${esc(M[1])}: ${thFmt(p[k],M[2])}`; tip.hidden=false; tip.style.left=Math.min(e.clientX+14,innerWidth-250)+"px"; tip.style.top=(e.clientY+14)+"px"; })
-    .on("mouseleave",tipOff).on("click",(e,f)=>{ if(f.properties[k]!=null){ THSEL=f.properties.id; renderTeh(); } });
-  sv.select("path.on").raise();
-  $("#thTitle").textContent=`${M[1]} across tehsils${pv?" of "+pv:" of Pakistan"}`;
-  $("#thLeg").innerHTML=`<span>${thFmt(v[0],M[2])}</span><span class="bar">${pal.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span>${thFmt(v.at(-1),M[2])}</span>`;
-  const rk=[...vals].sort((a,b)=>b.properties[k]-a.properties[k]), pos=id=>rk.findIndex(f=>f.properties.id===id)+1;
-  const row=(f)=>`<tr><td>${pos(f.properties.id)}. ${esc(f.properties.n)}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(f.properties.d)}</small></td><td style="text-align:right">${thFmt(f.properties[k],M[2])}</td></tr>`;
-  $("#thTop").innerHTML=rk.slice(0,10).map(row).join(""); $("#thBot").innerHTML=rk.slice(-10).reverse().map(row).join("");
-  $("#thTopH").textContent=`Highest 10 of ${rk.length}`; $("#thBotH").textContent="Lowest 10";
-  const s=THSEL&&feats.find(f=>f.properties.id===THSEL);
-  $("#thCard").innerHTML=s?`<b style="font-size:15px;color:var(--ink)">${esc(s.properties.n)}</b> ${esc(s.properties.t.toLowerCase())}, ${esc(s.properties.d)} district<br>${esc(M[1])}: <b>${thFmt(s.properties[k],M[2])}</b>, ${pos(s.properties.id)?ordinal(pos(s.properties.id))+" of "+rk.length:"not ranked"}<br><span style="color:var(--muted)">Literacy ${thFmt(s.properties.lit,"%")} · women ${thFmt(s.properties.litf,"%")} · 60+ ${thFmt(s.properties.old60,"%")} · pacca homes ${thFmt(s.properties.pacca,"%")} · ${thFmt(s.properties.pop,"people")} people</span>`:"Tap a tehsil for its figures.";
-}
-const thReg=()=>!TEH?[]:TEH.features.filter(f=>f.properties.lit!=null).flatMap(f=>THM.filter(m=>f.properties[m[0]]!=null).map(m=>R("Census 2023 by tehsil",m[1],f.properties.n+" "+f.properties.t.toLowerCase()+", "+f.properties.d+" district, "+f.properties.p,"2023",f.properties[m[0]],m[2],"PBS Census 2023 tehsil tables")));
-//teh-js-end
 //c17-js
 const C17=[["lit","c_lit","Literacy, 10+"],["litf","c_litf","Women's literacy, 10+"],["litgap","c_litgap","Literacy gap, men minus women"],["urb","c_urb","Urban population"],["kids","c_kids","Children under 15"],["old","c_old","People 65 and over"],["hh","c_hh","Average household size"],["sexr","c_sexr","Males per 100 females"],["elec","c_elec","Electricity as main lighting"],["wood","c_wood","Cooking with firewood"],["notoil","c_notoil","No toilet at home"]];
 function renderC17(){ const sel=$("#c17Sel"), bs=$("#c17Base"); if(!sel||!D||!GEO) return;
@@ -5059,6 +5022,44 @@ const h17All=()=>Object.keys(D.inds).filter(c=>c.startsWith("h17_")).flatMap(c=>
 const c17All=()=>h17All().concat(C17.flatMap(([k,c23,lab])=>GEO.features.flatMap((g,i)=>{ const a=D.vals[i]&&D.vals[i]["c17_"+k], b=D.vals[i]&&D.vals[i][c23]; return a&&b?[R("Census 2017 vs 2023 by district",lab,g.properties.n+", "+g.properties.p,"2017",a[0],D.inds["c17_"+k].unit,"PBS Census 2017 district tables"),R("Census 2017 vs 2023 by district",lab,g.properties.n+", "+g.properties.p,"2023",b[0],D.inds["c17_"+k].unit,"PBS Census 2023","","boundary unchanged since 2017")]:[]; }))
   .concat(C17.flatMap(([k,c23,lab])=>Object.keys(D.prov["c17_"+k]||{}).flatMap(p=>[R("Census 2017 vs 2023 by province",lab,p,"2017",D.prov["c17_"+k][p],D.inds["c17_"+k].unit,"PBS Census 2017"),R("Census 2017 vs 2023 by province",lab,p,"2023",(D.prov[c23]||{})[p],D.inds["c17_"+k].unit,"PBS Census 2023")]))));
 //c17-js-end
+//teh-js
+const THM=[["lit","Literacy, 10+","%",false],["litf","Women's literacy, 10+","%",false],["gap","Literacy gap, men minus women","pts",true],["old60","People aged 60 and over","%",null],
+ ["kids","Children under 15","%",null],["grow","Population growth, 2017-23","% a year",null],["pop","Population, 2023","people",null],["dens","People per sq km","",null],["urb","Urban population","%",null],
+ ["hh","Average household size","persons",null],["sexr","Males per 100 females","",null],["pacca","Pacca (brick or concrete) homes","% of households",false],["elec","Electricity as main lighting","% of households",false],
+ ["solar","Solar panels as main lighting","% of households",null],["wood","Firewood for cooking","% of households",true],["water","Drinking water inside the home","% of households",false],["notoil","No toilet","% of households",true]];
+let TEH=null, THSEL=null, thLoading=null;
+function loadTeh(){ if(TEH) return Promise.resolve(TEH); if(!thLoading) thLoading=fetch("tehsils.json").then(r=>r.json()).then(j=>{ TEH=j; REG.tehsils=thReg; return j; }); return thLoading; }
+window.loadTeh=loadTeh;
+function thFmt(v,u){ if(v==null) return "no data"; if(u==="people") return Math.round(v).toLocaleString(); if(u==="persons") return v.toFixed(1); return (Math.abs(v)>=100?Math.round(v).toLocaleString():v.toFixed(1))+(u.startsWith("%")?"%":u==="pts"?" pts":""); }
+function renderTeh(){ const sel=$("#thSel"); if(!sel) return;
+  if(!sel.options.length){ sel.innerHTML=THM.map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join(""); sel.value="old60"; sel.onchange=renderTeh; $("#thProv").onchange=()=>{ THSEL=null; renderTeh(); };
+    $("#thQ").oninput=e=>{ const q=e.target.value.trim().toLowerCase(); if(!TEH||q.length<3) return; const f=TEH.features.find(f=>(f.properties.n+" ("+f.properties.d+")").toLowerCase()===q)||TEH.features.find(f=>f.properties.n.toLowerCase().startsWith(q)&&f.properties.lit!=null); if(f){ THSEL=f.properties.id; renderTeh(); } }; }
+  if(!TEH){ loadTeh().then(()=>{ $("#thList").innerHTML=TEH.features.filter(f=>f.properties.lit!=null).map(f=>`<option value="${esc(f.properties.n+" ("+f.properties.d+")")}">`).join(""); renderTeh(); }); return; }
+  const k=sel.value, M=THM.find(m=>m[0]===k), pv=$("#thProv").value, hb=M[3];
+  const feats=TEH.features, inP=f=>!pv||f.properties.p===pv, vals=feats.filter(f=>inP(f)&&f.properties[k]!=null);
+  const v=vals.map(f=>f.properties[k]).sort((a,b)=>a-b), q=[.2,.4,.6,.8].map(p=>d3.quantile(v,p));
+  const pal=(hb===true?["--c1","--c2","--c3","--c4","--c5"]:hb===false?["--c5","--c4","--c3","--c2","--c1"]:["--t1","--t2","--t3","--t4","--t5"]).map(css);
+  const col=x=>pal[q.filter(t=>x>t).length];
+  const sv=d3.select("#thMap"); sv.selectAll("*").remove(); const W=640,H=600;
+  const fit={type:"FeatureCollection",features:pv?feats.filter(inP):feats.filter(f=>f.properties.p!=="Azad Jammu & Kashmir"&&f.properties.p!=="Gilgit-Baltistan")};
+  const pr=d3.geoMercator().fitExtent([[6,6],[W-6,H-6]],fit), pth=d3.geoPath(pr);
+  sv.append("g").selectAll("path").data(feats).join("path").attr("d",pth).attr("stroke",css("--sheet")).attr("stroke-width",.35)
+    .attr("fill",f=>!inP(f)?css("--rule"):f.properties[k]==null?css("--nodata"):col(f.properties[k])).attr("opacity",f=>inP(f)?1:.35).classed("on",f=>f.properties.id===THSEL)
+    .on("mousemove",(e,f)=>{ const p=f.properties; tip.innerHTML=`${thLab(p)}<br>${esc(M[1])}: ${thFmt(p[k],M[2])}`; tip.hidden=false; tip.style.left=Math.min(e.clientX+14,innerWidth-250)+"px"; tip.style.top=(e.clientY+14)+"px"; })
+    .on("mouseleave",tipOff).on("click",(e,f)=>{ if(f.properties[k]!=null){ THSEL=f.properties.id; renderTeh(); } });
+  sv.select("path.on").raise();
+  $("#thTitle").textContent=`${M[1]} across tehsils${pv?" of "+pv:" of Pakistan"}`;
+  $("#thLeg").innerHTML=`<span>${thFmt(v[0],M[2])}</span><span class="bar">${pal.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span>${thFmt(v.at(-1),M[2])}</span>`;
+  const rk=[...vals].sort((a,b)=>b.properties[k]-a.properties[k]), pos=id=>rk.findIndex(f=>f.properties.id===id)+1;
+  const row=(f)=>`<tr><td>${pos(f.properties.id)}. ${esc(f.properties.n)}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(f.properties.d)}</small></td><td style="text-align:right">${thFmt(f.properties[k],M[2])}</td></tr>`;
+  $("#thTop").innerHTML=rk.slice(0,10).map(row).join(""); $("#thBot").innerHTML=rk.slice(-10).reverse().map(row).join("");
+  $("#thTopH").textContent=`Highest 10 of ${rk.length}`; $("#thBotH").textContent="Lowest 10";
+  const s=THSEL&&feats.find(f=>f.properties.id===THSEL);
+  $("#thCard").innerHTML=s?`<b style="font-size:15px;color:var(--ink)">${esc(s.properties.n)}</b> ${s.properties.of?"":esc(s.properties.t.toLowerCase())+", "}${esc(s.properties.d)} district${s.properties.of?`<br><small>${esc(s.properties.of.join(", "))}</small>`:""}<br>${esc(M[1])}: <b>${thFmt(s.properties[k],M[2])}</b>, ${pos(s.properties.id)?ordinal(pos(s.properties.id))+" of "+rk.length:"not ranked"}<br><span style="color:var(--muted)">Literacy ${thFmt(s.properties.lit,"%")} · women ${thFmt(s.properties.litf,"%")} · 60+ ${thFmt(s.properties.old60,"%")} · pacca homes ${thFmt(s.properties.pacca,"%")} · ${thFmt(s.properties.pop,"people")} people</span>`:"Tap a tehsil for its figures.";
+}
+const thLab=p=>p.of?`<b>${esc(p.n)}</b><br><small>${esc(p.of.join(", "))}</small>`:`<b>${esc(p.n)}</b> ${esc(p.t.toLowerCase())}, ${esc(p.d)}`;
+const thReg=()=>!TEH?[]:TEH.features.filter(f=>f.properties.lit!=null).flatMap(f=>THM.filter(m=>f.properties[m[0]]!=null).map(m=>R("Census 2023 by tehsil",m[1],f.properties.n+" "+f.properties.t.toLowerCase()+", "+f.properties.d+" district, "+f.properties.p,"2023",f.properties[m[0]],m[2],"PBS Census 2023 tehsil tables")));
+//teh-js-end
 function renderCS(){
   if(!GEO||!D||!$("#bvX")) return;
   tiles("#csTiles",[["People in areas the 2022 floods covered","32.7m","about 2.9 million households of them in homes not built of brick or concrete",""],
