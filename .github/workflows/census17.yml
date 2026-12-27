@@ -10,6 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -q poppler-utils
+      - run: sudo apt-get install -y -q poppler-utils && pip install pandas openpyxl
       - run: timeout 60m python3 tools/census17_fetch.py || true
       - run: 'bash tools/commit.sh "Data: Census 2017 district housing tables"'

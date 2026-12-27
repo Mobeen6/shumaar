@@ -15,7 +15,8 @@ polys = [shape(f["geometry"]) for f in G["features"]]
 tree = STRtree(polys)
 def grid(sec, y):
     u = f"{B}/{sec}/emi_nc/EDGAR_2026_GHG_GWP_100_AR5_GHG_{y}_{sec}_emi_nc.zip"
-    b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=300).read()
+    r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=300); b = r.read()
+    if b[:2] != b"PK": raise ValueError(f"not a zip from {r.geturl()}: {b[:80]!r}")
     z = zipfile.ZipFile(io.BytesIO(b)); nc = [n for n in z.namelist() if n.endswith(".nc")][0]
     open("/tmp/e.nc", "wb").write(z.read(nc))
     ds = xr.open_dataset("/tmp/e.nc"); v = [k for k in ds.data_vars][0]
