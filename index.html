@@ -4020,8 +4020,8 @@ function drawStopGo(e){
   [-8,-4,0,4].forEach(t=>{sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",yc(t)).attr("y2",yc(t)).attr("stroke-opacity",t===0?1:.5);sv.append("text").attr("x",pd.l-6).attr("y",yc(t)+4).attr("text-anchor","end").text(t);});
   sv.append("text").attr("x",pd.l).attr("y",12).style("fill",css("--ink")).text("GDP growth, %");
   sv.append("text").attr("x",pd.l).attr("y",yc(4)-8).style("fill",css("--ink")).text("Current account, % of GDP");
-  sv.append("g").selectAll("rect").data(e.growth).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>yg(Math.max(0,v))).attr("height",v=>Math.abs(yg(v)-yg(0))).attr("fill",v=>css(v>=6?"--accent":"--t3")).attr("rx",1);
-  sv.append("g").selectAll("rect").data(e.ca).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>yc(Math.max(0,v))).attr("height",v=>Math.abs(yc(v)-yc(0))).attr("fill",v=>css(v<-4?"--bad":v<0?"--c3":"--good")).attr("rx",1);
+  sv.append("g").selectAll("rect").data(e.growth.map(v=>v??0)).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>yg(Math.max(0,v))).attr("height",v=>Math.abs(yg(v)-yg(0))).attr("fill",v=>css(v>=6?"--accent":"--t3")).attr("rx",1);
+  sv.append("g").selectAll("rect").data(e.ca.map(v=>v??0)).join("rect").attr("x",(v,j)=>x(yrs[j])).attr("width",x.bandwidth()).attr("y",v=>yc(Math.max(0,v))).attr("height",v=>Math.abs(yc(v)-yc(0))).attr("fill",v=>css(v<-4?"--bad":v<0?"--c3":"--good")).attr("rx",1);
   yrs.filter(t=>t%(yrs.length>45?10:5)===0).forEach(t=>sv.append("text").attr("x",x(t)+x.bandwidth()/2).attr("y",H-26).attr("text-anchor","middle").text(t));
   [[2008,"2008 crisis"],[2018,"2018-19"],[2023,"2022-23"]].forEach(([yr,l])=>{const cx=x(yr)+x.bandwidth()/2; sv.append("text").attr("x",cx).attr("y",H-6).attr("text-anchor","middle").style("font-size","9.5px").style("fill",css("--bad")).text(l);});
   hoverX(sv,yrs,bandX(x,pd.l,W-pd.r),spanY(H-pd.b,pd.t),[{n:"GDP growth",v:e.growth,c:"--accent",ys:yg},{n:"Current account, % of GDP",v:e.ca,c:"--bad",ys:yc}],{unit:"%"});
