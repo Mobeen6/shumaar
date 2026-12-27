@@ -6,7 +6,7 @@ import xarray as xr
 from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 B = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/EDGAR/datasets/EDGAR_2026_GHG/GWP_100_AR5_GHG"
-YEARS = [2015, 2020, 2024]
+YEARS = [2015, 2020, 2025]
 SECT = {"TOTALS": "TOTALS", "ENE": "power", "IND": "industry", "ENF": "livestock", "MNM": "livestock", "AGS": "farm soils",
         "AWB": "farm soils", "RCO": "buildings", "TRO": "road transport"}
 os.makedirs("data_raw/edgar", exist_ok=True)
@@ -15,8 +15,13 @@ polys = [shape(f["geometry"]) for f in G["features"]]
 tree = STRtree(polys)
 def grid(sec, y):
     u = f"{B}/{sec}/emi_nc/EDGAR_2026_GHG_GWP_100_AR5_GHG_{y}_{sec}_emi_nc.zip"
-    r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=300); b = r.read()
-    if b[:2] != b"PK": raise ValueError(f"not a zip from {r.geturl()}: {b[:80]!r}")
+    import time, subprocess
+    for k in range(4):
+        out = subprocess.run(["curl", "-sSL", "--retry", "3", "-A", "Mozilla/5.0", "-o", "/tmp/e.zip", "-w", "%{http_code} %{url_effective}", u], capture_output=True, text=True)
+        b = open("/tmp/e.zip", "rb").read() if os.path.exists("/tmp/e.zip") else b""
+        if b[:2] == b"PK": break
+        print("retry", k, out.stdout, out.stderr[:200], flush=True); time.sleep(60 * (k + 1)) if k < 3 else None
+    if b[:2] != b"PK": raise ValueError(f"not a zip: {out.stdout}")
     z = zipfile.ZipFile(io.BytesIO(b)); nc = [n for n in z.namelist() if n.endswith(".nc")][0]
     open("/tmp/e.nc", "wb").write(z.read(nc))
     ds = xr.open_dataset("/tmp/e.nc"); v = [k for k in ds.data_vars][0]
@@ -26,7 +31,10 @@ cell = None; rows = []
 for y in YEARS:
     for sec, grp in SECT.items():
         try: da = grid(sec, y)
-        except Exception as e: print("fail", sec, y, e, flush=True); continue
+        except Exception as e:
+            print("fail", sec, y, e, flush=True)
+            if cell is None: sys.exit("EDGAR server not serving files; stopping")
+            continue
         if cell is None:
             lat, lon = da.lat.values, da.lon.values; cell = {}
             for i, la in enumerate(lat):
