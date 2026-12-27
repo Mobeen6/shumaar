@@ -2330,6 +2330,14 @@ form.ask{position:relative}
       <div class="chips" style="margin-top:10px"><button class="chip" data-mapgo="oosc">Out of school on the map</button></div></div>
   </div>
   <p class="note" id="mvNote"></p>
+<!--c17-start--><div class="panel" id="s-c17"><p class="maptitle">Census to census, 2017 to 2023</p>
+    <p class="note" style="margin:2px 0 10px">Two full counts six years apart, so there is no sampling error. Only the 116 districts whose boundaries did not change are compared; split or redrawn districts are left out.</p>
+    <div class="mapctl" style="margin-bottom:12px"><label for="c17Sel">Measure<select id="c17Sel"></select></label></div>
+    <div class="tiles" id="c17Tiles"></div>
+    <div class="nltab-wrap"><table class="nltab mvtab" id="c17Tab"></table></div>
+    <div class="chips" style="margin-top:10px"><button type="button" class="chip" id="c17Map">The change on the map</button><button type="button" class="chip" id="c17Map17">2017 on the map</button></div>
+    <p class="src-line">Source: PBS, Population and Housing Census 2017 district tables (digitised by the pakistan_census project; literacy matches PBS's published totals) and Census 2023 district results. Shares computed from counts.</p></div>
+<!--c17-end-->
   <div class="panel" id="s-provgap"><p class="maptitle">Inside each province: the least literate fifth against the most literate fifth</p>
     <p class="note" style="margin:2px 0 10px">Literacy 10+, %. Each district counts by its 2023 population; lines show the average for the fifth of the province's people living in its least literate and its most literate districts. Survey rounds 2006-07 to 2019-20; the last point is Census 2023, a full count.</p>
     <div class="spgrid" id="spGrid"></div>
@@ -4927,6 +4935,27 @@ function renderBV(){
   const both=fs.filter(g=>cell[g.id][0]===2&&cell[g.id][1]===2).sort((a,b)=>(csVal(b.id,"c_pop")||0)-(csVal(a.id,"c_pop")||0));
   $("#bvBoth").innerHTML=`<b>High on both (${both.length} of ${fs.length} districts)</b><br>${both.slice(0,14).map(g=>esc(g.properties.n)).join(", ")}${both.length>14?"…":""}`;
 }
+//c17-js
+const C17=[["lit","c_lit","Literacy, 10+"],["litf","c_litf","Women's literacy, 10+"],["litgap","c_litgap","Literacy gap, men minus women"],["urb","c_urb","Urban population"],["kids","c_kids","Children under 15"],["old","c_old","People 65 and over"],["hh","c_hh","Average household size"],["sexr","c_sexr","Males per 100 females"]];
+function renderC17(){ const sel=$("#c17Sel"); if(!sel||!D||!GEO) return;
+  if(!sel.options.length){ REG.c17all=c17All; sel.innerHTML=C17.map(([k,,l])=>`<option value="${k}">${esc(l)}</option>`).join(""); sel.onchange=renderC17;
+    $("#c17Map").onclick=()=>{ showView("districts"); setMap({code:"ch_"+sel.value}); }; $("#c17Map17").onclick=()=>{ showView("districts"); setMap({code:"c17_"+sel.value}); }; }
+  const k=sel.value, [,c23,lab]=C17.find(x=>x[0]===k), hb=D.inds["ch_"+k].hb, dp=k==="hh"?2:1, pts=k==="hh"||k==="sexr"?"":" pts";
+  const rows=GEO.features.map((g,i)=>{ const a=D.vals[i]&&D.vals[i]["c17_"+k], b=D.vals[i]&&D.vals[i][c23], d=D.vals[i]&&D.vals[i]["ch_"+k]; return a&&b&&d?[g.properties.n,g.properties.p,a[0],b[0],d[0]]:null; }).filter(Boolean);
+  const good=d=>hb===false?d>0:hb===true?d<0:null, nGood=rows.filter(r=>good(r[4])).length, nUp=rows.filter(r=>r[4]>0).length;
+  const p17=D.prov["c17_"+k]||{}, p23=D.prov[c23]||{}, f=v=>v==null?"–":(+v).toFixed(dp), sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(dp);
+  const byD=[...rows].sort((a,b)=>b[4]-a[4]);
+  tiles("#c17Tiles",[[`Pakistan, ${lab.toLowerCase()}`,`${f(p17.Pakistan)} → ${f(p23.Pakistan)}`,`2017 to 2023, ${sg(p23.Pakistan-p17.Pakistan)}${pts}`,""],
+    hb==null?["Districts where it rose",`${nUp} of ${rows.length}`,"comparable districts",""]:["Districts that improved",`${nGood} of ${rows.length}`,"comparable districts",""],
+    ["Biggest rise",esc(byD[0][0]),`${sg(byD[0][4])}${pts}, ${esc(byD[0][1])}`,""],["Biggest fall",esc(byD.at(-1)[0]),`${sg(byD.at(-1)[4])}${pts}, ${esc(byD.at(-1)[1])}`,""]]);
+  const td=d=>{ const g=good(d); return `<td class="${g==null?"ns":g?"up":"dn"}">${sg(d)}</td>`; };
+  const row=r=>`<tr><td>${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(r[1])}</small></td><td>${f(r[2])}</td><td>${f(r[3])}</td>${td(r[4])}</tr>`;
+  $("#c17Tab").innerHTML=`<thead><tr><th>District</th><th>2017</th><th>2023</th><th>Change</th></tr></thead><tbody><tr class="mvh"><td colspan="4">Biggest rises</td></tr>${byD.slice(0,8).map(row).join("")}<tr class="mvh"><td colspan="4">Biggest falls</td></tr>${byD.slice(-8).reverse().map(row).join("")}</tbody>`;
+  REG.c17=()=>rows.flatMap(r=>[R("Census 2017 and 2023 by district",lab,r[0]+", "+r[1],"2017",r[2],D.inds["c17_"+k].unit,"PBS Census 2017 and 2023"),R("Census 2017 and 2023 by district",lab,r[0]+", "+r[1],"2023",r[3],D.inds["c17_"+k].unit,"PBS Census 2017 and 2023")]);
+}
+const c17All=()=>C17.flatMap(([k,c23,lab])=>GEO.features.flatMap((g,i)=>{ const a=D.vals[i]&&D.vals[i]["c17_"+k], b=D.vals[i]&&D.vals[i][c23]; return a&&b?[R("Census 2017 vs 2023 by district",lab,g.properties.n+", "+g.properties.p,"2017",a[0],D.inds["c17_"+k].unit,"PBS Census 2017 district tables"),R("Census 2017 vs 2023 by district",lab,g.properties.n+", "+g.properties.p,"2023",b[0],D.inds["c17_"+k].unit,"PBS Census 2023","","boundary unchanged since 2017")]:[]; }))
+  .concat(C17.flatMap(([k,c23,lab])=>Object.keys(D.prov["c17_"+k]||{}).flatMap(p=>[R("Census 2017 vs 2023 by province",lab,p,"2017",D.prov["c17_"+k][p],D.inds["c17_"+k].unit,"PBS Census 2017"),R("Census 2017 vs 2023 by province",lab,p,"2023",(D.prov[c23]||{})[p],D.inds["c17_"+k].unit,"PBS Census 2023")])));
+//c17-js-end
 function renderCS(){
   if(!GEO||!D||!$("#bvX")) return;
   tiles("#csTiles",[["People in areas the 2022 floods covered","32.7m","about 2.9 million households of them in homes not built of brick or concrete",""],
@@ -6450,7 +6479,7 @@ Promise.all([fetch("districts.geojson").then(r=>r.json()),fetch("districts.json"
   const provs=["All",...new Set(GEO.features.map(f=>f.properties.p))].filter(p=>p==="All"||["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad ICT","Azad Jammu & Kashmir","Gilgit-Baltistan"].includes(p));
   $("#mProv").innerHTML=provs.map(p=>`<option value="${p}">${p==="All"?"All of Pakistan":p}</option>`).join("");
   patterns();
-  renderClimRisk(); renderPMap(); renderNutDist(); renderDProfile(); try{ renderCon(); }catch(e){ console.error(e); } try{ renderCS(); }catch(e){ console.error(e); } renderAccess(); renderDurables(); renderAgMap(); renderFloodMap();
+  renderClimRisk(); renderPMap(); renderNutDist(); renderDProfile(); try{ renderCon(); }catch(e){ console.error(e); } try{ renderCS(); }catch(e){ console.error(e); } try{ renderC17(); }catch(e){ console.error(e); } renderAccess(); renderDurables(); renderAgMap(); renderFloodMap();
   const start=GEO.features.find(f=>f.properties.n==="Rajanpur"); setMap({code:"imm",exp:true,sel:start?start.id:null}); routeHash(); renderCompare();
 }).catch(err=>{ console.error(err); $("#mapTitle").textContent="District data could not be loaded."; });
 fetch("peers.json").then(r=>r.json()).then(p=>{ PEER=p;
