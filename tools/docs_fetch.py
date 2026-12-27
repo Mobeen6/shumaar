@@ -64,6 +64,18 @@ U['pbs_crime_district_balochistan.xlsx']=['https://www.pbs.gov.pk/wp-content/upl
 U['pbs_crime_district_punjab.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Punjab.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/Punjab-1.xlsx']
 U['pbs_crime_district_sindh.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh-1.xlsx']
 U['pbs_crime_district_kp.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/KP.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/KPK.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/Khyber-Pakhtunkhwa.xlsx']
+
+# PBS Census 2023 district tables (district and tehsil rows) for the tehsil map: tables 1, 5, 12, 20-24
+for n in [1, 5, 12, 20, 21, 22, 23, 24, 25]:
+    for pv in ["punjab", "kp", "sindh", "balochistan"]:
+        for ext in ["xlsx", "pdf"]:
+            U[f"census23_table_{n}_{pv}_districts.{ext}"] = [f"https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_{n}_{pv}_districts.{ext}",
+                f"https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_{n}_{pv}_districts.{ext}",
+                f"https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_{n}_{pv}_districts.{ext}"]
+    for ext in ["xlsx", "pdf"]:
+        U[f"census23_table_{n}_islamabad.{ext}"] = [f"https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_{n}_islamabad.{ext}",
+            f"https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_{n}_islamabad.{ext}"]
+U["census23_table_21_punjab_districts.pdf"].append("https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_21_pnujab_districts.pdf")
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
@@ -79,3 +91,33 @@ for fn,us in U.items():
             else:
                 shutil.move(tmp,f'{D}/{fn}'); log(f'ok {fn} {n}')
             break
+
+# Crawl index pages for linked tables (primary sources for the farming, tehsil-boundary and trade panels)
+import re, html as H
+CRAWL = [("https://www.pbs.gov.pk/agriculture-census/", "data_raw/agcensus24", r"\.(pdf|xlsx|xls)$"),
+         ("https://www.sbp.org.pk/economic-data/agriculture-credit-data-district-wise", "data_raw/sbp_agcredit", r"\.(pdf|xlsx|xls)$"),
+         ("https://data.humdata.org/dataset/cod-ab-pak", "data_raw/ocha_cod_ab", r"\.(zip|json|geojson)(\?|$)"),
+         ("https://www.pbs.gov.pk/trade-detail/", "data_raw/pbs_trade", r"\.(pdf|xlsx|xls|zip)$"),
+         ("https://www.pbs.gov.pk/external-trade-statistics/", "data_raw/pbs_trade", r"\.(pdf|xlsx|xls|zip)$")]
+only_crawl = os.environ.get("CRAWL_ONLY")
+for page, dd, pat in CRAWL:
+    if only_crawl and only_crawl not in page: continue
+    os.makedirs(dd, exist_ok=True)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(page, headers=HDR), timeout=120) as r: htm = r.read().decode("utf8", "ignore")
+        open(f"{dd}/_index.html", "w").write(htm)
+    except Exception as e: log(f"crawl fail {page} {e}"); continue
+    links = sorted({urllib.parse.urljoin(page, H.unescape(h)) for h in re.findall(r'href=["\']([^"\']+)["\']', htm)})
+    links = [u for u in links if re.search(pat, u.split("#")[0], re.I)]
+    log(f"crawl {page}: {len(links)} files")
+    for u in links:
+        name = re.sub(r"[^A-Za-z0-9._-]", "_", urllib.parse.unquote(u.split("?")[0].rstrip("/").rsplit("/", 1)[-1]))[-120:]
+        dest = f"{dd}/{name}"
+        if os.path.exists(dest): continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(u, safe=":/?=&%"), headers=HDR), timeout=300) as r, open(dest, "wb") as f: shutil.copyfileobj(r, f, 1 << 20)
+            if os.path.getsize(dest) > 95e6: os.remove(dest); log(f"too big {u}"); continue
+            log(f"ok {dest} {os.path.getsize(dest)}")
+        except Exception as e:
+            log(f"fail {u} {e}")
+            if os.path.exists(dest): os.remove(dest)
