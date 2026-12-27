@@ -13,11 +13,11 @@ SECTIONS = [
   ("People", ["c_pop", "c_grow", "c_urb", "c_hh", "c_kids", "c_old", "c_sexr", "c_abroad"]),
   ("Schooling", ["c_lit", "c_litf", "c_litgap", "ch_lit", "oosc"]),
   ("Health", ["imm", "n_stunt", "a_hm60", "c_dis"]),
-  ("Homes and services", ["c_pacca", "c_elec", "c_solar", "c_gas", "c_wood", "c_water", "c_notoil", "c_net"]),
+  ("Homes and services", ["c_pacca", "c_elec", "ch_elec", "c_solar", "c_gas", "c_wood", "ch_wood", "c_water", "c_notoil", "ch_notoil", "c_net"]),
   ("Poverty and income", ["mpi_h", "rwi", "nl_pc"]),
   ("Climate and hazards", ["ht_n30", "pm_d55", "fl_pop", "hz_n"]),
   ("Farming", ["ag_farms", "ag_size", "ag_small", "ag_irr", "cr_farm"]),
-  ("Courts", ["ct24"]),
+  ("Courts and crime", ["ct24", "ct_clr", "cr_mur", "crm_all", "crm_kid", "crm_rob", "crm_mvt"]),
 ]
 def val(i, k):
     v = D["vals"].get(str(i), {}).get(k)
