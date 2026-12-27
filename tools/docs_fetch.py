@@ -9,7 +9,7 @@ def fetch(u,dest):
     u=urllib.parse.quote(u,safe=':/?=&%')
     try:
         with urllib.request.urlopen(urllib.request.Request(u,headers=HDR),timeout=120) as r, open(dest,'wb') as f: shutil.copyfileobj(r,f,1<<20)
-        with open(dest,'rb') as f: h=f.read(4); ok=h==b'%PDF' or (dest.endswith('.xlsx') and h[:2]==b'PK') or (dest.endswith('.html') and h[:1] in (b'<',b'\n',b' '))
+        with open(dest,'rb') as f: h=f.read(4); ok=h==b'%PDF' or (dest.endswith('.xlsx') and h[:2]==b'PK') or (dest.endswith('.xls') and h[:4]==b'\xd0\xcf\x11\xe0') or (dest.endswith('.html') and h[:1] in (b'<',b'\n',b' '))
         if not ok: os.remove(dest)
         return ok
     except Exception as e:
@@ -54,10 +54,10 @@ U['wiki_2024_pak_election.html']=['https://en.wikipedia.org/wiki/2024_Pakistani_
 # IMF tracker: EFF third review staff report (May 2026), Table 1 QPCs/ITs
 U['imf_cr_26_101_third_review.pdf']=['https://www.imf.org/-/media/files/publications/cr/2026/english/1pakea2026001.pdf','https://www.finance.gov.pk/mefp/imf_country_report_may2026.pdf']
 # Justice: LJCP Judicial Statistics of Pakistan (annual) and bi-annual reports; PBS social statistics index (crime tables)
-U['ljcp_js_2024.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/6880(25)Judicial Statistics 2024.pdf']
-U['ljcp_js_2023.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/F1669(24)Judicial Statistics 2023.pdf']
-U['ljcp_biannual_2024h1.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/3bar (2).pdf']
-U['ljcp_biannual_2023h2.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/bar.pdf']
+# unreachable from GitHub runners: U['ljcp_js_2024.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/6880(25)Judicial Statistics 2024.pdf']
+# unreachable from GitHub runners: U['ljcp_js_2023.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/F1669(24)Judicial Statistics 2023.pdf']
+# unreachable from GitHub runners: U['ljcp_biannual_2024h1.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/3bar (2).pdf']
+# unreachable from GitHub runners: U['ljcp_biannual_2023h2.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/bar.pdf']
 U['pbs_crime_by_province.pdf']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Crime-by-Type-by-Provinces.pdf']
 U['pbs_crime_by_province.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Crime-by-Type-by-Provinces.xlsx']
 U['pbs_crime_district_balochistan.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Baloch.xlsx']
@@ -76,6 +76,13 @@ for n in [1, 5, 12, 20, 21, 22, 23, 24, 25]:
         U[f"census23_table_{n}_islamabad.{ext}"] = [f"https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_{n}_islamabad.{ext}",
             f"https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_{n}_islamabad.{ext}"]
 U["census23_table_21_punjab_districts.pdf"].append("https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_21_pnujab_districts.pdf")
+
+# SBP Agriculture Credit Data - District Wise, full fiscal-year (July-June) releases
+for y in range(2018, 2027):
+    for ext in ["xlsx", "xls", "pdf"]:
+        U[f"sbp_agcredit_jul_jun_{y}.{ext}"] = [f"https://www.sbp.org.pk/acd/DWS-Jul-Jun-{y}.{ext}", f"https://www.sbp.org.pk/acd/DWD-Jul-Jun-{y}.{ext}",
+            f"https://www.sbp.org.pk/acd/DWD-Jun-{y}.{ext}", f"https://www.sbp.org.pk/acd/DWS-Jun-{y}.{ext}", f"https://www.sbp.org.pk/acd/DWD-June-{y}.{ext}",
+            f"https://www.sbp.org.pk/acd/DWS-Jul-June-{y}.{ext}", f"https://www.sbp.org.pk/acd/{y}/DWS-Jul-Jun-{y}.{ext}"]
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
@@ -98,7 +105,9 @@ CRAWL = [("https://www.pbs.gov.pk/agriculture-census/", "data_raw/agcensus24", r
          ("https://www.sbp.org.pk/economic-data/agriculture-credit-data-district-wise", "data_raw/sbp_agcredit", r"\.(pdf|xlsx|xls)$"),
          ("https://data.humdata.org/dataset/cod-ab-pak", "data_raw/ocha_cod_ab", r"\.(zip|json|geojson)(\?|$)"),
          ("https://www.pbs.gov.pk/trade-detail/", "data_raw/pbs_trade", r"\.(pdf|xlsx|xls|zip)$"),
-         ("https://www.pbs.gov.pk/external-trade-statistics/", "data_raw/pbs_trade", r"\.(pdf|xlsx|xls|zip)$")]
+         ("https://www.pbs.gov.pk/external-trade-statistics/", "data_raw/pbs_trade", r"\.(xlsx|xls|zip)$"),
+         ("https://www.pbs.gov.pk/content/time-series-data-historical-data-8-digit-level", "data_raw/pbs_trade_hist", r"\.(xlsx|xls|zip|pdf)$"),
+         ("https://www.pbs.gov.pk/time-series-data-historical-data-8-digit-level/", "data_raw/pbs_trade_hist", r"\.(xlsx|xls|zip|pdf)$")]
 only_crawl = os.environ.get("CRAWL_ONLY")
 for page, dd, pat in CRAWL:
     if only_crawl and only_crawl not in page: continue
@@ -121,3 +130,31 @@ for page, dd, pat in CRAWL:
         except Exception as e:
             log(f"fail {u} {e}")
             if os.path.exists(dest): os.remove(dest)
+
+# OCHA COD-AB boundaries for Pakistan (tehsils = admin level 3), via HDX's CKAN API
+import json as _json
+try:
+    od = "data_raw/ocha_cod_ab"; os.makedirs(od, exist_ok=True)
+    with urllib.request.urlopen(urllib.request.Request("https://data.humdata.org/api/3/action/package_show?id=cod-ab-pak", headers=HDR), timeout=120) as r: pk = _json.load(r)
+    _json.dump(pk, open(f"{od}/package.json", "w"), indent=1)
+    for res in pk["result"]["resources"]:
+        u, nm = res.get("url", ""), res.get("name", "")
+        log(f"hdx resource {nm} {res.get('format')} {res.get('size')} {u}")
+        if not re.search(r"geojson|shp|gdb|gpkg|zip", (nm + u).lower()): continue
+        dest = f"{od}/" + re.sub(r"[^A-Za-z0-9._-]", "_", urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1]))[-100:]
+        if os.path.exists(dest): continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=HDR), timeout=600) as r, open(dest, "wb") as f: shutil.copyfileobj(r, f, 1 << 20)
+            sz = os.path.getsize(dest)
+            if sz > 95e6:
+                # keep only admin-3 layers from a large zip
+                import zipfile
+                with zipfile.ZipFile(dest) as z:
+                    for n in z.namelist():
+                        if re.search(r"adm3", n, re.I): z.extract(n, od)
+                os.remove(dest); log(f"extracted adm3 from {u}")
+            else: log(f"ok {dest} {sz}")
+        except Exception as e:
+            log(f"fail {u} {e}")
+            if os.path.exists(dest): os.remove(dest)
+except Exception as e: log(f"hdx fail {e}")
