@@ -9,7 +9,7 @@ def fetch(u,dest):
     u=urllib.parse.quote(u,safe=':/?=&%')
     try:
         with urllib.request.urlopen(urllib.request.Request(u,headers=HDR),timeout=120) as r, open(dest,'wb') as f: shutil.copyfileobj(r,f,1<<20)
-        with open(dest,'rb') as f: h=f.read(4); ok=h==b'%PDF' or (dest.endswith('.xlsx') and h[:2]==b'PK') or (dest.endswith('.xls') and h[:4]==b'\xd0\xcf\x11\xe0') or (dest.endswith('.html') and h[:1] in (b'<',b'\n',b' '))
+        with open(dest,'rb') as f: h=f.read(4); ok=h==b'%PDF' or (dest.endswith('.txt') and h[:1] not in (b'<',)) or (dest.endswith('.xlsx') and h[:2]==b'PK') or (dest.endswith('.xls') and h[:4]==b'\xd0\xcf\x11\xe0') or (dest.endswith('.html') and h[:1] in (b'<',b'\n',b' '))
         if not ok: os.remove(dest)
         return ok
     except Exception as e:
@@ -83,6 +83,21 @@ for y in range(2018, 2027):
         U[f"sbp_agcredit_jul_jun_{y}.{ext}"] = [f"https://www.sbp.org.pk/acd/DWS-Jul-Jun-{y}.{ext}", f"https://www.sbp.org.pk/acd/DWD-Jul-Jun-{y}.{ext}",
             f"https://www.sbp.org.pk/acd/DWD-Jun-{y}.{ext}", f"https://www.sbp.org.pk/acd/DWS-Jun-{y}.{ext}", f"https://www.sbp.org.pk/acd/DWD-June-{y}.{ext}",
             f"https://www.sbp.org.pk/acd/DWS-Jul-June-{y}.{ext}", f"https://www.sbp.org.pk/acd/{y}/DWS-Jul-Jun-{y}.{ext}"]
+
+# PBS annual "Exports/Imports by commodities and countries" (HS 8-digit, rupees), FY2015-16 to FY2020-21
+B7 = "https://www.pbs.gov.pk/wp-content/uploads/2020/07/"
+for fl, FL in [("exp", "EXPORTS"), ("imp", "IMPORTS")]:
+    for y in range(2015, 2022):
+        yy = f"{y}-{y+1}"; ys = f"{y}-{str(y+1)[2:]}"
+        names = [f"{FL}-BY-COMMODITIES-AND-COUNTRIES-{yy}-1", f"{FL}-BY-COMMODITIES-AND-COUNTRIES-{yy}", f"{FL}-BY-COMMODITIES-AND-COUNTRIES-{ys}",
+                 f"{FL}-BY-COMMODITIES-AND-COUNTRIES-{ys}-1", f"{FL.title()}-by-commodities-and-countries-{yy}", f"{FL.title()}-by-commodities-and-countries-{ys}"]
+        for ext in ["txt", "pdf", "xlsx"]:
+            U[f"pbs_trade_{fl}_hs8_{yy}.{ext}"] = [B7 + n + "." + ext for n in names]
+
+# SBP Annual Report statistical supplement: holding-wise agricultural credit (table 2.8), province-wise (2.7)
+U["sbp_ar_fy25_statistical_supplement.pdf"] = ["https://www.sbp.org.pk/assets/document/publications/reports/annual/aarFY25/Statistical-Supplement/Complete-Statistical-Supplement.pdf"]
+U["sbp_ar_fy20_statistical_supplement.pdf"] = ["https://www.sbp.org.pk/reports/annual/arFY20/Statistical-Supplement/Complete-Statistical-Supplement.pdf", "https://www.sbp.org.pk/reports/annual/arFY20/Statistical-Supplement/Complete.pdf"]
+U["sbp_ar_fy15_statistical_supplement.pdf"] = ["https://www.sbp.org.pk/reports/annual/arFY15/Statistical-Supplement/Complete-Statistical-Supplement.pdf", "https://www.sbp.org.pk/reports/annual/arFY15/Stats/Complete.pdf"]
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
@@ -173,12 +188,14 @@ try:
     _json.dump([u for u in hits], open(f"{sd}/_files.json", "w"), indent=0)
     log(f"sbp catalogue: {len(hits)} candidate files")
     for u in hits:
-        if not re.search(r"dist|dwd|dws", u, re.I): continue
+        if not u.startswith("http") or not re.search(r"dist|dwd|dws|pws|province", u, re.I): continue
         u2 = urllib.parse.urljoin("https://www.sbp.org.pk/", u)
         dest = f"{sd}/" + re.sub(r"[^A-Za-z0-9._-]", "_", urllib.parse.unquote(u2.rsplit("/", 1)[-1]))[-100:]
         if os.path.exists(dest): continue
         try:
             with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(u2, safe=":/?=&%"), headers=HDR), timeout=300) as r, open(dest, "wb") as f: shutil.copyfileobj(r, f, 1 << 20)
+            with open(dest, "rb") as fh: head = fh.read(8)
+            if head[:4] not in (b"%PDF", b"PK\x03\x04", b"\xd0\xcf\x11\xe0"): os.remove(dest); log(f"not a file {u2}"); continue
             log(f"ok {dest} {os.path.getsize(dest)}")
         except Exception as e: log(f"fail {u2} {e}")
 except Exception as e: log(f"sbp catalogue fail {e}")
