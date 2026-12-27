@@ -1430,6 +1430,24 @@ form.ask{position:relative}
       <div id="agInfo"></div>
     </div>
   </div>
+<!--farm-start-->  <h3 class="subh" id="s-farms">Farms and farm credit</h3>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">Who farms, on how much land, and who gets bank credit. The Agricultural Census 2024 counted every farm; the State Bank reports farm loans by district.</p>
+  <div class="tiles" id="fmTiles"></div>
+  <div class="two">
+    <div class="panel"><p class="maptitle">Khyber Pakhtunkhwa has a third of the farms and 4% of the farm credit</p>
+      <p class="note" style="margin:2px 0 10px">Share of Pakistan's farms (Agricultural Census 2024) against share of bank credit to farming (FY2023-24), %.</p>
+      <div id="fmProv"></div></div>
+    <div class="panel"><p class="maptitle">Farm credit by size of holding, Rs billion a year</p>
+      <p class="note" style="margin:2px 0 8px">Loans disbursed, current rupees. Subsistence holdings are the smallest class in SBP's reporting. FY2022-23 is skipped: no district figures were released for it.</p>
+      <svg id="fmCred" class="chart" role="img" aria-label="Farm credit by size of holding"></svg></div>
+  </div>
+  <div class="panel"><p class="maptitle">Districts, ranked</p>
+    <div class="mapctl" style="margin:6px 0 12px"><label for="fmSel">Measure<select id="fmSel"></select></label></div>
+    <div class="two"><div class="nltab-wrap"><table class="nltab" id="fmTop"></table></div><div class="nltab-wrap"><table class="nltab" id="fmBot"></table></div></div>
+    <div class="chips" style="margin-top:10px"><button type="button" class="chip" id="fmMap">On the district map</button></div>
+    <p class="note" id="fmNote"></p></div>
+  <p class="src-line">Source: PBS, Agricultural Census 2024 (district tables, weighted estimates); State Bank of Pakistan, Agriculture Credit Data, district-wise, FY2007-08 to FY2023-24. Both as tabulated by the Pakistan Data Atlas (atlas.adaad.org); shares computed here. 17 districts whose census farm counts look implausibly low are left out of the farm measures.</p>
+<!--farm-end-->
   <h3 class="subh">Wheat: harvest, imports and what is left to eat</h3>
   <div class="two">
     <div class="panel">
@@ -5005,13 +5023,32 @@ function renderDProfile(){
 /* ---------- agriculture ---------- */
 let AG=null, AGSEL="Wheat";
 const AGU={Wheat:["million tonnes",1000,"t/ha"],Rice:["million tonnes (milled)",1000,"t/ha"],Cotton:["million bales",1000,"bales/ha"],Sugarcane:["million tonnes",1000,"t/ha"],Maize:["million tonnes",1000,"t/ha"]};
+//farm-js
+const FMC={fy:["FY08","FY09","FY10","FY11","FY12","FY13","FY14","FY15","FY16","FY17","FY18","FY19","FY20","FY21","FY22","FY24"],
+ subs:[94.9,107.6,103.3,102.2,109.5,116.4,124.4,145.1,152.9,150.7,173.5,179.6,169.9,218.5,264.4,463.8],
+ econ:[37.9,41.0,45.0,50.6,54.3,53.8,54.1,62.4,62.3,67.9,76.3,79.6,73.1,78.7,99.3,169.2],
+ above:[26.9,21.2,23.5,25.9,32.4,29.4,39.1,66.8,90.9,129.5,222.7,323.0,384.2,453.5,359.8,571.9]};
+const FMP=[["Punjab",45.5,73.3],["Sindh",16.4,21.7],["Khyber Pakhtunkhwa",32.2,4.0],["Balochistan",5.7,0.6]];
+const FML=["ag_farms","ag_size","ag_small","ag_tenant","ag_female","ag_irr","ag_tube","ag_int","ag_tract","ag_herd","ag_wheat","cr_farm","cr_small"];
+function renderFarm(){ if(!D||!$("#fmSel")) return; const pk=c=>(D.prov[c]||{}).Pakistan;
+  tiles("#fmTiles",[["Farms, 2024",`${(pk("ag_farms")/1e6).toFixed(1)} m`,`average ${pk("ag_size")} acres`,""],["Under 2.5 acres",`${Math.round(pk("ag_small"))}%`,"of farms",""],
+    ["Run by women",`${pk("ag_female")}%`,"of farms","bad"],["Bank credit to farming",`Rs ${Math.round(pk("cr_farm")).toLocaleString()} bn`,"FY2023-24, up from Rs 160 bn in FY2007-08 (current rupees)",""]]);
+  $("#fmProv").innerHTML=`<div class="bars">${FMP.map(([p,f,c])=>`<span class="lbl">${esc(p)}</span><div class="track" style="display:flex;flex-direction:column;gap:3px;background:none"><div class="fill" style="width:${f}%;opacity:.45"></div><div class="fill" style="width:${c}%"></div></div><span class="val" style="font-size:12px;line-height:1.25">${f}% farms<br><b>${c}% credit</b></span>`).join("")}</div>`;
+  angLine("#fmCred",FMC.fy,[{v:FMC.above,c:"--t5",lab:"Larger holdings"},{v:FMC.subs,c:"--c4",lab:"Subsistence"},{v:FMC.econ,c:"--t3",lab:"Economic"}],{min:0,max:600,every:2,r:118,dots:true,fv:v=>"Rs "+v+" bn"});
+  const sel=$("#fmSel"); if(!sel.options.length){ sel.innerHTML=FML.filter(c=>D.inds[c]).map(c=>`<option value="${c}">${esc(D.inds[c].label.replace(/ \(Agricultural Census 2024\)/,""))}</option>`).join(""); sel.onchange=renderFarm; $("#fmMap").onclick=()=>{ showView("districts"); setMap({code:sel.value}); }; }
+  const c=sel.value, ind=D.inds[c], rows=GEO.features.map((g,i)=>{ const v=D.vals[i]&&D.vals[i][c]; return v?[g.properties.n,g.properties.p,v[0]]:null; }).filter(Boolean).sort((a,b)=>b[2]-a[2]);
+  const t=(L,h)=>`<thead><tr><th>${h}</th><th style="text-align:right">${esc(ind.unit)}</th></tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(r[1])}</small></td><td style="text-align:right">${fmtU(r[2],ind)}</td></tr>`).join("")}</tbody>`;
+  $("#fmTop").innerHTML=t(rows.slice(0,8),"Highest"); $("#fmBot").innerHTML=t(rows.slice(-8).reverse(),"Lowest");
+  $("#fmNote").textContent=`${rows.length} districts. Pakistan: ${pk(c)!=null?fmtU(pk(c),ind):"–"}.`+(c.startsWith("cr_")?" Credit is counted where the lending branch is, so city districts that serve surrounding farms look large.":"");
+}
+//farm-js-end
 function renderAgri(){
   if(!AG) return; const N=AG.nat, fyy=f=>+f.slice(0,4)+1;
   const last=c=>{const n=N[c]; return {p:n.p.at(-1),y:n.y.at(-1),fy:n.fy.at(-1),a:n.a.at(-1)};};
   const w=last("Wheat"), ri=last("Rice"), co=last("Cotton"), w90=N.Wheat.y[0];
   tiles("#agTiles",[["Wheat, 2024-25",`${fmt(w.p/1000)} m t`,`yield ${fmt(w.y)} t/ha, up from ${fmt(w90)} in ${N.Wheat.fy[0]}`,""],["Rice, 2024-25",`${fmt(ri.p/1000)} m t`,`milled; area ${fmt(ri.a/1000)} m ha, a record`,"good"],["Cotton, 2024-25",`${fmt(co.p/1000)} m bales`,`down from ${fmt(Math.max(...N.Cotton.p)/1000)} m at the peak`,"bad"],["Wheat yield vs China",`${fmt(3.23/5.94*100)}%`,"Egypt gets 6.9 t/ha, Pakistan 3.2",""]]);
   $("#agCrops").innerHTML=Object.keys(N).map(c=>`<button class="chip" type="button" data-ag="${c}" aria-pressed="${c===AGSEL}" style="${c===AGSEL?"background:var(--accent);color:#fff;border-color:var(--accent)":""}">${c}</button>`).join("");
-  $("#agCrops").querySelectorAll("[data-ag]").forEach(b=>b.addEventListener("click",()=>{AGSEL=b.dataset.ag; AGD=null; renderAgri();})); setTimeout(()=>{ renderAgMap(); renderWheat(); },0);
+  $("#agCrops").querySelectorAll("[data-ag]").forEach(b=>b.addEventListener("click",()=>{AGSEL=b.dataset.ag; AGD=null; renderAgri();})); setTimeout(()=>{ renderAgMap(); renderWheat(); try{ renderFarm(); }catch(e){ console.error(e); } },0);
   const n=N[AGSEL], u=AGU[AGSEL], yrs=n.fy.map(fyy);
   $("#agT1").textContent=`${AGSEL} production, ${u[0]}`; $("#agN1").textContent=`Pakistan, ${n.fy[0]} to ${n.fy[n.p.findLastIndex(v=>v!=null)]}. No district series for 2004-05 to 2008-09.`;
   lineChart("#agProd",yrs,[{n:AGSEL,v:n.p.map(v=>v==null?null:+(v/u[1]).toFixed(2)),c:"--accent",w:2.5}],{w:440,h:240,r:84});
