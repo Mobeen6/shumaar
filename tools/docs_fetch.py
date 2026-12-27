@@ -98,6 +98,12 @@ for fl, FL in [("exp", "EXPORTS"), ("imp", "IMPORTS")]:
 U["sbp_ar_fy25_statistical_supplement.pdf"] = ["https://www.sbp.org.pk/assets/document/publications/reports/annual/aarFY25/Statistical-Supplement/Complete-Statistical-Supplement.pdf"]
 U["sbp_ar_fy20_statistical_supplement.pdf"] = ["https://www.sbp.org.pk/reports/annual/arFY20/Statistical-Supplement/Complete-Statistical-Supplement.pdf", "https://www.sbp.org.pk/reports/annual/arFY20/Statistical-Supplement/Complete.pdf"]
 U["sbp_ar_fy15_statistical_supplement.pdf"] = ["https://www.sbp.org.pk/reports/annual/arFY15/Statistical-Supplement/Complete-Statistical-Supplement.pdf", "https://www.sbp.org.pk/reports/annual/arFY15/Stats/Complete.pdf"]
+
+# SBP Annual Report statistical supplements, chapter 2 (table 2.8 holding-wise agricultural credit), FY10-FY24
+for y in range(10, 25):
+    U[f"sbp_ar_fy{y}_stats_ch2.pdf"] = [f"https://www.sbp.org.pk/assets/document/publications/reports/annual/arFY{y}/Stats/Eng/Chapter-2.pdf",
+        f"https://archive.sbp.org.pk/reports/annual/arFY{y}/Stats/Eng/Chapter-2.pdf", f"https://www.sbp.org.pk/reports/annual/arFY{y}/Stats/Eng/Chapter-2.pdf",
+        f"https://www.sbp.org.pk/assets/document/publications/stats-arfy{y}-Chapter-2.pdf"]
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
