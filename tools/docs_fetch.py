@@ -58,7 +58,12 @@ U['ljcp_js_2024.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/6880(25)Judicia
 U['ljcp_js_2023.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/F1669(24)Judicial Statistics 2023.pdf']
 U['ljcp_biannual_2024h1.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/3bar (2).pdf']
 U['ljcp_biannual_2023h2.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/bar.pdf']
-U['pbs_social_statistics_tables.html']=['https://www.pbs.gov.pk/social-statistics-tables']
+U['pbs_crime_by_province.pdf']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Crime-by-Type-by-Provinces.pdf']
+U['pbs_crime_by_province.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Crime-by-Type-by-Provinces.xlsx']
+U['pbs_crime_district_balochistan.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Baloch.xlsx']
+U['pbs_crime_district_punjab.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Punjab.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/Punjab-1.xlsx']
+U['pbs_crime_district_sindh.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh-1.xlsx']
+U['pbs_crime_district_kp.xlsx']=['https://www.pbs.gov.pk/wp-content/uploads/2020/07/KP.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/KPK.xlsx', 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/Khyber-Pakhtunkhwa.xlsx']
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
