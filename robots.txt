@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /data_raw/
+Sitemap: https://shumaar.org/sitemap.xml
