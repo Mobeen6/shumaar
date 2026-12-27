@@ -53,6 +53,12 @@ U['pslm_2014_15_table_2_14a.pdf']=['https://www.pbs.gov.pk/sites/default/files/p
 U['wiki_2024_pak_election.html']=['https://en.wikipedia.org/wiki/2024_Pakistani_general_election']
 # IMF tracker: EFF third review staff report (May 2026), Table 1 QPCs/ITs
 U['imf_cr_26_101_third_review.pdf']=['https://www.imf.org/-/media/files/publications/cr/2026/english/1pakea2026001.pdf','https://www.finance.gov.pk/mefp/imf_country_report_may2026.pdf']
+# Justice: LJCP Judicial Statistics of Pakistan (annual) and bi-annual reports; PBS social statistics index (crime tables)
+U['ljcp_js_2024.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/6880(25)Judicial Statistics 2024.pdf']
+U['ljcp_js_2023.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/F1669(24)Judicial Statistics 2023.pdf']
+U['ljcp_biannual_2024h1.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/3bar (2).pdf']
+U['ljcp_biannual_2023h2.pdf']=['https://ljcp.gov.pk/SiteImage/Misc/files/bar.pdf']
+U['pbs_social_statistics_tables.html']=['https://www.pbs.gov.pk/social-statistics-tables']
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue

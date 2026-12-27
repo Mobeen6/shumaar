@@ -1,0 +1,17 @@
+name: Fetch EDGAR district emissions
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/edgar_fetch.py', '.github/workflows/edgar.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install xarray netCDF4 shapely numpy
+      - run: timeout 60m python tools/edgar_fetch.py || true
+      - run: 'bash tools/commit.sh "Data: EDGAR district emissions"'
