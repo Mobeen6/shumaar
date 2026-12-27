@@ -1920,3 +1920,197 @@ ok data_raw/ocha_cod_ab/pak_admin_boundaries.shp.zip 15740345
 hdx resource pak_admin_boundaries.geojson.zip GeoJSON 15563565 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/65ca8eca-f530-41c7-ba74-460881fc66eb/download/pak_admin_boundaries.geojson.zip
 ok data_raw/ocha_cod_ab/pak_admin_boundaries.geojson.zip 15563565
 hdx resource pak_admin_boundaries.xlsx XLSX 122973 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/ad2b4a03-0e74-4aeb-8c11-e33835c93a99/download/pak_admin_boundaries.xlsx
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/table_26_balochistan_district.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_26_balochistan_district.xlsx HTTP Error 404: Not Found
+fail https://agripunjab.punjab.gov.pk/system/files/Final%20Rabi%20Estimates%202025-26.pdf HTTP Error 403: Forbidden
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/PSLM_2019_20_District_Level.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/PSLM_2019_20_District_Level.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files//pslm/publications/pslm_district_2019-20/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_district_2019-20/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2012-13/education/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm0405_district/table2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/education/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/pslm/publications/pslm_prov_dist_2014-15/tables/2.14a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/Crime-by-Type-by-Provinces.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_1_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_1_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_5_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_5_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_12_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_12_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_20_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_20_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_21_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_21_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_22_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_22_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_23_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_23_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_24_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_24_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/population/2023/tables/table_25_islamabad.xlsx HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_25_islamabad.xlsx HTTP Error 404: Not Found
+crawl https://www.pbs.gov.pk/agriculture-census/: 790 files
+fail https://www.pbs.gov.pk/agriculture-census/Material/Form-1_Urdu_Listing_Agri_Census_2024%20.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/agriculture-census/Material/Form-2_Urdu_Agri_Census_2024%20.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/agriculture-census/Material/Form-3%20Urdu%20Agri%20Census%202024%20-%20Final.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/agri_census_2024/material/punjab.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/agri_census_2024/tables/Table_5_National.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/agri_census_2024/tables/Table_6_National.xls HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table04a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table04h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table05a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table05h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table06a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table06h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table07a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table07h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table08a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table08h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table09a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table09h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table10a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table10h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table11a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table11h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table12a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table12h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table13a.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_census2010/table13h.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab1.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab10.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab11.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab12.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab13.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab14.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab15.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab16.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab17.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab18.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab19.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab2.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab20.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab21.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab22.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab23.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab24.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab25.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab26.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab27.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab28.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab29.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab3.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab30.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab31.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab32.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab33.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab34.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab35.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab36.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab37.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab38.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab39.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab4.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab40.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab41.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab42.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab43.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab44.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab45.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab46.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab47.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab48.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab49.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab5.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab50.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab51.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab52.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab53.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab54.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab55.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab56.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab57.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab58.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab59.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab6.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab60.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab61.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab62.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab63.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab64.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab65.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab66.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab67.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab68.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab69.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab7.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab70.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab71.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab72.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab73.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab74.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab75.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab76.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab77.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab78.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab79.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab8.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab80.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/agricultural_machinery_census_2004/tab9.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/contents.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/findings.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistab-tab18-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab1-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab10-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab11-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab12-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab13-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab14-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab15-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab16-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab17-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab19-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab2-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab20-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab21-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab22-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab23-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab24-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab25-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab26-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab27-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab28-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab29-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab3-B.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab4-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab5-B.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab6-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab7-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab8-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/pakistan-tab9-A.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/preface.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/report.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/sites/default/files/agriculture/publications/pakistan-mouza-census2008/title.pdf HTTP Error 404: Not Found
+fail https://www.pbs.gov.pk/wp-content/uploads/2020/07/TABLE-8.15.pdf HTTP Error 404: Not Found
+crawl https://www.sbp.org.pk/economic-data/agriculture-credit-data-district-wise: 0 files
+crawl https://data.humdata.org/dataset/cod-ab-pak: 0 files
+crawl fail https://www.pbs.gov.pk/trade-detail/ HTTP Error 404: Not Found
+crawl https://www.pbs.gov.pk/external-trade-statistics/: 137 files
+crawl fail https://www.pbs.gov.pk/content/time-series-data-historical-data-8-digit-level HTTP Error 404: Not Found
+crawl fail https://www.pbs.gov.pk/time-series-data-historical-data-8-digit-level/ HTTP Error 404: Not Found
+hdx resource pak_admin_boundaries.gdb.zip Geodatabase 8220937 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/fb374327-a40f-435e-b634-92e9518ab345/download/pak_admin_boundaries.gdb.zip
+hdx resource pak_admin_boundaries.shp.zip SHP 15740345 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/ae1689d7-a96f-459a-93d5-9dbf5db8967f/download/pak_admin_boundaries.shp.zip
+hdx resource pak_admin_boundaries.geojson.zip GeoJSON 15563565 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/65ca8eca-f530-41c7-ba74-460881fc66eb/download/pak_admin_boundaries.geojson.zip
+hdx resource pak_admin_boundaries.xlsx XLSX 122973 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/ad2b4a03-0e74-4aeb-8c11-e33835c93a99/download/pak_admin_boundaries.xlsx
+sbp catalogue: 56 candidate files
+ok data_raw/sbp_agcredit/DWS-Jul-Dec-2020.pdf 81505
+ok data_raw/sbp_agcredit/DWS-Jul-Dec-2020.xls 81505
+ok data_raw/sbp_agcredit/DWS-Jul-Dec-2021.pdf 81505
+ok data_raw/sbp_agcredit/DWS-Jul-Dec-2021.xlsx 81507
+ok data_raw/sbp_agcredit/DWS-Jul-Jun-2021.pdf 81505
+ok data_raw/sbp_agcredit/DWS-Jul-Jun-2021.xls 81505
+ok data_raw/sbp_agcredit/district-wise-detail-july-june-2022.pdf 81543
+ok data_raw/sbp_agcredit/district-wise-detail-july-june-2022.xls 81543
+ok data_raw/sbp_agcredit/district-wise-detail-july-june-2024.pdf 81543
+ok data_raw/sbp_agcredit/district-wise-detail-july-june-2024.xlsx 81545
+trade portal pages saved
