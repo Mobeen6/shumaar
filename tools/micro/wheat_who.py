@@ -57,4 +57,4 @@ for _ in range(300):
 o['ci95']={k:[round(v,1) for v in np.percentile(np.array(keep)[:,j],[2.5,97.5])] for j,k in enumerate(['seller_all','buyer_all','seller_rural','buyer_rural','seller_farmers','buyer_farmers','seller_poorest'])}
 for sd in (0,.08): 
     n=np.where(H.kept>0,(H.kept*(1-sd)-H.own).clip(lower=0),0)-H.buy; o[f'seed{sd}']=round(100*H.pw[n>10].sum()/H.pw.sum(),1)
-print('JSON',json.dumps(o))
+print('JSON',json.dumps(o,default=float))
