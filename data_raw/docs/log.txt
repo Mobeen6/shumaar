@@ -2949,3 +2949,39 @@ hdx resource pak_admin_boundaries.geojson.zip GeoJSON 15563565 https://data.humd
 hdx resource pak_admin_boundaries.xlsx XLSX 122973 https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/ad2b4a03-0e74-4aeb-8c11-e33835c93a99/download/pak_admin_boundaries.xlsx
 sbp catalogue: 56 candidate files
 trade portal pages saved
+ok pbs_trade_exp_hs8_2020-2021.txt 8311114
+ok pbs_trade_imp_hs8_2020-2021.txt 13063999
+fail https://archive.sbp.org.pk/reports/annual/arFY10/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+ok sbp_ar_fy10_stats_ch2.pdf 3024728
+fail https://archive.sbp.org.pk/reports/annual/arFY11/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY11/Stats/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY11/Vol-II/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY11/Stats/Chp-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY11/Stats/Real.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy11/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy11/Stats/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy11/Vol-II/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy11/Stats/Chp-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy11/Stats/Real.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY12/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY12/Stats/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY12/Vol-II/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY12/Stats/Chp-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY12/Stats/Real.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy12/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy12/Stats/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy12/Vol-II/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy12/Stats/Chp-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy12/Stats/Real.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY09/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY09/Stats/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY09/Vol-II/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY09/Stats/Chp-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arFY09/Stats/Real.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy09/Stats/Eng/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy09/Stats/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy09/Vol-II/Chapter-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy09/Stats/Chp-2.pdf HTTP Error 404: Not Found
+fail https://archive.sbp.org.pk/reports/annual/arfy09/Stats/Real.pdf HTTP Error 404: Not Found
+ok sbp_ar_fy09_ch2.pdf 957725
+ok sbp_ar_fy10_ch2.pdf 868578
