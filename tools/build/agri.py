@@ -6,7 +6,7 @@ district-wise agriculture credit Excel releases by tools/build/sbp_agcredit.py):
   tools/data/agcredit_district_fy.csv  farm and non-farm credit disbursed by district and fiscal year
 Districts are joined to map polygons by name; shares and rates are computed here.
 Credit per acre or per farm is left out: loans are booked where the branch sits, so city districts (Hyderabad, Lahore) look absurdly high.
-Tubewells by power source are left out: Balochistan's figures (2% solar, 84% diesel) look misread.
+Tubewells by power source are added by tubewells.py, without Balochistan (its solar count disagrees with the yearbook).
 """
 import json, re, pandas as pd
 DJ, GJ = "districts.json", "districts.geojson"

@@ -1,0 +1,810 @@
+{
+"prov": {
+"Punjab": [
+1490915,
+350213,
+862238,
+331059,
+15090,
+18497
+],
+"Sindh": [
+63578,
+7050,
+36246,
+25017,
+1132,
+1226
+],
+"Khyber Pakhtunkhwa": [
+54339,
+12082,
+10851,
+33834,
+1769,
+393
+]
+},
+"bal": 2440,
+"bands": [
+[
+"Under 60 ft",
+17,
+64.0,
+33.2,
+455389
+],
+[
+"60 to 100 ft",
+22,
+55.8,
+24.6,
+291216
+],
+[
+"100 to 150 ft",
+17,
+49.7,
+15.5,
+145123
+],
+[
+"Over 150 ft",
+15,
+22.4,
+3.3,
+15871
+]
+],
+"watch": [
+[
+"Narowal",
+"Punjab",
+35064,
+77,
+82,
+104
+],
+[
+"Rajanpur",
+"Punjab",
+28937,
+62,
+31,
+120
+],
+[
+"Gujrat",
+"Punjab",
+20943,
+53,
+39,
+112
+],
+[
+"Dera Ghazi Khan",
+"Punjab",
+14899,
+65,
+14,
+149
+],
+[
+"Mianwali",
+"Punjab",
+12785,
+60,
+19,
+107
+],
+[
+"Kasur",
+"Punjab",
+9929,
+32,
+13,
+124
+],
+[
+"Lahore",
+"Punjab",
+7149,
+31,
+48,
+186
+],
+[
+"Sahiwal",
+"Punjab",
+6674,
+39,
+11,
+106
+]
+],
+"watch_n": 136380,
+"models": {
+"share_depth": {
+"n": 71,
+"r2": 0.36,
+"ld": [
+-12.92,
+3.43
+]
+},
+"share_full": {
+"n": 71,
+"r2": 0.46,
+"ld": [
+-10.69,
+3.99
+],
+"rain": [
+0.04,
+0.02
+],
+"canal": [
+0.11,
+0.19
+],
+"lsize": [
+6.08,
+5.98
+],
+"poor": [
+0.21,
+0.23
+],
+"hot": [
+2.9,
+1.45
+],
+"rice": [
+0.19,
+0.19
+]
+},
+"sden_depth": {
+"n": 71,
+"r2": 0.37,
+"ld": [
+-6.26,
+2.89
+]
+},
+"sden_full": {
+"n": 71,
+"r2": 0.54,
+"ld": [
+-6.54,
+3.22
+],
+"rain": [
+0.01,
+0.01
+],
+"canal": [
+-0.21,
+0.1
+],
+"lsize": [
+-1.99,
+3.54
+],
+"poor": [
+-0.13,
+0.15
+],
+"hot": [
+0.79,
+1.05
+],
+"rice": [
+0.5,
+0.21
+]
+},
+"share_dep24": {
+"n": 52,
+"r2": 0.25,
+"ld24": [
+-19.43,
+5.59
+]
+}
+},
+"n": 71,
+"pts": [
+[
+"Bahawalnagar",
+"Punjab",
+57,
+68.2,
+23.3,
+32870
+],
+[
+"Bahawalpur",
+"Punjab",
+83,
+49.9,
+11.9,
+10672
+],
+[
+"Rahim Yar Khan",
+"Punjab",
+55,
+52.5,
+28.5,
+37511
+],
+[
+"Dera Ghazi Khan",
+"Punjab",
+149,
+64.6,
+14.4,
+14899
+],
+[
+"Leiah",
+"Punjab",
+44,
+80.4,
+55.2,
+62784
+],
+[
+"Muzaffargarh",
+"Punjab",
+44,
+75.5,
+50.7,
+76471
+],
+[
+"Rajanpur",
+"Punjab",
+120,
+62.4,
+30.7,
+28937
+],
+[
+"Chiniot",
+"Punjab",
+60,
+20.8,
+15.2,
+7811
+],
+[
+"Faisalabad",
+"Punjab",
+65,
+71.6,
+32.1,
+34555
+],
+[
+"Jhang",
+"Punjab",
+49,
+29.3,
+24.3,
+29155
+],
+[
+"Toba Tek Singh",
+"Punjab",
+62,
+71.9,
+23.4,
+15055
+],
+[
+"Gujranwala",
+"Punjab",
+66,
+64.1,
+66.6,
+47386
+],
+[
+"Gujrat",
+"Punjab",
+112,
+52.8,
+38.6,
+20943
+],
+[
+"Hafizabad",
+"Punjab",
+62,
+30.7,
+22.1,
+9803
+],
+[
+"Mandi Bahauddin",
+"Punjab",
+51,
+69.0,
+74.5,
+40934
+],
+[
+"Narowal",
+"Punjab",
+104,
+76.6,
+82.2,
+35064
+],
+[
+"Sialkot",
+"Punjab",
+72,
+73.0,
+98.8,
+58043
+],
+[
+"Kasur",
+"Punjab",
+124,
+32.1,
+13.2,
+9929
+],
+[
+"Lahore",
+"Punjab",
+186,
+31.1,
+48.3,
+7149
+],
+[
+"Nankana Sahib",
+"Punjab",
+55,
+60.1,
+35.3,
+16341
+],
+[
+"Sheikhupura",
+"Punjab",
+81,
+71.4,
+40.7,
+29010
+],
+[
+"Khanewal",
+"Punjab",
+91,
+44.7,
+11.2,
+9475
+],
+[
+"Lodhran",
+"Punjab",
+116,
+13.9,
+2.5,
+1284
+],
+[
+"Multan",
+"Punjab",
+87,
+39.5,
+13.1,
+10023
+],
+[
+"Vehari",
+"Punjab",
+108,
+12.3,
+2.7,
+2420
+],
+[
+"Attock",
+"Punjab",
+129,
+19.2,
+4.1,
+3423
+],
+[
+"Chakwal",
+"Punjab",
+211,
+10.6,
+1.9,
+1557
+],
+[
+"Jhelum",
+"Punjab",
+97,
+81.9,
+19.8,
+7149
+],
+[
+"Rawalpindi",
+"Punjab",
+120,
+51.6,
+2.4,
+1420
+],
+[
+"Okara",
+"Punjab",
+90,
+42.6,
+16.5,
+14464
+],
+[
+"Pakpattan",
+"Punjab",
+90,
+6.1,
+1.8,
+1161
+],
+[
+"Sahiwal",
+"Punjab",
+106,
+38.8,
+10.6,
+6674
+],
+[
+"Bhakkar",
+"Punjab",
+30,
+78.6,
+36.9,
+65354
+],
+[
+"Khushab",
+"Punjab",
+92,
+72.4,
+26.3,
+26776
+],
+[
+"Mianwali",
+"Punjab",
+107,
+59.9,
+18.9,
+12785
+],
+[
+"Sargodha",
+"Punjab",
+52,
+65.5,
+64.8,
+71802
+],
+[
+"Islamabad",
+"Punjab",
+95,
+48.1,
+11.5,
+553
+],
+[
+"Dadu",
+"Sindh",
+182,
+65.0,
+5.0,
+2624
+],
+[
+"Jamshoro",
+"Sindh",
+160,
+39.4,
+4.6,
+1271
+],
+[
+"Matiari",
+"Sindh",
+79,
+77.3,
+19.3,
+2801
+],
+[
+"Tando Allahyar",
+"Sindh",
+104,
+21.9,
+2.5,
+367
+],
+[
+"Thatta",
+"Sindh",
+50,
+49.7,
+1.2,
+802
+],
+[
+"Sujawal",
+"Sindh",
+25,
+81.5,
+1.7,
+679
+],
+[
+"Malir Karachi",
+"Sindh",
+391,
+10.6,
+10.9,
+403
+],
+[
+"Kashmore",
+"Sindh",
+53,
+99.7,
+22.8,
+4691
+],
+[
+"Larkana",
+"Sindh",
+72,
+62.0,
+12.2,
+1914
+],
+[
+"Shikarpur",
+"Sindh",
+54,
+52.2,
+3.5,
+709
+],
+[
+"Ghotki",
+"Sindh",
+57,
+61.4,
+9.3,
+5098
+],
+[
+"Khairpur",
+"Sindh",
+54,
+70.8,
+13.6,
+8107
+],
+[
+"Sukkur",
+"Sindh",
+66,
+72.1,
+3.9,
+1209
+],
+[
+"Naushahro Feroze",
+"Sindh",
+69,
+37.3,
+5.7,
+2861
+],
+[
+"Shaheed Benazir Abad",
+"Sindh",
+52,
+44.7,
+3.5,
+1582
+],
+[
+"Bannu",
+"Khyber Pakhtunkhwa",
+193,
+0.4,
+0.0,
+3
+],
+[
+"Lakki Marwat",
+"Khyber Pakhtunkhwa",
+329,
+8.5,
+0.3,
+183
+],
+[
+"North Waziristan",
+"Khyber Pakhtunkhwa",
+167,
+0.0,
+0.0,
+0
+],
+[
+"D. I. Khan",
+"Khyber Pakhtunkhwa",
+263,
+57.4,
+2.4,
+2050
+],
+[
+"South Waziristan",
+"Khyber Pakhtunkhwa",
+243,
+0.1,
+0.0,
+1
+],
+[
+"Haripur",
+"Khyber Pakhtunkhwa",
+158,
+4.2,
+0.4,
+60
+],
+[
+"Hangu",
+"Khyber Pakhtunkhwa",
+88,
+0.0,
+0.0,
+0
+],
+[
+"Karak",
+"Khyber Pakhtunkhwa",
+191,
+0.0,
+0.0,
+0
+],
+[
+"Kohat",
+"Khyber Pakhtunkhwa",
+146,
+0.8,
+0.1,
+32
+],
+[
+"Kurram",
+"Khyber Pakhtunkhwa",
+176,
+0.4,
+0.0,
+2
+],
+[
+"Buner",
+"Khyber Pakhtunkhwa",
+236,
+54.6,
+4.0,
+566
+],
+[
+"Lower Dir",
+"Khyber Pakhtunkhwa",
+144,
+82.8,
+6.4,
+2337
+],
+[
+"Swat",
+"Khyber Pakhtunkhwa",
+134,
+63.0,
+2.6,
+647
+],
+[
+"Bajaur",
+"Khyber Pakhtunkhwa",
+163,
+0.0,
+0.0,
+2
+],
+[
+"Mardan",
+"Khyber Pakhtunkhwa",
+91,
+28.8,
+1.5,
+442
+],
+[
+"Swabi",
+"Khyber Pakhtunkhwa",
+101,
+52.1,
+9.9,
+2339
+],
+[
+"Charsadda",
+"Khyber Pakhtunkhwa",
+44,
+31.4,
+3.1,
+497
+],
+[
+"Nowshera",
+"Khyber Pakhtunkhwa",
+115,
+41.5,
+6.7,
+1624
+],
+[
+"Peshawar",
+"Khyber Pakhtunkhwa",
+86,
+2.1,
+0.2,
+55
+]
+],
+"book": {
+"src": "MNFSR Agricultural Statistics of Pakistan 2024-25, table 107",
+"Punjab": {
+"diesel": 1040295,
+"elec": 186590,
+"solar": null
+},
+"Pakistan": {
+"solar": 42111,
+"total": 1565361
+},
+"punjab_diesel": {
+"2016-17": 941062,
+"2017-18": 944890,
+"2018-19": 798244,
+"2019-20": 819846,
+"2020-21": 1040294,
+"2021-22": 1040294,
+"2022-23": 1040294,
+"2023-24": 1040295,
+"2024-25": 1040295
+}
+}
+}

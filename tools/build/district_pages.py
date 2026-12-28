@@ -16,7 +16,7 @@ SECTIONS = [
   ("Homes and services", ["c_pacca", "c_elec", "ch_elec", "c_solar", "c_gas", "c_wood", "ch_wood", "c_water", "c_notoil", "ch_notoil", "c_net"]),
   ("Poverty and income", ["mpi_h", "rwi", "nl_pc"]),
   ("Climate and hazards", ["ht_n30", "pm_d55", "fl_pop", "hz_n"]),
-  ("Farming", ["ag_farms", "ag_size", "ag_small", "ag_irr", "cr_farm"]),
+  ("Farming", ["ag_farms", "ag_size", "ag_small", "ag_irr", "ag_solar", "cr_farm"]),
   ("Courts and crime", ["ct24", "ct_clr", "cr_mur", "crm_all", "crm_kid", "crm_rob", "crm_mvt"]),
 ]
 def val(i, k):
