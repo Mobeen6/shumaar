@@ -3,7 +3,7 @@
 set -u
 git config user.name "shumaar-bot"
 git config user.email "actions@users.noreply.github.com"
-git add -A data_raw sbp.json cpi.json real.json spi.json calendar.json calendar.ics 2>/dev/null || true
+git add -A data_raw wheat.json sbp.json cpi.json real.json spi.json calendar.json calendar.ics 2>/dev/null || true
 git diff --cached --quiet && exit 0
 git commit -q -m "$1"
 # drop unstaged edits to rebuilt files (e.g. tracker.json from an earlier parse step); they are regenerated after the pull

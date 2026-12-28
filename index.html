@@ -1484,6 +1484,35 @@ form.ask{position:relative}
   <div class="panel"><p class="maptitle">What the numbers say</p><div id="stFind" style="max-width:74ch"></div>
   <p class="src-line">Source: PBS, Agricultural Census 2024, tables 8.11 (tubewells by power), 6.6 (crop shares) and cultivated area; PBS, Mouza Census 2020 (depth to groundwater, as reported by villages); Ministry of National Food Security and Research, Agricultural Statistics of Pakistan 2024-25, table 107. Shares and regressions computed here. A well can have more than one power source, so shares can add to more than 100%.</p></div>
 <!--stw-end-->
+<!--wsq-start-->  <h3 class="subh" id="s-wsq">Wheat squeeze tracker</h3>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:72ch">What the farmer is promised, what the market pays, what fertiliser costs and what a family pays for flour, in one place. Updated every week from the bureau's price survey. <span id="wqUpd"></span></p>
+  <div class="tiles" id="wqTiles"></div>
+  <div class="two">
+    <div class="panel"><p class="maptitle">Wheat price against the government's support price</p>
+      <p class="note" style="margin:2px 0 8px">Rs per 40 kg. Market: national average, monthly. Support price: the rate set for that harvest, from April; none was set for 2025. World: US hard red winter in rupees, before shipping.</p>
+      <svg id="wqSup" class="chart" role="img" aria-label="Market price of wheat against support price by month"></svg>
+      <p class="src-line">Source: PBS weekly Sensitive Price Indicator (wheat rates); Agricultural Statistics of Pakistan 2024-25, table 142; government announcements for 2026 and 2027. World Bank commodity prices. Market before April 2025: World Food Programme five-city average, which tracks the PBS figure closely.</p></div>
+    <div class="panel"><p class="maptitle">What the market paid at harvest</p>
+      <p class="note" style="margin:2px 0 8px">Rs per 40 kg, May and June of each year. Bars: market. Line: support price.</p>
+      <svg id="wqHarv" class="chart" role="img" aria-label="Harvest-time wheat price against support price, by year"></svg>
+      <p class="src-line">Source: Agricultural Statistics of Pakistan 2024-25, tables 142 and 145 (Lahore wholesale); survey averages for 2022 (World Food Programme) and 2026 (PBS). The 2024-25 rows are printed per 100 kg and converted here.</p></div>
+  </div>
+  <div class="two">
+    <div class="panel"><p class="maptitle">Wheat a farmer must sell to buy one bag of fertiliser</p>
+      <p class="note" style="margin:2px 0 8px">Kg of wheat, at the market price that month, per 50 kg bag. Lower is better for the farmer.</p>
+      <svg id="wqFert" class="chart" role="img" aria-label="Kilograms of wheat needed to buy a bag of DAP or urea"></svg>
+      <p class="src-line">Source: PBS weekly Sensitive Price Indicator (Sona urea, DAP, wheat). Computed here.</p></div>
+    <div class="panel"><p class="maptitle">Flour for the family: 20 kg bag</p>
+      <p class="note" style="margin:2px 0 8px">Rs, national average, against the price of 20 kg of wheat grain.</p>
+      <svg id="wqFlour" class="chart" role="img" aria-label="Price of a 20 kg flour bag against 20 kg of wheat"></svg>
+      <p class="src-line">Source: PBS weekly Sensitive Price Indicator; World Food Programme where the bureau's file is missing.</p></div>
+  </div>
+  <div class="two">
+    <div class="panel"><p class="maptitle">What the numbers say</p><div id="wqFind"></div></div>
+    <div class="panel"><p class="maptitle">Wheat by city this week, Rs per 40 kg</p><div class="hbars" id="wqCity"></div>
+      <p class="src-line">Source: PBS weekly Sensitive Price Indicator, Appendix B.</p></div>
+  </div>
+<!--wsq-end-->
   <h3 class="subh">Wheat: harvest, imports and what is left to eat</h3>
   <div class="two">
     <div class="panel">
@@ -3542,6 +3571,7 @@ function conAnswer(q){ if(typeof CON==="undefined"||!$("#conQ")) return false; c
   showView("districts"); const el=$("#conQ"), seg=el.closest("[data-seg]"); if(seg) spSelect(el.closest(".view").dataset.view,seg.dataset.seg,true);
   if(key){ el.value=key; el.oninput&&el.oninput(); } requestAnimationFrame(()=>el.closest(".panel").scrollIntoView({block:"start"})); return true; }
 function askLocal2(q){
+  if(/wsq-route/&&/\b(wheat|dap|urea|fertili[sz]er)\b/.test(q)&&/\b(price|prices|cost|costs|support|rate|expensive|dear|squeeze)\b/.test(q)&&!/\b(yield|output|production|import|imports)\b/.test(q)) return {t:"wheat",render:()=>wheatAnswer()};
   if(/\bimf\b|extended fund facility/.test(q)&&!/\b(repay|repayments?|owe|owed|debt)\b/.test(q)) return {t:"imf",render:()=>imfAnswer()};
   if(/\bna[- ]?\d{1,3}\b|\bconstituenc(y|ies)\b|\bmnas?\b|national assembly seat/.test(q)) return {t:"con",render:()=>conAnswer(q)};
   if(BK_W.test(q)&&!/\bprice of\b/.test(q)&&(askCities(q).length||/\bcit(y|ies)\b|\bwhere\b|cost of living|basket/.test(q))) return {t:"basket",render:()=>bkAnswer(q)};
@@ -4077,7 +4107,7 @@ const ANG={"sg":{"fy":[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"
 function angLine(sel,xs,series,o){ const sv=d3.select(sel); sv.selectAll("*").remove(); const W=o.w||760,H=o.h||260,pd={l:o.l||38,r:o.r||16,t:12,b:24}; sv.attr("viewBox",`0 0 ${W} ${H}`);
   const x=d3.scalePoint().domain(xs).range([pd.l,W-pd.r]).padding(.3), y=d3.scaleLinear().domain([o.min,o.max]).range([H-pd.b,pd.t]);
   y.ticks(o.nt||5).forEach(t=>{ sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",.6); sv.append("text").attr("x",pd.l-6).attr("y",y(t)+4).attr("text-anchor","end").text(t); });
-  xs.forEach((v,i)=>{ if(!o.every||i%o.every===0||i===xs.length-1) sv.append("text").attr("x",x(v)).attr("y",H-6).attr("text-anchor","middle").text(o.fx?o.fx(v):v); });
+  xs.forEach((v,i)=>{ if(!o.every||i===xs.length-1||(i%o.every===0&&xs.length-1-i>=o.every*.6)) sv.append("text").attr("x",x(v)).attr("y",H-6).attr("text-anchor","middle").text(o.fx?o.fx(v):v); });
   series.forEach(s=>{ sv.append("path").attr("d",d3.line().defined(v=>v!=null).x((v,j)=>x(xs[j])).y(v=>y(v))(s.v)).attr("fill","none").attr("stroke",css(s.c)).attr("stroke-width",s.w||2.2);
     s.v.forEach((v,j)=>{ if(v!=null&&(o.dots||s.dots)) sv.append("circle").attr("cx",x(xs[j])).attr("cy",y(v)).attr("r",o.dotr||2.6).attr("fill",css(s.c)); });
     if(s.lab){ const j=s.v.map((v,i)=>v!=null?i:-1).filter(i=>i>=0).pop(); sv.append("text").attr("x",x(xs[j])+6).attr("y",y(s.v[j])+(s.dy||4)).style("fill",css(s.c)).style("font-weight","600").text(s.lab); } });
@@ -5175,6 +5205,54 @@ function renderSTW(){ if(!D||!$("#stDots")) return; const P=Object.values(STW.pr
   REG.stw=()=>STW.pts.flatMap(p=>[R("Solar share of tubewells",p[0],p[1],"2024",p[3],"%","PBS Agricultural Census 2024, table 8.11"),R("Solar tubewells per 1,000 cultivated acres",p[0],p[1],"2024",p[4],"wells","PBS Agricultural Census 2024, table 8.11")]);
 }
 //stw-js-end
+//wsq-js
+let WSQ=null;
+function renderWSQ(){ if(!$("#wqSup")) return; if(!WSQ){ fetch("wheat.json").then(r=>r.json()).then(j=>{ WSQ=j; renderWSQ(); }).catch(e=>console.error(e)); return; }
+  const Q=WSQ, n0=v=>Math.round(v).toLocaleString("en-US"), xs=Q.months, m=Q.m, MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], fx=v=>MN[+v.slice(5)-1]+" "+v.slice(2,4), H=Object.fromEntries(Q.harvest.map(h=>[h[0],h]));
+  const supOf=v=>{ const y=+v.slice(0,4), k=+v.slice(5); const h=H[k>=4?y:y-1]; return h?h[1]:null; }, L=Q.latest, w=L.wheat[1], last=xs.at(-1), sNow=supOf(last), kg=(k,i)=>m[k][i]&&m.wheat[i]?m[k][i]/(m.wheat[i]/40):null;
+  const yf=Q.yago.flour, dd=L.wheat[0].split("-"); $("#wqUpd").textContent=`Latest week: ${+dd[2]} ${MN[+dd[1]-1]} ${dd[0]}.`;
+  const h=H[+last.slice(0,4)], hv=h&&h[2];
+  tiles("#wqTiles",[["Wheat, per 40 kg",`Rs ${n0(w)}`,hv?`up ${Math.round(100*(w/hv-1))}% since the ${h[0]} harvest`:"national average",""],["Support price",sNow?`Rs ${n0(sNow)}`:"none",sNow?`${H[+last.slice(0,4)+1]&&H[+last.slice(0,4)+1][1]?`Rs ${n0(H[+last.slice(0,4)+1][1])} next harvest; `:""}market is ${Math.round(100*Math.abs(w/sNow-1))}% ${w>=sNow?"above":"below"} it`:"",""],
+    ["Flour, 20 kg bag",`Rs ${n0(L.flour[1])}`,yf?`${L.flour[1]>=yf?"up":"down"} ${Math.round(100*Math.abs(L.flour[1]/yf-1))}% on a year ago`:"",yf&&L.flour[1]>yf?"bad":""],["Bag of DAP",`Rs ${n0(L.dap[1])}`,`${Math.round(L.dap[1]/(w/40))} kg of wheat; urea ${Math.round(L.urea[1]/(w/40))} kg`,""]]);
+  // gaps: join across months the bureau's file is missing for
+  const fill=v=>{ const o=v.slice(); let p=-1; o.forEach((x,i)=>{ if(x!=null){ if(p>=0&&i-p>1) for(let k=p+1;k<i;k++) o[k]=o[p]+(x-o[p])*(k-p)/(i-p); p=i; } }); return o; }, ev=Math.ceil(xs.length/7), mx=v=>Math.max(...v.flat().filter(x=>x!=null));
+  const sup=xs.map(supOf), W2=fill(m.wheat);
+  angLine("#wqSup",xs,[{n:"Market",v:W2,c:"--accent",w:2.6,lab:"Market"},{n:"World price",v:m.world,c:"--muted",w:1.8,lab:"World",dy:13},{n:"Support price",v:sup,c:"--ochre",w:2.4,lab:"Support"}],{min:0,max:Math.ceil(mx([W2,sup,m.world])/1000)*1000,w:440,h:260,l:44,r:62,every:ev,fx,fv:v=>"Rs "+n0(v)});
+  const i0=m.dap.findIndex(v=>v!=null), xf=xs.slice(i0), df=fill(xs.map((_,i)=>kg("dap",i))).slice(i0), uf=fill(xs.map((_,i)=>kg("urea",i))).slice(i0);
+  angLine("#wqFert",xf,[{n:"DAP",v:df,c:"--bad",w:2.6,lab:"DAP"},{n:"Urea",v:uf,c:"--accent",w:2.4,lab:"Urea"}],{min:0,max:Math.ceil(mx([df,uf])/50)*50,w:440,h:240,l:40,r:48,every:Math.ceil(xf.length/7),fx,fv:v=>Math.round(v)+" kg of wheat"});
+  const fl=fill(m.flour), g20=W2.map(v=>v==null?null:v/2);
+  angLine("#wqFlour",xs,[{n:"Flour, 20 kg",v:fl,c:"--bad",w:2.6,lab:"Flour"},{n:"Wheat, 20 kg",v:g20,c:"--ochre",w:2.2,lab:"Wheat",dy:12}],{min:0,max:Math.ceil(mx([fl,g20])/1000)*1000,w:440,h:240,l:44,r:52,every:ev,fx,fv:v=>"Rs "+n0(v)});
+  { const sv=d3.select("#wqHarv"); sv.selectAll("*").remove(); const B=Q.harvest.filter(r=>r[2]!=null), W=440,HH=260,pd={l:44,r:8,t:14,b:26}; sv.attr("viewBox",`0 0 ${W} ${HH}`);
+    const x=d3.scaleBand().domain(B.map(r=>r[0])).range([pd.l,W-pd.r]).padding(.22), y=d3.scaleLinear().domain([0,5000]).range([HH-pd.b,pd.t]);
+    [0,1000,2000,3000,4000,5000].forEach(t=>{ sv.append("line").attr("class","ax").attr("x1",pd.l).attr("x2",W-pd.r).attr("y1",y(t)).attr("y2",y(t)).attr("stroke-opacity",t?.55:1); sv.append("text").attr("x",pd.l-6).attr("y",y(t)+4).attr("text-anchor","end").text(t.toLocaleString("en-US")); });
+    B.forEach(r=>{ const low=r[1]&&r[2]<r[1]*.97; sv.append("rect").attr("x",x(r[0])).attr("width",x.bandwidth()).attr("y",y(r[2])).attr("height",y(0)-y(r[2])).attr("rx",2).attr("fill",css(low||!r[1]?"--bad":"--accent")).attr("fill-opacity",.8).append("title").text(`${r[0]} harvest: market Rs ${n0(r[2])}, support price ${r[1]?"Rs "+n0(r[1]):"none"} (${r[3]})`);
+      if(r[1]) sv.append("line").attr("x1",x(r[0])-2).attr("x2",x(r[0])+x.bandwidth()+2).attr("y1",y(r[1])).attr("y2",y(r[1])).attr("stroke",css("--ink")).attr("stroke-width",2.4);
+      if(r[0]%2===0) sv.append("text").attr("x",x(r[0])+x.bandwidth()/2).attr("y",HH-8).attr("text-anchor","middle").text(r[0]); });
+    sv.append("text").attr("x",pd.l+6).attr("y",pd.t+12).style("fill",css("--bad")).style("font-weight","600").style("font-size","11px").text("Red: below support, or no support price"); }
+  hbars("#wqCity",Object.entries(Q.cities),null,0);
+  const f=(a,t)=>`<p style="margin:0 0 12px"><b>${a}</b> ${t}</p>`;
+  $("#wqFind").innerHTML=[
+    f("The gain came after farmers had sold.","The market price was about Rs 4,290 at the 2026 harvest and is Rs 6,450 now, 50% more for the same crop. Growers who had to sell in May and June missed it; the gain went to whoever could hold grain."),
+    f("The support price failed when it was needed.","In 2024 the promise was Rs 3,900 and Lahore's market paid about Rs 3,175, 19% less. In 2025 there was no promise and the price fell to Rs 2,600. When the market is high the support price does nothing; when it was low, it was not honoured."),
+    f("The 2027 test is already visible.","The promised Rs 4,500 is 30% below today's price. The government has raised the import limit to as much as 2.5 million tonnes, and 795,000 tonnes are due in January and February, just before harvest. Heavy imports also came before the 2024 collapse. Watch whether the market falls below Rs 4,500 in April and May, and whether the government then buys."),
+    f("The swings are made at home.","In November wheat here cost 86% more than the world price, before shipping. In the summer of 2025 it cost slightly less than the world price. World wheat moved far less over the same months."),
+    f("Dear flour is dear grain, not dearer milling.","Since May 2025 a 20 kg bag of flour has gone up by about Rs 1,830, and 20 kg of wheat by about Rs 1,850. The gap between them is still about Rs 200."),
+    f("Fertiliser looks cheaper than it was for most farmers.","At today's wheat price a bag of DAP costs 103 kg of wheat, down from 195 kg in May 2025. But a farmer who sold at harvest and bought DAP for November sowing gave up about 160 kg."),
+    `<span class="note">Written 28 December 2026. The tiles and charts update every week; this reading does not. It shows timing, not proof of cause. Import figures: Ministry of National Food Security, National Assembly, 18 December 2026; Economic Coordination Committee.</span>`].join("");
+
+  REG.wsq=()=>xs.flatMap((v,i)=>[["Wheat, market price","wheat","Rs per 40 kg"],["Flour, 20 kg bag","flour","Rs"],["Sona urea, 50 kg bag","urea","Rs"],["DAP, 50 kg bag","dap","Rs"]].filter(k=>m[k[1]][i]!=null).map(k=>R("Wheat squeeze tracker",k[0],"Pakistan",v,m[k[1]][i],k[2],"PBS weekly Sensitive Price Indicator")));
+}
+function wheatAnswer(){ CUR=null; CURDIST=null; const go=()=>{ const Q=WSQ, n0=v=>Math.round(v).toLocaleString("en-US"), L=Q.latest, w=L.wheat[1], y=+L.wheat[0].slice(0,4), a=+L.wheat[0].slice(5,7)>=4?y:y-1, H=Object.fromEntries(Q.harvest.map(h=>[h[0],h])), h=H[a]||[], nx=H[a+1]||[];
+    const ch=(l,p)=>p?`${l>=p?"up":"down"} ${Math.round(100*Math.abs(l/p-1))}% on a year ago`:"";
+    $("#answer").innerHTML=`<div><div class="eyebrow">Wheat, flour and fertiliser prices · PBS weekly survey, week to ${L.wheat[0]}</div><h2>Wheat sells for <b>Rs ${n0(w)}</b> per 40 kg; the support price is ${h[1]?"Rs "+n0(h[1]):"not set"}</h2></div>
+    <div class="meaning"><section class="mc"><p class="mc-h">${MC_ICO.mean}This week</p><p>A 20 kg bag of flour costs Rs ${n0(L.flour[1])}, ${ch(L.flour[1],Q.yago.flour)}. DAP is Rs ${n0(L.dap[1])} a bag (${ch(L.dap[1],Q.yago.dap)}) and Sona urea Rs ${n0(L.urea[1])} (${ch(L.urea[1],Q.yago.urea)}).</p></section>
+    <section class="mc"><p class="mc-h">${MC_ICO.why}For farmers</p><p>${h[2]?`At the ${h[0]} harvest the market paid about Rs ${n0(h[2])}. `:""}${nx[1]?`The government has promised Rs ${n0(nx[1])} for the ${nx[0]} harvest.`:""}</p></section></div>
+    <p><button class="linkbtn" id="wsqGo">Open the wheat squeeze tracker →</button></p>`;
+    $("#wsqGo").onclick=()=>{ showView("agri"); const el=$("#s-wsq"), seg=el&&el.closest("[data-seg]"); if(seg) spSelect("agri",seg.dataset.seg,true); requestAnimationFrame(()=>el.scrollIntoView({block:"start"})); };
+    REG.answer=()=>[["Wheat, per 40 kg",L.wheat],["Flour, 20 kg bag",L.flour],["Sona urea, 50 kg bag",L.urea],["DAP, 50 kg bag",L.dap]].map(([n,v])=>R("Wheat squeeze tracker",n,"Pakistan",v[0],v[1],"Rs","PBS weekly Sensitive Price Indicator")); };
+  if(WSQ) go(); else { $("#answer").innerHTML='<p class="note">Loading this week\'s prices…</p>'; fetch("wheat.json").then(r=>r.json()).then(j=>{ WSQ=j; go(); }).catch(()=>{ $("#answer").innerHTML='<p class="note">The price file did not load. Please try again.</p>'; }); }
+  return true; }
+//wsq-js-end
 //farm-js
 const FMC={"fy":["FY07","FY08","FY09","FY10","FY11","FY12","FY13","FY14","FY15","FY16","FY17","FY18","FY19","FY20","FY21","FY22","FY23","FY24","FY25"],"subs":[92.3,94.9,107.6,103.3,102.2,109.5,116.4,124.4,145.1,152.9,158.4,183.7,190.2,180.6,226.0,269.8,375.6,469.5,557.4],"econ":[32.1,37.9,41.0,45.0,50.6,54.3,53.8,54.1,62.4,62.3,67.9,76.3,79.6,73.1,78.7,99.3,130.8,169.2,162.1],"above":[15.1,26.9,21.2,23.5,25.9,32.4,29.4,39.1,66.8,90.9,129.5,222.7,323.0,384.2,453.5,359.8,460.5,571.9,724.4]};
 const FMP=[["Punjab", 45.6, 73.3], ["Sindh", 16.5, 21.6], ["Khyber Pakhtunkhwa", 32.3, 4.0], ["Balochistan", 5.7, 0.6]];
@@ -5197,7 +5275,7 @@ function renderAgri(){
   const w=last("Wheat"), ri=last("Rice"), co=last("Cotton"), w90=N.Wheat.y[0];
   tiles("#agTiles",[["Wheat, 2024-25",`${fmt(w.p/1000)} m t`,`yield ${fmt(w.y)} t/ha, up from ${fmt(w90)} in ${N.Wheat.fy[0]}`,""],["Rice, 2024-25",`${fmt(ri.p/1000)} m t`,`milled; area ${fmt(ri.a/1000)} m ha, a record`,"good"],["Cotton, 2024-25",`${fmt(co.p/1000)} m bales`,`down from ${fmt(Math.max(...N.Cotton.p)/1000)} m at the peak`,"bad"],["Wheat yield vs China",`${fmt(3.23/5.94*100)}%`,"Egypt gets 6.9 t/ha, Pakistan 3.2",""]]);
   $("#agCrops").innerHTML=Object.keys(N).map(c=>`<button class="chip" type="button" data-ag="${c}" aria-pressed="${c===AGSEL}" style="${c===AGSEL?"background:var(--accent);color:#fff;border-color:var(--accent)":""}">${c}</button>`).join("");
-  $("#agCrops").querySelectorAll("[data-ag]").forEach(b=>b.addEventListener("click",()=>{AGSEL=b.dataset.ag; AGD=null; renderAgri();})); setTimeout(()=>{ renderAgMap(); renderWheat(); try{ renderFarm(); }catch(e){ console.error(e); } try{ renderSTW(); }catch(e){ console.error(e); } },0);
+  $("#agCrops").querySelectorAll("[data-ag]").forEach(b=>b.addEventListener("click",()=>{AGSEL=b.dataset.ag; AGD=null; renderAgri();})); setTimeout(()=>{ renderAgMap(); renderWheat(); try{ renderWSQ(); }catch(e){ console.error(e); } try{ renderFarm(); }catch(e){ console.error(e); } try{ renderSTW(); }catch(e){ console.error(e); } },0);
   const n=N[AGSEL], u=AGU[AGSEL], yrs=n.fy.map(fyy);
   $("#agT1").textContent=`${AGSEL} production, ${u[0]}`; $("#agN1").textContent=`Pakistan, ${n.fy[0]} to ${n.fy[n.p.findLastIndex(v=>v!=null)]}. No district series for 2004-05 to 2008-09.`;
   lineChart("#agProd",yrs,[{n:AGSEL,v:n.p.map(v=>v==null?null:+(v/u[1]).toFixed(2)),c:"--accent",w:2.5}],{w:440,h:240,r:84});
