@@ -1,13 +1,17 @@
-name: Fetch PBS microdata (temporary artifact, never committed)
-on: { workflow_dispatch: {} }
+name: Household survey analysis (PBS microdata, never committed)
+on: { workflow_dispatch: { inputs: { script: { required: true, default: tools/micro/peek.py } } } }
 permissions: { contents: read }
 jobs:
-  fetch:
+  run:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pandas numpy openpyxl
       - run: |
-          mkdir m; cd m; B=https://www.pbs.gov.pk/wp-content/uploads/2020/07
-          for f in Stata-data-1.zip Coding-Scheme-HIES-2024-25-RUralUrban.xlsx CODING-HIES-2024-25.doc Male-Questionnaire-HIES-2024-25-English.pdf Female-Questionnaire-HIES-2024-25-English.pdf; do
-            for i in 1 2 3; do curl -fsSL --retry 3 -m 900 -A "Mozilla/5.0" -o "$f" "$B/$f" && break; sleep 10; done; done; ls -la
-      - uses: actions/upload-artifact@v4
-        with: { name: hies2425, path: m, retention-days: 1 }
+          mkdir -p m/x; cd m; B=https://www.pbs.gov.pk/wp-content/uploads/2020/07
+          for f in Stata-data-1.zip Coding-Scheme-HIES-2024-25-RUralUrban.xlsx Male-Questionnaire-HIES-2024-25-English.pdf Female-Questionnaire-HIES-2024-25-English.pdf CODING-HIES-2024-25.doc; do
+            for i in 1 2 3; do curl -fsSL --retry 3 -m 900 -A "Mozilla/5.0" -o "$f" "$B/$f" && break; sleep 10; done; done; unzip -oq Stata-data-1.zip -d x; sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: echo "=====OUT"; python "$S"
+        env: { S: '${{ inputs.script }}' }
