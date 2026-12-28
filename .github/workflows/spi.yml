@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '0 6,18 * * 5,6'   # Fri and Sat, 11:00 and 23:00 PKT
   workflow_dispatch:
+    inputs:
+      wheat_from: { description: 'Backfill wheat prices from this date (YYYY-MM-DD)', required: false, default: '' }
   push:
     paths: ['tools/spi_fetch.py', 'tools/spi_parse.py', '.github/workflows/spi.yml']
 permissions:
@@ -17,4 +19,7 @@ jobs:
       - run: pip install pandas openpyxl xlrd pdfplumber pdfplumber openpyxl
       - run: python tools/spi_fetch.py ${{ github.event_name == 'schedule' && 3 || 60 }}
       - run: if [ -f tools/spi_parse.py ]; then python tools/spi_parse.py; fi
+      - run: sudo apt-get install -y -q poppler-utils
+      - run: timeout 90m python tools/wheat_fetch.py $WHEAT_FROM || true
+        env: { WHEAT_FROM: '${{ inputs.wheat_from }}' }
       - run: 'bash tools/commit.sh "SPI: weekly PBS update"'
