@@ -115,6 +115,21 @@ for yy in ["09", "10", "11"]:
     U[f"pes_20{int(yy)-1:02d}-{yy}_agriculture.pdf"] = [f"https://www.finance.gov.pk/survey/chapter_{yy}/02_Agriculture.pdf", f"https://www.finance.gov.pk/survey/chapter_{yy}/02-Agriculture.pdf",
         f"https://www.finance.gov.pk/survey/chapters_{yy}/02_Agriculture.pdf", f"https://www.finance.gov.pk/survey/chapters_{yy}/02-Agriculture.pdf",
         f"https://www.finance.gov.pk/survey/chapter_{yy}/2_agriculture.pdf", f"https://www.finance.gov.pk/survey/chapters_{yy}/2-Agriculture.pdf"]
+
+# FY20 imports: PBS's 2020-21 file (named IMPORT-, singular) prints 2019-20 as its comparison year
+U["pbs_trade_imp_hs8_2020-2021.txt"] = [B7 + "IMPORT-BY-COMMODITIES-AND-COUNTRIES-2020-21.txt"]
+U["pbs_trade_exp_hs8_2020-2021.txt"] = [B7 + "EXPORT-BY-COMMODITIES-AND-COUNTRIES-2020-21-1.txt"]
+# FY08 and FY09 farm credit by holding: SBP district-wise releases, and annual-report supplements FY10-FY12
+A = "https://www.sbp.org.pk/acd/"
+U["sbp_agcredit_fy08.pdf"] = [A + "District-Details-Jul-08.pdf", A + "District-Details-Jun-08.pdf"]
+U["sbp_agcredit_fy09.pdf"] = [A + n for n in ["District-Details-Jun-09.pdf", "District-Details-Jul-09.pdf", "District-Details-June-09.pdf", "DWD-Jun-09.pdf", "DWD-June09.pdf", "DWD-Jun09.pdf"]]
+U["sbp_agcredit_fy10.pdf"] = [A + "District-Details-Jun-10.pdf"]
+for y in (9, 10, 11, 12):
+    yy = f"{y:02d}"
+    U[f"sbp_ar_fy{yy}_stats_ch2.pdf"] = [h + f"/reports/annual/{d}{yy}/{t}" for h in ("https://archive.sbp.org.pk", "https://www.sbp.org.pk", "https://www.sbp.org.pk/assets/document/publications")
+        for d in ("arFY", "arfy") for t in ("Stats/Eng/Chapter-2.pdf", "Stats/Chapter-2.pdf", "Vol-II/Chapter-2.pdf", "Stats/Chp-2.pdf", "Stats/Real.pdf")]
+U["sbp_ar_fy09_ch2.pdf"] = ["https://archive.sbp.org.pk/reports/annual/arFY09/Chp-2.pdf"]
+U["sbp_ar_fy10_ch2.pdf"] = ["https://www.sbp.org.pk/assets/document/publications/reports/annual/arFY10/Real.pdf"]
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
@@ -130,6 +145,8 @@ for fn,us in U.items():
             else:
                 shutil.move(tmp,f'{D}/{fn}'); log(f'ok {fn} {n}')
             break
+
+if only: sys.exit()  # named files only: skip the crawls
 
 # Crawl index pages for linked tables (primary sources for the farming, tehsil-boundary and trade panels)
 import re, html as H
