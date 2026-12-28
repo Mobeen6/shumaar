@@ -1,5 +1,5 @@
 name: Household survey analysis (PBS microdata, never committed)
-on: { workflow_dispatch: { inputs: { script: { required: true, default: tools/micro/peek.py } } } }
+on: { workflow_dispatch: { inputs: { script: { required: true, default: tools/micro/wheat_who.py } } } }
 permissions: { contents: read }
 jobs:
   run:
