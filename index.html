@@ -1457,7 +1457,7 @@ form.ask{position:relative}
       <p class="note" style="margin:2px 0 10px">Share of Pakistan's farms (Agricultural Census 2024) against share of bank credit to farming (FY2023-24), %.</p>
       <div id="fmProv"></div></div>
     <div class="panel"><p class="maptitle">Farm credit by size of holding, Rs billion a year</p>
-      <p class="note" style="margin:2px 0 8px">Loans disbursed, current rupees. Subsistence holdings are the smallest class in SBP's reporting. FY2022-23 is skipped: no district figures were released for it.</p>
+      <p class="note" style="margin:2px 0 8px">Loans disbursed, current rupees. All banks, Pakistan. Subsistence holdings are the smallest class in SBP's reporting (up to 12.5 acres in Punjab and Khyber Pakhtunkhwa).</p>
       <svg id="fmCred" class="chart" role="img" aria-label="Farm credit by size of holding"></svg></div>
   </div>
   <div class="panel"><p class="maptitle">Districts, ranked</p>
@@ -1465,7 +1465,7 @@ form.ask{position:relative}
     <div class="two"><div class="nltab-wrap"><table class="nltab" id="fmTop"></table></div><div class="nltab-wrap"><table class="nltab" id="fmBot"></table></div></div>
     <div class="chips" style="margin-top:10px"><button type="button" class="chip" id="fmMap">On the district map</button></div>
     <p class="note" id="fmNote"></p></div>
-  <p class="src-line">Source: PBS, Agricultural Census 2024 (district tables, weighted estimates); State Bank of Pakistan, Agriculture Credit Data, district-wise, FY2007-08 to FY2023-24. Both as tabulated by the Pakistan Data Atlas (atlas.adaad.org); shares computed here. 17 districts whose census farm counts look implausibly low are left out of the farm measures.</p>
+  <p class="src-line">Source: PBS, Agricultural Census 2024 (district tables, weighted estimates); State Bank of Pakistan, Agriculture Credit Data District Wise (FY2023-24) and Annual Report statistical supplements (holding-wise credit, FY2009-10 to FY2024-25). Shares computed here. 17 districts whose census farm counts look implausibly low are left out of the farm measures.</p>
 <!--farm-end-->
   <h3 class="subh">Wheat: harvest, imports and what is left to eat</h3>
   <div class="two">
@@ -1508,7 +1508,7 @@ form.ask{position:relative}
     <div class="panel"><p class="maptitle">Remittances by source, FY26</p><p class="note" style="margin:2px 0 10px">$bn of $41.6bn total.</p><div class="hbars" id="trRem"></div></div>
   </div>
 <!--prod-start-->  <h3 class="subh" id="s-products">Products over time</h3>
-  <p class="sub" style="margin:0;color:var(--muted);max-width:74ch">What Pakistan sells and buys, from PBS's 8-digit customs records, in dollars. Some years are missing from PBS's files: exports for FY18, imports for FY19 and FY20.</p>
+  <p class="sub" style="margin:0;color:var(--muted);max-width:74ch">What Pakistan sells and buys, from PBS's 8-digit customs records, in dollars. Imports for FY20 are missing from PBS's files.</p>
   <div class="seg" role="group" aria-label="Exports or imports" id="pdSeg" style="margin:12px 0"><button type="button" data-d="export" aria-pressed="true">Exports</button><button type="button" data-d="import" aria-pressed="false">Imports</button></div>
   <div class="panel"><p class="maptitle" id="pdTitle"></p><p class="note" style="margin:2px 0 8px" id="pdNote"></p>
     <svg id="pdChart" class="chart" role="img" aria-label="Trade by product group over time"></svg><div class="legend" id="pdLeg"></div></div>
@@ -1516,7 +1516,7 @@ form.ask{position:relative}
     <div class="panel"><p class="maptitle" id="pdUpT"></p><p class="note" style="margin:2px 0 8px">$ million, products with at least $100 million (exports) or $200 million (imports) a year.</p><div class="nltab-wrap"><table class="nltab mvtab" id="pdUp"></table></div></div>
     <div class="panel"><p class="maptitle" id="pdDnT"></p><p class="note" style="margin:2px 0 8px">$ million.</p><div class="nltab-wrap"><table class="nltab mvtab" id="pdDn"></table></div></div>
   </div>
-  <p class="src-line">Source: PBS, External Trade Statistics (8-digit HS lines by commodity, FY2015-16 to FY2024-25), as tabulated by the Pakistan Data Atlas; converted to dollars at each year's rate implied by PBS's rupee and dollar trade totals. Product groups are HS chapters; movers are 4-digit HS headings.</p>
+  <p class="src-line">Source: PBS, External Trade Statistics: Exports and Imports by Commodities and Countries (8-digit HS, annual files to FY2019-20 and June D-10 releases since); rupees converted to dollars at each fiscal year's average SBP PKR/US$ rate. Product groups are HS chapters; movers are 4-digit HS headings.</p>
 <!--prod-end-->
   <h3 class="subh">Trading partners</h3>
   <p class="sub" style="margin:0;color:var(--muted);max-width:74ch">Who Pakistan trades with, what moves each way, and how complex each partner's economy is. FY2024-25, customs data (PBS). Pakistan sells clothing and food mostly to rich, complex economies and buys fuel and machinery from China and the Gulf.</p>
@@ -5102,15 +5102,8 @@ function renderDProfile(){
 /* ---------- agriculture ---------- */
 let AG=null, AGSEL="Wheat";
 const AGU={Wheat:["million tonnes",1000,"t/ha"],Rice:["million tonnes (milled)",1000,"t/ha"],Cotton:["million bales",1000,"bales/ha"],Sugarcane:["million tonnes",1000,"t/ha"],Maize:["million tonnes",1000,"t/ha"]};
-//farm-js
-const FMC={fy:["FY08","FY09","FY10","FY11","FY12","FY13","FY14","FY15","FY16","FY17","FY18","FY19","FY20","FY21","FY22","FY24"],
- subs:[94.9,107.6,103.3,102.2,109.5,116.4,124.4,145.1,152.9,150.7,173.5,179.6,169.9,218.5,264.4,463.8],
- econ:[37.9,41.0,45.0,50.6,54.3,53.8,54.1,62.4,62.3,67.9,76.3,79.6,73.1,78.7,99.3,169.2],
- above:[26.9,21.2,23.5,25.9,32.4,29.4,39.1,66.8,90.9,129.5,222.7,323.0,384.2,453.5,359.8,571.9]};
-const FMP=[["Punjab",45.5,73.3],["Sindh",16.4,21.7],["Khyber Pakhtunkhwa",32.2,4.0],["Balochistan",5.7,0.6]];
-const FML=["ag_farms","ag_size","ag_small","ag_tenant","ag_female","ag_irr","ag_tube","ag_int","ag_tract","ag_herd","ag_wheat","cr_farm","cr_small"];
 //prod-js
-const PRD={"export":{"fy":["FY16","FY17","FY19","FY20","FY21","FY22","FY23","FY24","FY25"],"tot":[21.0,20.7,23.4,21.8,25.7,31.8,27.7,30.7,32.0],"s":[["Home textiles (bedwear, towels)",[3.75,3.89,4.01,3.84,5.05,5.9,5.04,5.24,5.67]],["Knitwear",[2.36,2.36,2.9,2.79,3.82,5.12,4.4,4.41,5.01]],["Woven garments",[2.2,2.32,2.66,2.55,3.04,3.91,3.48,3.56,4.13]],["Rice and cereals",[1.88,1.62,2.26,2.23,2.06,2.78,2.38,4.34,3.54]],["Cotton yarn and fabric",[3.61,3.48,3.28,2.89,2.98,3.7,2.95,2.94,2.52]],["Copper",[0.07,0.07,0.27,0.35,0.64,0.97,0.74,0.78,0.84]],["Leather goods",[0.65,0.63,0.61,0.57,0.67,0.72,0.67,0.63,0.68]]]},"import":{"fy":["FY16","FY17","FY18","FY21","FY22","FY23","FY24","FY25"],"tot":[44.9,53.1,61.0,56.3,75.2,54.4,50.9,58.4],"s":[["Oil, gas and coal",[8.9,11.82,15.89,12.96,21.53,18.53,13.82,16.75]],["Electrical machinery, phones, solar",[4.21,4.73,4.91,5.15,5.3,2.78,5.86,6.23]],["Palm and edible oils",[1.95,2.13,2.28,2.84,3.85,4.01,3.01,3.91]],["Machinery",[4.42,7.1,6.72,5.03,5.57,2.93,2.65,3.47]],["Iron and steel",[2.76,2.9,3.7,3.66,4.99,2.83,3.14,3.3]],["Plastics",[1.96,2.07,2.52,2.58,3.26,2.34,2.36,2.53]],["Vehicles",[1.85,2.42,2.74,2.33,3.51,1.41,1.57,2.24]]]}}, PRDM={"export":{"base":"FY20","up":[["Towels and bed linen",3004,4411],["Rice",2185,3381],["Men's suits, trousers (woven)",2091,3202],["Refined copper",280,793],["Men's knit suits, trousers",491,956],["Knit jerseys, sweaters",370,824],["Furnace oil",82,519],["Sesame seeds",30,383],["T-shirts",432,784],["Women's trousers (woven)",227,565]],"dn":[["Cotton yarn",952,656],["Crude oil",186,42],["Kinnow and citrus",184,95],["Frozen fish",250,180],["Onions",131,99],["Mangoes",180,158]]},"import":{"base":"FY21","up":[["Crude oil",3097,5449],["Solar panels",418,2213],["Liquefied natural gas",3076,4531],["Petrol and diesel",5046,5842],["Palm oil",2660,3394],["Hot-rolled steel coil",514,1065],["Inverters and converters",324,731],["Chickpeas",706,1016],["Crude soybean oil",96,344],["Used clothing",307,510]],"dn":[["Wheat",989,0],["Coal",1569,697],["Scrap steel",1864,1272],["Generators",660,69],["Mobile phones",2402,1871],["Soybeans",1262,760]]}};
+const PRD={"export":{"fy":["FY16","FY17","FY18","FY19","FY20","FY21","FY22","FY23","FY24","FY25"],"tot":[20.8,20.6,23.4,23.1,21.4,25.3,31.9,27.7,30.7,32.0],"s":[["Home textiles (bedwear, towels)",[3.75,3.89,4.0,4.01,3.83,5.04,5.92,5.03,5.24,5.67]],["Knitwear",[2.36,2.36,2.72,2.9,2.79,3.81,5.14,4.39,4.41,5.01]],["Woven garments",[2.2,2.32,2.58,2.66,2.54,3.03,3.92,3.47,3.56,4.13]],["Rice and cereals",[1.88,1.62,2.3,2.26,2.22,2.06,2.79,2.37,4.34,3.54]],["Cotton yarn and fabric",[3.61,3.48,3.7,3.28,2.88,2.98,3.71,2.94,2.94,2.52]],["Copper",[0.07,0.07,0.17,0.27,0.34,0.63,0.97,0.74,0.78,0.84]],["Leather goods",[0.65,0.63,0.68,0.61,0.57,0.66,0.73,0.67,0.63,0.68]]]},"import":{"fy":["FY16","FY17","FY18","FY19","FY21","FY22","FY23","FY24","FY25"],"tot":[44.7,52.7,62.5,54.7,56.1,80.4,54.4,54.7,58.4],"s":[["Oil, gas and coal",[8.9,11.59,15.97,15.98,12.94,26.59,18.48,17.7,16.74]],["Electrical machinery, phones, solar",[4.21,4.73,5.89,3.65,5.14,5.32,2.77,5.86,6.23]],["Palm and edible oils",[1.95,2.13,2.29,2.05,2.83,3.87,4.0,3.01,3.91]],["Machinery",[4.41,7.09,6.82,5.34,5.02,5.59,2.93,2.65,3.47]],["Iron and steel",[2.76,2.89,3.79,3.37,3.65,5.01,2.82,3.14,3.3]],["Plastics",[1.94,2.06,2.51,2.36,2.57,3.27,2.39,2.36,2.53]],["Vehicles",[1.85,2.42,2.75,2.14,2.32,3.53,1.42,1.57,2.24]]]}}, PRDM={"export":{"base":"FY20","up":[["Towels and bed linen",2994,4409],["Rice",2178,3380],["Men's suits, trousers (woven)",2084,3201],["Refined copper",280,793],["Men's knit suits, trousers",489,956],["Knit jerseys, sweaters",369,823],["Furnace oil",81,519],["Sesame seeds",30,383],["T-shirts",431,784],["Women's trousers (woven)",227,565]],"dn":[["Cotton yarn",948,655],["Crude oil",186,42],["Kinnow and citrus",184,95],["Frozen fish",250,179],["Onions",131,99],["Mangoes",179,158]]},"import":{"base":"FY21","up":[["Crude oil",3092,5447],["Solar panels",417,2212],["Liquefied natural gas",3071,4530],["Petrol and diesel",5037,5841],["Palm oil",2656,3393],["Hot-rolled steel coil",513,1065],["Inverters and converters",324,731],["Chickpeas",704,1015],["Crude soybean oil",96,344],["Used clothing",307,510]],"dn":[["Wheat",986,0],["Coal",1566,696],["Scrap steel",1859,1271],["Generators",658,69],["Mobile phones",2398,1871],["Soybeans",1260,760]]}};
 let PRDD="export";
 function renderProd(){ if(!$("#pdChart")) return; const P=PRD[PRDD], M=PRDM[PRDD], ex=PRDD==="export";
   $("#pdSeg").querySelectorAll("button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.d===PRDD?"true":"false"); b.onclick=()=>{ PRDD=b.dataset.d; renderProd(); }; });
@@ -5139,11 +5132,15 @@ function renderSpend(){ if(!$("#sbTab")) return; const R4=SPB.rows, pc=v=>Math.r
   REG.spend=()=>R4.flatMap(([n,v])=>v.map((x,i)=>R("Federal budget estimates by item, Rs billion",n,"Pakistan",SPB.fy[i]+" budget",x,"Rs bn","Finance Division, Budget in Brief")));
 }
 //spend-js-end
+//farm-js
+const FMC={"fy":["FY10","FY11","FY12","FY13","FY14","FY15","FY16","FY17","FY18","FY19","FY20","FY21","FY22","FY23","FY24","FY25"],"subs":[103.3,102.2,109.5,116.4,124.4,145.1,152.9,158.4,183.7,190.2,180.6,226.0,269.8,375.6,469.5,557.4],"econ":[45.0,50.6,54.3,53.8,54.1,62.4,62.3,67.9,76.3,79.6,73.1,78.7,99.3,130.8,169.2,162.1],"above":[23.5,25.9,32.4,29.4,39.1,66.8,90.9,129.5,222.7,323.0,384.2,453.5,359.8,460.5,571.9,724.4]};
+const FMP=[["Punjab", 45.6, 73.3], ["Sindh", 16.5, 21.6], ["Khyber Pakhtunkhwa", 32.3, 4.0], ["Balochistan", 5.7, 0.6]];
+const FML=["ag_farms","ag_size","ag_small","ag_tenant","ag_female","ag_irr","ag_tube","ag_int","ag_tract","ag_herd","ag_wheat","cr_farm","cr_small"];
 function renderFarm(){ if(!D||!$("#fmSel")) return; const pk=c=>(D.prov[c]||{}).Pakistan;
   tiles("#fmTiles",[["Farms, 2024",`${(pk("ag_farms")/1e6).toFixed(1)} m`,`average ${pk("ag_size")} acres`,""],["Under 2.5 acres",`${Math.round(pk("ag_small"))}%`,"of farms",""],
     ["Run by women",`${pk("ag_female")}%`,"of farms","bad"],["Bank credit to farming",`Rs ${Math.round(pk("cr_farm")).toLocaleString()} bn`,"FY2023-24, up from Rs 160 bn in FY2007-08 (current rupees)",""]]);
   $("#fmProv").innerHTML=`<div class="bars">${FMP.map(([p,f,c])=>`<span class="lbl">${esc(p)}</span><div class="track" style="display:flex;flex-direction:column;gap:3px;background:none"><div class="fill" style="width:${f}%;opacity:.45"></div><div class="fill" style="width:${c}%"></div></div><span class="val" style="font-size:12px;line-height:1.25">${f}% farms<br><b>${c}% credit</b></span>`).join("")}</div>`;
-  angLine("#fmCred",FMC.fy,[{v:FMC.above,c:"--t5",lab:"Larger holdings"},{v:FMC.subs,c:"--c4",lab:"Subsistence"},{v:FMC.econ,c:"--t3",lab:"Economic"}],{min:0,max:600,every:2,r:118,dots:true,fv:v=>"Rs "+v+" bn"});
+  angLine("#fmCred",FMC.fy,[{v:FMC.above,c:"--t5",lab:"Larger holdings"},{v:FMC.subs,c:"--c4",lab:"Subsistence"},{v:FMC.econ,c:"--t3",lab:"Economic"}],{min:0,max:800,every:3,r:118,dots:true,fv:v=>"Rs "+v+" bn"});
   const sel=$("#fmSel"); if(!sel.options.length){ sel.innerHTML=FML.filter(c=>D.inds[c]).map(c=>`<option value="${c}">${esc(D.inds[c].label.replace(/ \(Agricultural Census 2024\)/,""))}</option>`).join(""); sel.onchange=renderFarm; $("#fmMap").onclick=()=>{ showView("districts"); setMap({code:sel.value}); }; }
   const c=sel.value, ind=D.inds[c], rows=GEO.features.map((g,i)=>{ const v=D.vals[i]&&D.vals[i][c]; return v?[g.properties.n,g.properties.p,v[0]]:null; }).filter(Boolean).sort((a,b)=>b[2]-a[2]);
   const t=(L,h)=>`<thead><tr><th>${h}</th><th style="text-align:right">${esc(ind.unit)}</th></tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r[0])}<small style="display:block;color:var(--muted);font-size:11.5px">${esc(r[1])}</small></td><td style="text-align:right">${fmtU(r[2],ind)}</td></tr>`).join("")}</tbody>`;

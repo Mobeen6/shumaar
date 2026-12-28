@@ -1,7 +1,7 @@
 """Farming layers: Agricultural Census 2024 (PBS) and bank credit to farming by district (SBP).
 
-Inputs (read from PBS's Agricultural Census 2024 Excel tables and SBP's district-wise agriculture credit
-releases by the Pakistan Data Atlas, atlas.adaad.org; PBS open licence, SBP figures non-commercial):
+Inputs (built from PBS's own Agricultural Census 2024 Excel tables by tools/build/agcensus_pbs.py, and from SBP's
+district-wise agriculture credit Excel releases by tools/build/sbp_agcredit.py):
   tools/data/agcensus24_district.csv   farms, land, tenure, irrigation, crops, livestock, machinery
   tools/data/agcredit_district_fy.csv  farm and non-farm credit disbursed by district and fiscal year
 Districts are joined to map polygons by name; shares and rates are computed here.
@@ -28,6 +28,12 @@ ALIAS = {"shaheedbenazirabad": "shaheedbenazirabad", "nawabshah": "shaheedbenazi
          "nowshero feroze": "naushahroferoze", "naushahroferoze": "naushahroferoze", "noshkiferoze": "naushahroferoze", "mirpurkhas": "mirpurkhas",
          "tandoallahyar": "tandoallahyar", "shikarpur": "shikarpur", "southwaziristanlower": "lowersouthwaziristan",
          "southwaziristanupper": "uppersouthwaziristan", "islamabadict": "islamabad", "islamabadcapitalterritory": "islamabad", "ict": "islamabad"}
+# SBP's district spellings
+ALIAS.update({"abbotabad": "abbottabad", "bajuragency": "bajaur", "battagram": "batagram", "bolan": "kachhi", "bunair": "buner",
+              "chitral": "lowerchitral", "dirlower": "lowerdir", "dirupper": "upperdir", "gawadar": "gwadar", "gizer": "ghizer",
+              "jaccobabad": "jacobabad", "jehlum": "jhelum", "kambershadadkot": "kambarshahdadkot", "kashmorekandhkot": "kashmor",
+              "kechturbat": "kech", "nausheroferoz": "naushahroferoze", "nowshehra": "nowshera", "poonchrawlakot": "poonch", "sibbi": "sibi",
+              "hunzanagar": "hunza", "kashmore": "kashmor", "bajur": "bajaur"})
 key = lambda s: ALIAS.get(norm(s), norm(s))
 poly = {}
 for i, f in enumerate(G["features"]):
@@ -41,6 +47,8 @@ def join(names):
         else: miss.append(n)
     return out, miss
 
+for v in D["vals"].values():
+    for k in [k for k in v if k.startswith("ag_") or k in ("cr_farm", "cr_small", "cr_acre", "cr_reach")]: v.pop(k)
 # --- Agricultural Census 2024
 d = ac[(ac.unit_level == "district") & (ac.farms_implausible != True)].copy()  # 17 districts flagged: farm counts implausibly low
 d["small"] = 100 * (d.farms_under1 + d.farms_1_to_2_5) / d.farms
@@ -58,7 +66,7 @@ pj, miss = join(list(zip(d.index, d.unit)))
 print("ag census joined", len(pj), "unmatched:", miss)
 P = ac[ac.unit_level.isin(["province", "country"])].copy()
 P["pv"] = P.unit.str.title().replace({"Islamabad Capital Territory": "Islamabad ICT"})
-SRC = "PBS Agricultural Census 2024, district tables (weighted estimates), as tabulated by the Pakistan Data Atlas; shares computed here."
+SRC = "PBS Agricultural Census 2024, district tables (weighted estimates); shares computed here."
 L = [("ag_farms", "farms", "Farms (Agricultural Census 2024)", None, "farms", 0),
      ("ag_size", "size", "Average farm size", None, "acres", 1),
      ("ag_small", "small", "Farms under 2.5 acres", None, "% of farms", 1),
@@ -97,7 +105,7 @@ c24 = cr[cr.fiscal_year == "2023-24"].groupby("district", as_index=False).agg(
 cj, miss = join(list(zip(c24.index, c24.district)))
 print("credit joined", len(cj), "unmatched:", miss[:40])
 agk = {key(u): r for r, u in zip(d.index, d.unit)}
-CSRC = "State Bank of Pakistan, Agriculture Credit Data - District Wise (FY2023-24), as tabulated by the Pakistan Data Atlas; per-acre and per-farm rates use the Agricultural Census 2024."
+CSRC = "State Bank of Pakistan, Agriculture Credit Data - District Wise (FY2023-24), farm sector, summed from holding classes."
 CL = [("cr_farm", "Bank credit to farming", None, "Rs billion a year (FY2023-24)", 2),
       ("cr_small", "Farm credit going to subsistence holdings", None, "% of farm credit (FY2023-24)", 1)]
 for code, lab, hb, unit, dp in CL:
