@@ -73,21 +73,28 @@ for f in sorted(glob.glob("data_raw/spi/*Annex*.xlsx")):
 t = dt.date.today(); t -= dt.timedelta(days=(t.weekday() - 3) % 7); miss = []
 start = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else t - dt.timedelta(weeks=8)
 B = "https://www.pbs.gov.pk/wp-content/uploads/2020/07/"
-while t >= start:
+def week(t):
     for d in (t, t - dt.timedelta(days=1), t + dt.timedelta(days=1)):  # holidays move the week-end by a day
-        tag = d.isoformat()
-        if tag in W: break
-        s = f"{d:%d.%m.%Y}"; ok = False
+        s = f"{d:%d.%m.%Y}"
         for n in (f"Annex_{s}.xlsx", f"Annex_{s}.pdf", f"Annex-{s}.pdf", f"Annex_{s}-1.pdf", f"Annex_{s}-1.xlsx", f"Annexure_{s}.pdf", f"Annexure-{s}.pdf", f"annex_{s}.pdf"):
             try: b = get(B + n, 40)
             except Exception: continue
-            try: r = from_xlsx(b) if n.endswith("xlsx") else from_pdf(b)
+            try:
+                with LOCK: r = from_xlsx(b) if n.endswith("xlsx") else from_pdf(b)
             except Exception as e: print("parse", n, e); continue
-            if r: W[tag] = r; ok = True; print(tag, n, sorted(r), flush=True); break
-        if ok: break
-    else: miss.append(t.isoformat())
+            if r: return t, d.isoformat(), n, r
+    return t, None, None, None
+import threading, concurrent.futures as cf
+LOCK = threading.Lock(); todo = []
+while t >= start:
+    if not any((t + dt.timedelta(days=k)).isoformat() in W for k in (0, -1, 1)): todo.append(t)
     t -= dt.timedelta(weeks=1)
-json.dump(dict(sorted(W.items())), open(path, "w"), indent=0); print(len(W), "weeks; missing", miss)
+with cf.ThreadPoolExecutor(6) as ex:
+    for t0, tag, n, r in ex.map(week, todo):
+        if tag: W[tag] = r; print(tag, n, sorted(r), flush=True)
+        else: miss.append(t0.isoformat())
+        json.dump(dict(sorted(W.items())), open(path, "w"), indent=0)
+json.dump(dict(sorted(W.items())), open(path, "w"), indent=0); print(len(W), "weeks; missing", miss, flush=True)
 
 try:
     pk = json.loads(get("https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-pakistan"))
