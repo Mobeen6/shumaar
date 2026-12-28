@@ -104,6 +104,17 @@ for y in range(10, 25):
     U[f"sbp_ar_fy{y}_stats_ch2.pdf"] = [f"https://www.sbp.org.pk/assets/document/publications/reports/annual/arFY{y}/Stats/Eng/Chapter-2.pdf",
         f"https://archive.sbp.org.pk/reports/annual/arFY{y}/Stats/Eng/Chapter-2.pdf", f"https://www.sbp.org.pk/reports/annual/arFY{y}/Stats/Eng/Chapter-2.pdf",
         f"https://www.sbp.org.pk/assets/document/publications/stats-arfy{y}-Chapter-2.pdf"]
+
+# Exact PBS file names for the remaining annual HS8 files (from the External Trade Statistics page)
+U["pbs_trade_imp_hs8_2020-2021.txt"] = [B7 + "IMPORT-BY-COMMODITIES-AND-COUNTRIES-2020-21.txt"]
+U["pbs_trade_exp_hs8_2020-2021.txt"] = [B7 + "EXPORT-BY-COMMODITIES-AND-COUNTRIES-2020-21-1.txt"]
+U["pbs_trade_exp_hs8_2016-2017.txt"] = [B7 + "EXPORTS-BY-COMMODITIES-AND-COUNTRIES-PAKISTAN-2016-2017-2.txt"]
+U["pbs_trade_imp_hs8_2016-2017.txt"] = [B7 + "IMPORTS-BY-COMMODITIES-AND-COUNTRIES-PAKISTAN-2016-2017.txt"]
+# Pakistan Economic Survey agriculture chapters (holding-wise farm credit, full fiscal years FY08-FY10)
+for yy in ["09", "10", "11"]:
+    U[f"pes_20{int(yy)-1:02d}-{yy}_agriculture.pdf"] = [f"https://www.finance.gov.pk/survey/chapter_{yy}/02_Agriculture.pdf", f"https://www.finance.gov.pk/survey/chapter_{yy}/02-Agriculture.pdf",
+        f"https://www.finance.gov.pk/survey/chapters_{yy}/02_Agriculture.pdf", f"https://www.finance.gov.pk/survey/chapters_{yy}/02-Agriculture.pdf",
+        f"https://www.finance.gov.pk/survey/chapter_{yy}/2_agriculture.pdf", f"https://www.finance.gov.pk/survey/chapters_{yy}/2-Agriculture.pdf"]
 only=sys.argv[1:]  # optional: fetch only these names
 for fn,us in U.items():
     if only and fn not in only: continue
