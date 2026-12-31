@@ -1,12 +1,12 @@
-ok Homeremit_Arch.xlsx 212879
-ok BPM6_Ach_M.xlsx 76418
-ok M3-Arch.xlsx 3176813
-ok BroadMoney_M2_Arch.xls 1074688
-ok Forex_Arch.xlsx 84512
-ok ORA_Arch.xlsx 14004
-ok BFER_Daily_Arch.xlsx 780016
-ok Lendingdepositrates_Arch.xls 509440
-ok IR-Corridor-Hist.xls 222720
-ok ExportsImports-Goods-Arch.xlsx 173266
-ok QGDP.xlsx 58122
-ok GDP_table.xlsx 29395
+fail Homeremit_Arch.xlsx HTTP Error 503: Service Unavailable
+fail BPM6_Ach_M.xlsx HTTP Error 503: Service Unavailable
+fail M3-Arch.xlsx HTTP Error 503: Service Unavailable
+fail BroadMoney_M2_Arch.xls HTTP Error 503: Service Unavailable
+fail Forex_Arch.xlsx HTTP Error 503: Service Unavailable
+fail ORA_Arch.xlsx HTTP Error 503: Service Unavailable
+fail BFER_Daily_Arch.xlsx HTTP Error 503: Service Unavailable
+fail Lendingdepositrates_Arch.xls HTTP Error 503: Service Unavailable
+fail IR-Corridor-Hist.xls HTTP Error 503: Service Unavailable
+fail ExportsImports-Goods-Arch.xlsx HTTP Error 503: Service Unavailable
+fail QGDP.xlsx HTTP Error 503: Service Unavailable
+fail GDP_table.xlsx HTTP Error 503: Service Unavailable
