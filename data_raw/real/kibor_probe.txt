@@ -97,7 +97,7 @@ fmd https://www.sbp.org.pk/assets/document/Cumulative-TVGS.pdf
 fmd https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-31-Decemeber-2026.pdf
 fmd https://www.sbp.org.pk/assets/document/mark-to-market-revaluation-exchange-rate-31-december-2026.pdf
 fmd https://www.sbp.org.pk/assets/document/conversion-rates-31-december-2026.pdf
-fmd https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-30-December-2026.pdf
+fmd https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-31-December-2026.pdf
 fmd https://www.sbp.org.pk/assets/document/FXIM.pdf
 fmd https://www.sbp.org.pk/assets/document/BankNon-BankHoldingGoP.pdf
 fmd https://www.sbp.org.pk/assets/document/BankNon-BankHoldingGoP.pdf
@@ -153,7 +153,6 @@ ecodata https://www.sbp.org.pk/economic-data/kibor-rates
 ecodata https://www.sbp.org.pk/assets/document/kibor-rates-31-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/Lendingdepositrates.pdf
 ecodata https://www.sbp.org.pk/assets/document/Lendingdepositrates_Arch.xls
-ecodata https://www.sbp.org.pk/assets/document/sir.pdf
 ecodata https://www.sbp.org.pk/assets/document/BroadMoney_M2.pdf
 ecodata https://www.sbp.org.pk/assets/document/BroadMoney_M2_Arch.xls
 ecodata https://www.sbp.org.pk/assets/document/CMPI.pdf
@@ -231,7 +230,7 @@ ecodata https://www.sbp.org.pk/assets/document/BFER_Daily_Arch.xlsx
 ecodata https://www.sbp.org.pk/assets/document/IBF_Rates.pdf
 ecodata https://www.sbp.org.pk/assets/document/IBF_Arch.xls
 ecodata https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-31-Decemeber-2026.pdf
-ecodata https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-30-December-2026.pdf
+ecodata https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-31-December-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/conversion-rates-31-december-2026.pdf
 ecodata https://www.sbp.org.pk/assets/document/CDIS-Sdds-Invest-Position.pdf
 ecodata https://www.sbp.org.pk/assets/document/CDIS-Sdds-Invest-Position.xls
@@ -325,9 +324,9 @@ ecodata https://www.sbp.org.pk/assets/document/Productselect.pdf
 ecodata https://www.sbp.org.pk/assets/document/Productselect.xlsx
 ecodata https://www.sbp.org.pk/assets/document/ARC.xls
 ecodata https://www.sbp.org.pk/assets/document/Badla_FinancingContinuous_Funding_System_-_CFS.pdf
-guess KIBOR_Arch.xlsx 212857 b'\n\n\n\n\n\t\n<'
-guess Kibor_Arch.xlsx 212857 b'\n\n\n\n\n\t\n<'
-guess KIBOR-Arch.xlsx 212857 b'\n\n\n\n\n\t\n<'
-guess kibor_arch.xls 212855 b'\n\n\n\n\n\t\n<'
-guess KIBOR_Arch.xls 212855 b'\n\n\n\n\n\t\n<'
-guess Kibor-Rates-Arch.xlsx 212869 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xlsx 212917 b'\n\n\n\n\n\t\n<'
+guess Kibor_Arch.xlsx 212917 b'\n\n\n\n\n\t\n<'
+guess KIBOR-Arch.xlsx 212917 b'\n\n\n\n\n\t\n<'
+guess kibor_arch.xls 212915 b'\n\n\n\n\n\t\n<'
+guess KIBOR_Arch.xls 212915 b'\n\n\n\n\n\t\n<'
+guess Kibor-Rates-Arch.xlsx 212929 b'\n\n\n\n\n\t\n<'
