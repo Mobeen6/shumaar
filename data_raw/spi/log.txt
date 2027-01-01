@@ -335,3 +335,8 @@
 2025-11-20 page HTTP Error 404: Not Found
 2025-11-13 page HTTP Error 404: Not Found
 2025-11-06 page HTTP Error 404: Not Found
+2026-12-31 page ok, 4 files: https://www.pbs.gov.pk/wp-content/uploads/2020/07/3.-SPI-Report-31.12.2026.xlsx | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_31.12.2026.pdf | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_31.12.2026.xlsx | https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Executive-Summary-SPI-Report_31.12.2026.pdf
+  got data_raw/spi/2026-12-31__3.-SPI-Report-31.12.2026.xlsx
+  got data_raw/spi/2026-12-31__Annex_31.12.2026.pdf
+  got data_raw/spi/2026-12-31__Annex_31.12.2026.xlsx
+  got data_raw/spi/2026-12-31__SPI-Executive-Summary-SPI-Report_31.12.2026.pdf

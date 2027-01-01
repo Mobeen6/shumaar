@@ -4730,5 +4730,73 @@
 "prev": 3356.21,
 "yago": 2199.85
 }
+},
+"2026-12-31": {
+"urea_sona": {
+"avg": 4948.435538276036,
+"prev": 4951.648177540252,
+"yago": 4322.776412176121
+},
+"urea_other": {
+"avg": 4819.931099693859,
+"prev": 4830.089387445837,
+"yago": 4211.860841885505
+},
+"dap": {
+"avg": 16404.533477132896,
+"prev": 16620.402711050087,
+"yago": 14509.556567511809
+},
+"wheat10": {
+"avg": 1677.1023130546375,
+"prev": 1611.9647539639664,
+"cities": {
+"Islamabad": 1807.66,
+"Rawalpindi": 1807.66,
+"Gujranwala": 1695.82,
+"Sialkot": 1650,
+"Lahore": 1630,
+"Faisalabad": 1600,
+"Sargodha": 1473.33,
+"Multan": 1637.45,
+"Bahawalpur": 1600,
+"Karachi": 1680,
+"Hyderabad": 1711.64,
+"Sukkur": 1700,
+"Larkana": 1533.29,
+"Peshawar": 1873.33,
+"Bannu": 1920,
+"Quetta": 1689.98,
+"Khuzdar": 1566.49
+}
+},
+"flour_fine": {
+"avg": 205.0764646690156,
+"prev": 199.31789012093535,
+"cities": {
+"Islamabad": 220.37,
+"Rawalpindi": 219.66,
+"Gujranwala": 190,
+"Sialkot": 204,
+"Lahore": 197.07,
+"Faisalabad": 190,
+"Sargodha": 186,
+"Multan": 200.76,
+"Bahawalpur": 190.67,
+"Karachi": 226.14,
+"Hyderabad": 220.82,
+"Sukkur": 220,
+"Larkana": 185,
+"Peshawar": 211.91,
+"Bannu": 208,
+"Quetta": 213.3,
+"Khuzdar": 210
+}
+},
+"flour20": {
+"avg": 3493.89,
+"prev": 3407.71,
+"yago": 2241.25
+}
 }
 }
